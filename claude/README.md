@@ -7,6 +7,7 @@ lives in the repo root; *why* lives here.
 
 | Doc | What it's for |
 |---|---|
+| **[STATUS.md](STATUS.md)** | **Resume here.** Current state of the app, what's built/verified, caveats, and the ordered next steps. |
 | **[decisions-log.md](decisions-log.md)** | Numbered record of every confirmed decision (D1, D2, …) — the "why did we choose X?" reference. **Update this whenever a decision is confirmed.** |
 | [arabic_app_build_plan.md](arabic_app_build_plan.md) | The original end-to-end product & technical plan. |
 | [arabic_learning_guide.md](arabic_learning_guide.md) | The Arabic curriculum sequence (Naḥw/Ṣarf/vocab). |
