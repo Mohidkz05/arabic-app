@@ -6,6 +6,7 @@ repetition, interleaving, identity-based habits) rather than streak/points
 gamification.
 
 See [`claude/`](claude/) for the product and learning rationale:
+
 - [`arabic_app_build_plan.md`](claude/arabic_app_build_plan.md) — product & technical plan
 - [`arabic_learning_guide.md`](claude/arabic_learning_guide.md) — curriculum sequence
 - [`retention_and_motivation_guide.md`](claude/retention_and_motivation_guide.md) — the memory science

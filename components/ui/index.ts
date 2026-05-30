@@ -1,0 +1,13 @@
+// Barrel export for the UI primitive library.
+// Import from "@/components/ui" rather than reaching into individual files.
+export { Button } from "./button";
+export { Badge } from "./badge";
+export { Input } from "./input";
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardFooter,
+} from "./card";
+export { Container } from "./container";

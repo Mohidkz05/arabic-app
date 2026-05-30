@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   DESIGN TOKENS — the single source of truth for the whole app's look.
+   Change a value here and it updates everywhere it's used. This is the
+   "modularity" layer: components reference these tokens, never raw hex codes.
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+   Palette is tuned for calm, low-fatigue study sessions:
+     • Warm, paper-like neutrals (never pure white/black)
+     • Muted TEAL primary  → focus, trust, the main brand accent
+     • Soft ORANGE secondary → motivation, progress, "keep going"
+     • Muted feedback colours → success / error / warning / info
+   ========================================================================== */
+:root {
+  /* — Surfaces & text (warm, paper-like) — */
+  --color-canvas: #f7f5f0; /* app background */
+  --color-surface: #fcfbf8; /* cards, panels, raised areas */
+  --color-border: #e5e0d6; /* hairlines, dividers, input borders */
+  --color-ink: #242a28; /* primary body text (dark warm grey) */
+  --color-muted: #6b6e68; /* secondary text, captions, hints */
+
+  /* — Primary: muted teal — */
+  --color-primary: #2b8a82;
+  --color-primary-hover: #236f69;
+  --color-primary-subtle: #e3f0ee; /* tint for badges, selected states */
+  --color-on-primary: #ffffff; /* text/icons on a primary fill */
+
+  /* — Secondary: soft orange (use sparingly, to reward attention) — */
+  --color-secondary: #de8a43;
+  --color-secondary-hover: #c5742f;
+  --color-secondary-subtle: #fbebd8;
+  --color-on-secondary: #ffffff;
+
+  /* — Feedback (consistency matters more than the exact shade) — */
+  --color-success: #4e9d6b;
+  --color-success-subtle: #e3f1e8;
+  --color-error: #c95c54;
+  --color-error-subtle: #f7e5e2;
+  --color-warning: #e0a93c;
+  --color-warning-subtle: #fbf0d6;
+  --color-info: #3e7cb1;
+  --color-info-subtle: #e3ecf5;
+
+  /* — Shape & type — */
+  --radius: 0.625rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Expose the tokens to Tailwind so utility classes are generated from them:
+   bg-canvas, bg-surface, text-ink, text-muted, border-border,
+   bg-primary, bg-primary-subtle, text-on-primary, bg-secondary,
+   text-success, bg-error-subtle, rounded-token, etc.
+   `inline` means utilities reference the CSS variables above, so the same
+   classes will also support a future dark theme by overriding :root. */
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-on-primary: var(--color-on-primary);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-subtle: var(--color-secondary-subtle);
+  --color-on-secondary: var(--color-on-secondary);
+
+  --color-success: var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-error: var(--color-error);
+  --color-error-subtle: var(--color-error-subtle);
+  --color-warning: var(--color-warning);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-info: var(--color-info);
+  --color-info-subtle: var(--color-info-subtle);
+
+  --radius-token: var(--radius);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
