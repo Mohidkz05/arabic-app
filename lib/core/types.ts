@@ -13,13 +13,17 @@ export type Domain = "sarf" | "nahw" | "vocab";
 export type Grade = "again" | "hard" | "good" | "easy";
 
 /**
- * How a card is presented for active recall. Phase 1 ships "flip" (recall
- * mentally, then reveal) and "typed" (produce the answer in an input). More
- * formats — cloze, tap-to-parse, listen — arrive in Phase 2 (MOH-44). The
- * review UI switches on this field, so adding a format doesn't touch existing
- * cards.
+ * How a card is presented for active recall. The learner produces/picks a real
+ * answer so grading is objective (D12):
+ *  - "select" — tap one of {@link Card.choices} (fast; recognition)
+ *  - "build"  — tap {@link Card.tiles} (+ distractors) to assemble the answer
+ *               (production-level recall, no Arabic keyboard needed)
+ *  - "typed"  — type the answer
+ *  - "flip"   — recall mentally, then reveal (fallback)
+ * More formats (cloze, listen) arrive in Phase 2 (MOH-44). The review UI
+ * switches on this field, so adding a format doesn't touch existing cards.
  */
-export type CardFormat = "flip" | "typed";
+export type CardFormat = "flip" | "typed" | "select" | "build";
 
 /**
  * A reviewable item's content, independent of any learner's memory state.
@@ -38,4 +42,10 @@ export interface Card {
   tags?: string[];
   /** How to present it for recall. Defaults to "flip" when unset. */
   format?: CardFormat;
+  /** "select" format: the answer options (must include the correct `answer`). */
+  choices?: string[];
+  /** "build" format: the correct answer split into ordered tiles. */
+  tiles?: string[];
+  /** "build" format: extra wrong tiles mixed into the tile bank. */
+  distractorTiles?: string[];
 }
