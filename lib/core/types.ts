@@ -38,6 +38,12 @@ export interface Card {
   answer: string;
   /** Vocab/grammar context — example sentence, never an isolated word. */
   example?: string;
+  /** Short post-answer hint ("why" this is the answer). */
+  note?: string;
+  /** Badge label for the card (e.g. "Ṣarf · conjugate"); falls back to domain. */
+  label?: string;
+  /** Grouping key for interleaving within a session; falls back to domain. */
+  interleaveKey?: string;
   /** Tags for clustering (root, wazn/pattern, topic). */
   tags?: string[];
   /** How to present it for recall. Defaults to "flip" when unset. */

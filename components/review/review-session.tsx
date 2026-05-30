@@ -2,27 +2,23 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Badge, Button, Card, Container, Input } from "@/components/ui";
+import { Badge, Button, Card, Container } from "@/components/ui";
 import { useSettings } from "@/components/providers";
 import { getAllCards } from "@/lib/content";
-import type { SarfCard } from "@/lib/content/schema";
+import { isAnswerCorrect } from "@/lib/core/grade";
 import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
 import { buildSession, type ReviewItem } from "@/lib/core/session";
 import type { Card as CardModel, Grade } from "@/lib/core/types";
-import { AnswerOptions } from "./answer-options";
+import { AnswerInput } from "./answer-input";
+import { ReviewFeedback } from "./review-feedback";
 import { SessionComplete } from "./session-complete";
-import { TokenBuilder } from "./token-builder";
 
-const SKILL_LABELS: Record<string, string> = {
-  conjugate: "Ṣarf · conjugate",
-  "identify-pattern": "Ṣarf · identify pattern",
-  derive: "Ṣarf · derive",
-};
+// Session "feel" knobs (UI spec). Named so they're discoverable and tunable.
+const AUTO_ADVANCE_MS = 1600; // R2: dwell on a correct answer before moving on
+const ON_A_ROLL_AT = 2; // show within-session momentum from this streak up
+const MAX_CONSECUTIVE_SAME = 1; // interleave: don't repeat a card type in a row
 
-const keyOf = (card: CardModel): string =>
-  (card as Partial<SarfCard>).skill ?? card.domain;
-
-const norm = (s: string): string => s.trim();
+const keyOf = (card: CardModel): string => card.interleaveKey ?? card.domain;
 
 function buildQueue(limit: number): ReviewItem[] {
   const now = new Date();
@@ -30,7 +26,12 @@ function buildQueue(limit: number): ReviewItem[] {
     card,
     state: newReviewState(now),
   }));
-  return buildSession(items, { now, keyOf, maxConsecutiveSameType: 1, limit });
+  return buildSession(items, {
+    now,
+    keyOf,
+    maxConsecutiveSameType: MAX_CONSECUTIVE_SAME,
+    limit,
+  });
 }
 
 type Result = "correct" | "incorrect" | null;
@@ -46,10 +47,7 @@ export function ReviewSession() {
   }
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [typed, setTyped] = useState("");
   const [streak, setStreak] = useState(0);
-  const [reviewed, setReviewed] = useState(0);
 
   const total = queue.length;
   const card = index < total ? queue[index].card : null;
@@ -60,11 +58,8 @@ export function ReviewSession() {
       const store = statesRef.current!;
       const s = store.get(cardId);
       if (s) store.set(cardId, reviewCard(s, grade));
-      setReviewed((n) => n + 1);
       setIndex((i) => i + 1);
       setResult(null);
-      setPicked(null);
-      setTyped("");
     },
     [cardId],
   );
@@ -72,7 +67,7 @@ export function ReviewSession() {
   // R2: auto-advance only on a CORRECT answer; wrong answers wait for the learner.
   useEffect(() => {
     if (result !== "correct") return;
-    const t = setTimeout(() => advance("good"), 1600);
+    const t = setTimeout(() => advance("good"), AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
   }, [result, advance]);
 
@@ -95,15 +90,13 @@ export function ReviewSession() {
     );
   }
 
-  if (index >= total) return <SessionComplete reviewed={reviewed} />;
+  if (index >= total) return <SessionComplete reviewed={total} />;
 
   const c = card!;
-  const format = c.format ?? "flip";
-  const note = (c as Partial<SarfCard>).note;
   const progress = Math.round((index / total) * 100);
 
-  function answerWith(given: string) {
-    const correct = norm(given) === norm(c.answer);
+  function answer(given: string) {
+    const correct = isAnswerCorrect(c, given);
     setResult(correct ? "correct" : "incorrect");
     setStreak((s) => (correct ? s + 1 : 0));
   }
@@ -122,7 +115,7 @@ export function ReviewSession() {
             Card {index + 1} of {total}
           </span>
           <div className="flex items-center gap-3">
-            {streak >= 2 && (
+            {streak >= ON_A_ROLL_AT && (
               <span className="text-secondary font-medium">
                 On a roll · {streak}
               </span>
@@ -141,104 +134,19 @@ export function ReviewSession() {
       </div>
 
       <Card className="flex flex-col gap-5">
-        <Badge tone="primary">{SKILL_LABELS[keyOf(c)] ?? c.domain}</Badge>
+        <Badge tone="primary">{c.label ?? c.domain}</Badge>
         <p className="text-ink text-xl">{c.prompt}</p>
 
-        {/* Answer affordance, by format */}
-        {format === "select" && c.choices && (
-          <AnswerOptions
-            choices={c.choices}
-            correctAnswer={c.answer}
-            answeredWith={picked}
-            onSelect={(choice) => {
-              setPicked(choice);
-              answerWith(choice);
-            }}
-          />
-        )}
+        <AnswerInput
+          key={c.id}
+          card={c}
+          result={result}
+          onAnswer={answer}
+          onGiveUp={giveUp}
+        />
 
-        {format === "build" && c.tiles && (
-          <TokenBuilder
-            key={c.id}
-            tiles={c.tiles}
-            distractorTiles={c.distractorTiles}
-            result={result}
-            onSubmit={answerWith}
-          />
-        )}
-
-        {format === "typed" && (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (result === null) answerWith(typed);
-            }}
-          >
-            <Input
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              placeholder="Type your answer…"
-              dir="rtl"
-              lang="ar"
-              disabled={result !== null}
-              autoFocus
-            />
-          </form>
-        )}
-
-        {(format === "flip" || format === "typed") && result === null && (
-          <Button onClick={() => answerWith(typed)} className="w-fit">
-            {format === "typed" ? "Check" : "Reveal answer"}
-          </Button>
-        )}
-
-        {/* Escape hatch (R3) */}
-        {result === null && (
-          <button
-            onClick={giveUp}
-            className="text-muted hover:text-ink w-fit text-sm underline-offset-2 hover:underline"
-          >
-            I don&apos;t know
-          </button>
-        )}
-
-        {/* Result + actions */}
-        {result === "correct" && (
-          <div className="flex flex-col gap-3">
-            <p className="text-success font-medium">Correct ✓</p>
-            {note && <p className="text-muted text-sm">{note}</p>}
-            <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" onClick={() => advance("good")}>
-                Next →
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => advance("easy")}>
-                Too easy
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => advance("hard")}>
-                Tricky
-              </Button>
-            </div>
-          </div>
-        )}
-
-        {result === "incorrect" && (
-          <div className="flex flex-col gap-3">
-            <p className="text-error font-medium">Not quite.</p>
-            <p className="text-muted text-sm">
-              Answer:{" "}
-              <span className="text-ink text-xl" lang="ar" dir="rtl">
-                {c.answer}
-              </span>
-            </p>
-            {note && <p className="text-muted text-sm">{note}</p>}
-            <Button
-              size="sm"
-              onClick={() => advance("again")}
-              className="w-fit"
-            >
-              Got it, continue →
-            </Button>
-          </div>
+        {result !== null && (
+          <ReviewFeedback card={c} result={result} onAdvance={advance} />
         )}
       </Card>
     </Container>

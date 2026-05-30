@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button, Card, Container } from "@/components/ui";
+import { cardLabel } from "@/lib/format";
 
 /**
  * The session-close screen. Frames completion as identity ("a vote for the kind
@@ -18,8 +19,8 @@ export function SessionComplete({ reviewed }: { reviewed: number }) {
         </span>
         <h1 className="text-ink text-2xl font-semibold">You showed up.</h1>
         <p className="text-muted">
-          You reviewed {reviewed} {reviewed === 1 ? "card" : "cards"} today — a
-          vote for the kind of learner you&apos;re becoming.
+          You reviewed {cardLabel(reviewed)} today — a vote for the kind of
+          learner you&apos;re becoming.
         </p>
         <Link href="/">
           <Button>Done</Button>

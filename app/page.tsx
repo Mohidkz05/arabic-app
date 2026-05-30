@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Badge, Button, Card, Container } from "@/components/ui";
+import { Badge, Button, Card, Container, Stat } from "@/components/ui";
 import { estimateMinutes, useSettings } from "@/components/providers";
 import { getAllCards } from "@/lib/content";
+import { cardLabel } from "@/lib/format";
 
 export default function Home() {
   const { sessionSize, identity } = useSettings();
@@ -30,8 +31,7 @@ export default function Home() {
         <div className="flex flex-col gap-1">
           <span className="text-muted text-sm">Today&apos;s session</span>
           <span className="text-ink text-lg font-medium">
-            {sessionCount} {sessionCount === 1 ? "card" : "cards"} · ~{minutes}{" "}
-            min
+            {cardLabel(sessionCount)} · ~{minutes} min
           </span>
         </div>
         <Link href="/review">
@@ -47,14 +47,5 @@ export default function Home() {
         <Stat label="Days studied" value={0} />
       </div>
     </Container>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-token border-border bg-surface flex flex-col items-center gap-0.5 border p-4">
-      <span className="text-ink text-2xl font-semibold">{value}</span>
-      <span className="text-muted text-xs">{label}</span>
-    </div>
   );
 }

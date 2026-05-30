@@ -25,6 +25,11 @@ export interface SarfCard extends Card {
   pattern: string;
   /** Sub-skill — drives interleaving within the Ṣarf domain. */
   skill: SarfSkill;
-  /** Short "why" note (drill-first: minimal teaching, no full lessons yet). */
-  note?: string;
 }
+
+/** Human-readable badge labels per Ṣarf skill. Lives with the data it describes. */
+export const SARF_SKILL_LABELS: Record<SarfSkill, string> = {
+  conjugate: "Ṣarf · conjugate",
+  "identify-pattern": "Ṣarf · identify pattern",
+  derive: "Ṣarf · derive",
+};

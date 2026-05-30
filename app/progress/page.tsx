@@ -1,4 +1,4 @@
-import { Card, Container } from "@/components/ui";
+import { Card, Container, Stat } from "@/components/ui";
 import { StudyCalendar } from "@/components/progress/study-calendar";
 import { getAllCards } from "@/lib/content";
 
@@ -27,14 +27,5 @@ export default function ProgressPage() {
         </p>
       </Card>
     </Container>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-token border-border bg-surface flex flex-col items-center gap-0.5 border p-4">
-      <span className="text-ink text-2xl font-semibold">{value}</span>
-      <span className="text-muted text-xs">{label}</span>
-    </div>
   );
 }

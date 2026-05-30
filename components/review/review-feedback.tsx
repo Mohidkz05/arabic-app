@@ -1,0 +1,53 @@
+import { Button } from "@/components/ui";
+import type { Card, Grade } from "@/lib/core/types";
+
+/**
+ * Post-answer feedback + advance controls. Correct → celebrate + optional
+ * Easy/Hard nudge (auto-advances anyway). Incorrect → show the answer + the
+ * note, and wait for the learner to continue (R2).
+ */
+export function ReviewFeedback({
+  card,
+  result,
+  onAdvance,
+}: {
+  card: Card;
+  result: "correct" | "incorrect";
+  onAdvance: (grade: Grade) => void;
+}) {
+  if (result === "correct") {
+    return (
+      <div className="flex flex-col gap-3">
+        <p className="text-success font-medium">Correct ✓</p>
+        {card.note && <p className="text-muted text-sm">{card.note}</p>}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" onClick={() => onAdvance("good")}>
+            Next →
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => onAdvance("easy")}>
+            Too easy
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => onAdvance("hard")}>
+            Tricky
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-error font-medium">Not quite.</p>
+      <p className="text-muted text-sm">
+        Answer:{" "}
+        <span className="text-ink text-xl" lang="ar" dir="rtl">
+          {card.answer}
+        </span>
+      </p>
+      {card.note && <p className="text-muted text-sm">{card.note}</p>}
+      <Button size="sm" onClick={() => onAdvance("again")} className="w-fit">
+        Got it, continue →
+      </Button>
+    </div>
+  );
+}
