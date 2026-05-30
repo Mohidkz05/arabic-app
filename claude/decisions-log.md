@@ -1,0 +1,65 @@
+# Decisions Log
+
+A running, numbered record of confirmed product/technical decisions — the
+single place to answer "why did we choose X?". Each entry: the decision, the
+date, the rationale, and the Linear issues / docs it touches. Newest decisions
+keep their number forever (don't renumber).
+
+Status: ✅ active · ⏸ deferred · ❌ reversed (with a note).
+
+---
+
+### D1 — Engine-first Phase 0, no backend until the loop is validated ✅
+*2026-05-30.* Build and prove the FSRS review loop locally before adding
+auth/Supabase. **Why:** validate that the learning loop is actually good before
+investing in infrastructure. → `arabic_app_build_plan.md`, `phases/phase-1.md`.
+
+### D2 — Single Next.js app + framework-agnostic `lib/core` (not a monorepo yet) ✅
+*2026-05-30.* One app; all engine logic in `lib/core` with zero React/Next
+imports. **Why:** keeps the future web→mobile reuse without day-one monorepo
+friction; extract to `/packages` later. → MOH-15.
+
+### D3 — Supabase as the eventual backend (Phase 2) ✅
+*2026-05-30.* Postgres + Auth + RLS, added only after the loop is validated.
+**Why:** fastest path to a public, multi-user app for a solo dev. → MOH-12, MOH-36.
+
+### D4 — Reference PDFs are a private skeleton only ✅
+*2026-05-30.* Take teaching *sequence/scope* from the books; author **original**
+cards; draw examples from **public-domain** sources (Qur'an/classical). **Why:**
+the app will go public; copying authors' content would infringe. → MOH-27,
+`content-copyright-constraint` (memory).
+
+### D5 — Session length: user-controlled + opt-in suggestions, NOT streak-driven ✅
+*2026-05-30.* Default ≈5 min, editable anytime; the app *offers* increases when
+you finish early (opt-in, reversible, never auto-forced or reduced as a penalty);
+size also tracks due-card load. **Rejected:** "session grows with a login
+streak" — breakable, loss-framed (the quitting trigger from the retention guide)
+and risks blowing past a sustainable floor. → MOH-47, MOH-48,
+`engagement-and-personalisation.md`.
+
+### D6 — Assessment: short adaptive placement + continuous inference (no big exam) ✅
+*2026-05-30.* A few skippable adaptive questions on first run, then keep
+inferring level from real review performance. **Rejected:** a full upfront
+diagnostic — a heavy day-one exam loses the short-attention users we target. →
+MOH-41, MOH-42.
+
+### D7 — Personalise to "desirable difficulty" ✅
+*2026-05-30.* Introduce new material at the edge of the learner's ability, gated
+by the inferred level estimate. **Why:** strongest-supported difficulty model. →
+MOH-43.
+
+### D8 — Consistency = behaviour calendar + "never miss twice", no loss-framed streak ✅
+*2026-05-30.* Track days shown up; gentle nudge after one miss; no breakable
+streak counter. **Why:** loss-framed streaks are the retention guide's named
+quitting trigger. → MOH-32, MOH-34.
+
+### D9 — Phase 1 scope: usable local loop · Ṣarf-only · drill-first · minimal habit layer ✅
+*2026-05-30.* Phase 1 ships a fully-local, studyable loop with one Ṣarf unit,
+drilling over lessons, and a minimal consistency layer. **Why:** prove the loop
+end-to-end with the least scope. → `phases/phase-1.md`.
+
+### D10 — Success metric = frequent short returns, not time-on-site ✅
+*2026-05-30.* Optimise for daily short returns; treat "a card" as a *family of
+varied micro-interactions*, not a single flip-card. **Why:** fits short attention
+and avoids the engagement-optimisation trap. → MOH-40, MOH-44,
+`engagement-and-personalisation.md`.
