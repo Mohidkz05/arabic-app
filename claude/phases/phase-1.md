@@ -99,38 +99,36 @@ Ordered so each step is testable and unblocks the next. Linear issues in bracket
 3. **Interleaving** `[MOH-25]` — reorder so no more than N consecutive cards share a
    type. *Unit tested.*
 
-### Milestone 2 — The review screen (the heart of Phase 1)
-4. **Produce-then-reveal** `[MOH-28]` — prompt shown, answer hidden until reveal;
-   optional typed input using the `Input` primitive.
-5. **Self-grade** `[MOH-29]` — Again/Hard/Good/Easy buttons (feedback-token colours)
-   that call `reviewCard`, advance the queue, and persist.
-6. **Session-complete summary** `[MOH-30]` — count reviewed + a "you showed up" close.
+### Milestone 2 — Review loop proof ✅ (done)
+A minimal flip + self-grade screen wired to the M1 engine `[MOH-28, 29, 30]`. It
+proved the loop end-to-end. **Superseded** by Milestone 3's objective-answer UI
+(D12) — self-grade-only (MOH-29) is replaced by answer→auto-grade (MOH-52).
 
-> **Build it format-aware (decisions D10).** Phase 1 only ships the flip + typed
-> formats, but the review screen should render off a card `format` field so the
-> Phase 2 formats (cloze, tap-to-parse, listen — `MOH-44`) drop in without a
-> rewrite. The session is presented within a **time/card budget** (≈5 min default,
-> editable — `MOH-47`); see `../engagement-and-personalisation.md`.
-
-### Milestone 3 — Persistence
-7. **Local storage** `[MOH-31]` — save/restore review state + append to study log;
-   verify progress survives refresh.
+### Milestone 3 — UI definition & build (NEXT) `[Epic MOH-49]`
+Define the full UI, then build all Phase-1 screens as clickable static UI on
+seed/in-memory data — **no backend yet**. Per decisions D11 (≤2 taps), D12
+(objective answering), D13 (UI-first). Full detail in
+[`../ui-design-spec.md`](../ui-design-spec.md).
+1. **Design spec** `[MOH-50]` — approve before building. *(this doc set)*
+2. **Nav shell, ≤2-tap** `[MOH-55]` — TopBar + routes for the 4 screens.
+3. **Today hub** `[MOH-51]` — start in 1 tap; due/min/days glance.
+4. **Objective answering → auto-grade** `[MOH-52]` — select + tap-to-build formats;
+   correctness drives FSRS; optional Easy/Hard nudge.
+5. **Progress** `[MOH-53]` + **Settings** `[MOH-54]` (editable 5-min budget `MOH-47`).
 
 ### Milestone 4 — Content
-8. **Author Ṣarf Unit 1** `[MOH-27]` — ~15–25 **original** cards (root + wazn → form).
+6. **Author Ṣarf Unit 1** `[MOH-27]` — ~15–25 **original** cards (root + wazn → form).
    Examples drawn from **public-domain** sources (Qur'an/classical) only — no
    exercises/sentences copied from the reference PDFs.
 
-### Milestone 5 — Minimal consistency layer
-9. **Days-studied calendar** `[MOH-32]` — mark each day a session happened (track
-   behaviour, not results; no competitive streak framing).
-10. **Minimum-Viable-Session = editable session budget** `[MOH-47]` — ≈5 min
-    default; learner sets their floor; dashboard shows whether today's minimum is
-    met. Smart opt-in growth (`MOH-48`) and "never miss twice" nudges are Phase 2.
-    See decisions D5, D8.
+### Milestone 5 — Local persistence
+7. **Local storage** `[MOH-31]` — save/restore review state + append to the study
+   log, powering the Progress calendar/counts and surviving refresh. Wires real
+   saved data into the M3 screens.
 
-> Milestone 4 (content) can be authored in parallel with M1–M3 since it's data;
-> but the loop can be exercised with placeholder cards until the real unit lands.
+> Content (M4) is data and can be authored in parallel; M5 turns the static M3
+> screens into a stateful app. Days-studied calendar `[MOH-32]` is built (static)
+> in M3 and wired in M5.
 
 ---
 

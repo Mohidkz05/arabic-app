@@ -12,6 +12,7 @@ lives in the repo root; *why* lives here.
 | [arabic_learning_guide.md](arabic_learning_guide.md) | The Arabic curriculum sequence (Naḥw/Ṣarf/vocab). |
 | [retention_and_motivation_guide.md](retention_and_motivation_guide.md) | The memory science + the anti-gamification thesis everything serves. |
 | [engagement-and-personalisation.md](engagement-and-personalisation.md) | How we keep short-attention learners returning (session model, personalisation, motivation principles). |
+| [ui-design-spec.md](ui-design-spec.md) | Phase-1 UI: screen inventory, ≤2-tap navigation map, the objective-answer review interaction, component inventory. |
 | [phases/phase-1.md](phases/phase-1.md) | **Current.** The usable local learning loop (Ṣarf-only, drill-first). |
 | [phases/phase-2.md](phases/phase-2.md) | Depth, personalisation, accounts, more domains. |
 | [linear_backlog.md](linear_backlog.md) | Original epics/stories staging doc (now mirrored in Linear). |
@@ -41,6 +42,7 @@ guides (why)  →  decisions-log (D#)  →  phase docs (when)  →  Linear epics
 | MOH-12 | Accounts & Backend (Supabase) | 2 |
 | MOH-39 | Personalisation & Adaptive Difficulty | 2 |
 | MOH-40 | Engagement & Card Formats | 2 |
+| MOH-49 | UI shell & navigation | 1 |
 
 ## Conventions
 

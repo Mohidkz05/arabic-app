@@ -63,3 +63,21 @@ end-to-end with the least scope. → `phases/phase-1.md`.
 varied micro-interactions*, not a single flip-card. **Why:** fits short attention
 and avoids the engagement-optimisation trap. → MOH-40, MOH-44,
 `engagement-and-personalisation.md`.
+
+### D11 — ≤2 taps to anywhere ✅
+*2026-05-30.* Every destination is reachable in at most two taps from the hub; no
+deep menus. **Why:** short-attention users disengage from heavy clicking. →
+MOH-55, `ui-design-spec.md`.
+
+### D12 — Objective answering → auto-grade (not pure self-report) ✅
+*2026-05-30.* The learner produces/picks a real answer; correctness sets the FSRS
+grade (wrong=Again, right=Good), with an *optional* one-tap Easy/Hard nudge.
+**Rejected:** pure Anki-style self-grade as the only input — it's subjective and
+prone to the fluency illusion, so the algorithm can't predict reliably. Formats
+include tap-to-build (production-level recall without an Arabic keyboard). →
+MOH-52 (supersedes the self-grade-only MOH-29), `ui-design-spec.md`.
+
+### D13 — Define & build the UI before bridging the backend ✅
+*2026-05-30.* Next milestone is a UI/UX spec + clickable static screens (seed/
+in-memory data) before any Supabase work. **Why:** can't design a schema for
+screens that don't exist; locks scope first. → Epic MOH-49, `ui-design-spec.md`.
