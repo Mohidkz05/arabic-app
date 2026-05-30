@@ -112,6 +112,13 @@ interaction stays within the ≤2-tap budget (1 to answer, 1 optional nudge).
 
 *Speed could later refine the grade (fast+correct → lean Easy); deferred.*
 
+**Feedback = the reward (the "juice").** A correct answer is celebrated
+script-natively — the letters snap together in cursive and the ḥarakāt bloom into
+place (soft glow + sound), so the dopamine hit is tied to *getting it right*. A
+wrong answer is gentle and shows the correct form assembling. Full design +
+rationale in [`rewards-and-progression.md`](rewards-and-progression.md) `[MOH-56]`.
+Mastery progression (Layer 2/3) is Phase 2.
+
 ---
 
 ## 5. Component inventory

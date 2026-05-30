@@ -81,3 +81,12 @@ MOH-52 (supersedes the self-grade-only MOH-29), `ui-design-spec.md`.
 *2026-05-30.* Next milestone is a UI/UX spec + clickable static screens (seed/
 in-memory data) before any Supabase work. **Why:** can't design a schema for
 screens that don't exist; locks scope first. → Epic MOH-49, `ui-design-spec.md`.
+
+### D14 — Rewards model = juice + mastery progression (no extrinsic currency) ✅
+*2026-05-30.* Make learning feel rewarding via (1) **script-native correct-answer
+"juice"**, (2) **mastery progression that reflects real FSRS knowledge**, and (3)
+**voluntary cosmetic unlocks**. **Rejected:** XP currency, rank ladders, leagues,
+leaderboards — research shows extrinsic rewards/comparison undermine intrinsic
+motivation (overjustification), and it's the Duolingo model the product rejects.
+Principle: *reward competence and meaning, not currency and comparison.* →
+`rewards-and-progression.md`, MOH-56–59.

@@ -13,6 +13,7 @@ lives in the repo root; *why* lives here.
 | [retention_and_motivation_guide.md](retention_and_motivation_guide.md) | The memory science + the anti-gamification thesis everything serves. |
 | [engagement-and-personalisation.md](engagement-and-personalisation.md) | How we keep short-attention learners returning (session model, personalisation, motivation principles). |
 | [ui-design-spec.md](ui-design-spec.md) | Phase-1 UI: screen inventory, ≤2-tap navigation map, the objective-answer review interaction, component inventory. |
+| [rewards-and-progression.md](rewards-and-progression.md) | How learning feels rewarding without the extrinsic-currency trap: script-native "juice", mastery progression, cosmetic unlocks. |
 | [phases/phase-1.md](phases/phase-1.md) | **Current.** The usable local learning loop (Ṣarf-only, drill-first). |
 | [phases/phase-2.md](phases/phase-2.md) | Depth, personalisation, accounts, more domains. |
 | [linear_backlog.md](linear_backlog.md) | Original epics/stories staging doc (now mirrored in Linear). |
