@@ -13,6 +13,15 @@ export type Domain = "sarf" | "nahw" | "vocab";
 export type Grade = "again" | "hard" | "good" | "easy";
 
 /**
+ * How a card is presented for active recall. Phase 1 ships "flip" (recall
+ * mentally, then reveal) and "typed" (produce the answer in an input). More
+ * formats — cloze, tap-to-parse, listen — arrive in Phase 2 (MOH-44). The
+ * review UI switches on this field, so adding a format doesn't touch existing
+ * cards.
+ */
+export type CardFormat = "flip" | "typed";
+
+/**
  * A reviewable item's content, independent of any learner's memory state.
  * (The per-learner forgetting-curve state lives in {@link ReviewState}.)
  */
@@ -27,4 +36,6 @@ export interface Card {
   example?: string;
   /** Tags for clustering (root, wazn/pattern, topic). */
   tags?: string[];
+  /** How to present it for recall. Defaults to "flip" when unset. */
+  format?: CardFormat;
 }

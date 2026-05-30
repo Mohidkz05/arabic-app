@@ -20,7 +20,9 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button>Start today&apos;s review</Button>
+        <Link href="/review">
+          <Button>Start today&apos;s review</Button>
+        </Link>
         <Link href="/styleguide">
           <Button variant="outline">View design system</Button>
         </Link>

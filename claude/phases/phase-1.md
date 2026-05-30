@@ -124,10 +124,10 @@ Ordered so each step is testable and unblocks the next. Linear issues in bracket
 ### Milestone 5 — Minimal consistency layer
 9. **Days-studied calendar** `[MOH-32]` — mark each day a session happened (track
    behaviour, not results; no competitive streak framing).
-10. **Minimum-Viable-Session setting** `[MOH-33]` — learner sets their floor; the
-    dashboard reflects whether today's minimum is met. Realised as the **editable
-    session budget** (≈5 min default — `MOH-47`). Smart opt-in growth (`MOH-48`)
-    and "never miss twice" nudges are Phase 2. See decisions D5, D8.
+10. **Minimum-Viable-Session = editable session budget** `[MOH-47]` — ≈5 min
+    default; learner sets their floor; dashboard shows whether today's minimum is
+    met. Smart opt-in growth (`MOH-48`) and "never miss twice" nudges are Phase 2.
+    See decisions D5, D8.
 
 > Milestone 4 (content) can be authored in parallel with M1–M3 since it's data;
 > but the loop can be exercised with placeholder cards until the real unit lands.
