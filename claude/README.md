@@ -45,7 +45,7 @@ guides (why)  →  decisions-log (D#)  →  phase docs (when)  →  Linear epics
 | MOH-39 | Personalisation & Adaptive Difficulty | 2 |
 | MOH-40 | Engagement & Card Formats | 2 |
 | MOH-49 | UI shell & navigation | 1 |
-| MOH-60 | Teaching & Learning Pathways | 2 |
+| MOH-60 | Teaching & Learning Pathways | 1 |
 
 ## Conventions
 

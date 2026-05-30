@@ -48,7 +48,11 @@ with D14 — engage through the learning itself).
 
 ## Phasing
 
-- **Now (cheap win):** rewrite seed prompts in plain language; move the grammar
-  term into the teaching note. (Part of M4 content, `MOH-27`.)
-- **Phase 2:** the teach step, glossary, pathway structure, fading scaffolds, and
-  the new formats.
+Pulled into **Phase 1, before persistence** (D17): the teaching layer changes the
+data shape (lessons, formats, mastery), so it must settle before we store anything.
+
+- ✅ **Done:** seed prompts reworded to plain language; grammar term moved to the note.
+- **Phase 1 · M4 (next):** glossary, micro teach step, pathway structure, the new
+  formats, fading scaffolds.
+- **Phase 1 · M5:** author the full Ṣarf unit into the pathway (`MOH-27`).
+- **Phase 1 · M6:** local persistence (`MOH-31`) — once the model is final.

@@ -104,3 +104,10 @@ with mastery. Keep teaching **micro**, not textbook pages. → Epic MOH-60,
 (onboarding/recognition) → select/cloze → build/typed → ordering → listening.
 Formats stay **learning mechanics, not minigames** (per D14). → MOH-65, MOH-66,
 MOH-44, MOH-45.
+
+### D17 — Build the teaching layer before local persistence ✅
+*2026-05-31.* Sequence: teaching layer & pathways (MOH-60) + content, **then**
+local persistence (MOH-31). **Why:** the teaching layer adds lessons, new card
+formats, and mastery to the data shape; persisting first would store a schema we'd
+immediately have to migrate. Settle the model, then save it. → phases/phase-1.md
+(M4 → M5 → M6 reorder).

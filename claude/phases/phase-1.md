@@ -104,31 +104,34 @@ A minimal flip + self-grade screen wired to the M1 engine `[MOH-28, 29, 30]`. It
 proved the loop end-to-end. **Superseded** by Milestone 3's objective-answer UI
 (D12) — self-grade-only (MOH-29) is replaced by answer→auto-grade (MOH-52).
 
-### Milestone 3 — UI definition & build (NEXT) `[Epic MOH-49]`
-Define the full UI, then build all Phase-1 screens as clickable static UI on
-seed/in-memory data — **no backend yet**. Per decisions D11 (≤2 taps), D12
-(objective answering), D13 (UI-first). Full detail in
-[`../ui-design-spec.md`](../ui-design-spec.md).
-1. **Design spec** `[MOH-50]` — approve before building. *(this doc set)*
-2. **Nav shell, ≤2-tap** `[MOH-55]` — TopBar + routes for the 4 screens.
-3. **Today hub** `[MOH-51]` — start in 1 tap; due/min/days glance.
-4. **Objective answering → auto-grade** `[MOH-52]` — select + tap-to-build formats;
-   correctness drives FSRS; optional Easy/Hard nudge.
-5. **Progress** `[MOH-53]` + **Settings** `[MOH-54]` (editable 5-min budget `MOH-47`).
+### Milestone 3 — UI definition & build ✅ (done) `[Epic MOH-49]`
+Built all Phase-1 screens as clickable static UI on seed/in-memory data — nav
+shell, Today hub, objective review (select + tap-to-build + juice), Progress,
+Settings. Per D11/D12/D13. Detail in [`../ui-design-spec.md`](../ui-design-spec.md).
 
-### Milestone 4 — Content
-6. **Author Ṣarf Unit 1** `[MOH-27]` — ~15–25 **original** cards (root + wazn → form).
-   Examples drawn from **public-domain** sources (Qur'an/classical) only — no
-   exercises/sentences copied from the reference PDFs.
+### Milestone 4 — Teaching layer & pathways (NEXT) `[Epic MOH-60]`
+Done **before persistence** so the data model is settled before we store anything
+(D17). Per D15 (teach→practice→review, micro) and D16 (format variety).
+1. **Plain-language prompts + glossary** `[MOH-61]` — prompts already reworded;
+   add the tap-to-define glossary.
+2. **Micro worked-example teach step** `[MOH-62]` — one screen before first practice.
+3. **Curriculum pathway** `[MOH-63]` — units → lessons (teach→practice→review).
+4. **Format variety** — matching `[MOH-65]`, ordering `[MOH-66]`, cloze `[MOH-44]`.
+5. **Fading scaffolds** `[MOH-64]` — ease → recall as mastery grows.
 
-### Milestone 5 — Local persistence
-7. **Local storage** `[MOH-31]` — save/restore review state + append to the study
-   log, powering the Progress calendar/counts and surviving refresh. Wires real
-   saved data into the M3 screens.
+### Milestone 5 — Content
+6. **Author Ṣarf Unit 1** `[MOH-27]` — ~15–25 **original** cards authored *into the
+   pathway*. Public-domain examples (Qur'an/classical) only — nothing copied from
+   the reference PDFs.
 
-> Content (M4) is data and can be authored in parallel; M5 turns the static M3
-> screens into a stateful app. Days-studied calendar `[MOH-32]` is built (static)
-> in M3 and wired in M5.
+### Milestone 6 — Local persistence (last)
+7. **Local storage** `[MOH-31]` — save/restore review state, mastery, settings, and
+   the study log once the model above is final. Powers the Progress calendar/counts
+   and survives refresh.
+
+> Why teaching before persistence (D17): the teaching layer adds lessons, formats,
+> and mastery to the data shape; persisting first would store a schema we'd then
+> have to migrate. Settle the model, then save it.
 
 ---
 
