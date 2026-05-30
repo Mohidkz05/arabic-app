@@ -40,7 +40,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <SettingsProvider>
           {/* pb leaves room for the fixed bottom nav (hidden during review). */}
-          <div className="flex flex-1 flex-col pb-20">{children}</div>
+          <div className="flex flex-1 flex-col pb-24">{children}</div>
           <BottomNav />
         </SettingsProvider>
       </body>

@@ -162,7 +162,6 @@ export function ReviewSession() {
             key={c.id}
             tiles={c.tiles}
             distractorTiles={c.distractorTiles}
-            correctAnswer={c.answer}
             result={result}
             onSubmit={answerWith}
           />
@@ -225,14 +224,12 @@ export function ReviewSession() {
         {result === "incorrect" && (
           <div className="flex flex-col gap-3">
             <p className="text-error font-medium">Not quite.</p>
-            {format !== "build" && (
-              <p className="text-muted text-sm">
-                Answer:{" "}
-                <span className="text-ink text-xl" lang="ar" dir="rtl">
-                  {c.answer}
-                </span>
-              </p>
-            )}
+            <p className="text-muted text-sm">
+              Answer:{" "}
+              <span className="text-ink text-xl" lang="ar" dir="rtl">
+                {c.answer}
+              </span>
+            </p>
             {note && <p className="text-muted text-sm">{note}</p>}
             <Button
               size="sm"

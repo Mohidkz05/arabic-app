@@ -44,7 +44,7 @@ export function StudyCalendar({
             <span
               key={i}
               className={cn(
-                "flex aspect-square items-center justify-center rounded-md text-sm",
+                "flex h-10 items-center justify-center rounded-md text-sm",
                 studied
                   ? "bg-primary text-on-primary font-medium"
                   : "text-muted",

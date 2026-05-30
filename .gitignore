@@ -48,6 +48,7 @@ next-env.d.ts
 /.setup-node.sh
 /.scaffold.sh
 .claude/settings.local.json
+.claude/launch.json
 
 # Windows alternate-data-stream cruft (from copying files in from Windows)
 *:Zone.Identifier

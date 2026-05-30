@@ -13,7 +13,6 @@ interface Tile {
 interface TokenBuilderProps {
   tiles: string[];
   distractorTiles?: string[];
-  correctAnswer: string;
   /** null while answering; set once submitted/revealed. */
   result: "correct" | "incorrect" | null;
   onSubmit: (assembled: string) => void;
@@ -27,7 +26,6 @@ interface TokenBuilderProps {
 export function TokenBuilder({
   tiles,
   distractorTiles = [],
-  correctAnswer,
   result,
   onSubmit,
 }: TokenBuilderProps) {
@@ -77,15 +75,6 @@ export function TokenBuilder({
           </button>
         ))}
       </div>
-
-      {answered && result === "incorrect" && (
-        <p className="text-muted text-sm">
-          Correct answer:{" "}
-          <span className="text-ink text-xl" lang="ar" dir="rtl">
-            {correctAnswer}
-          </span>
-        </p>
-      )}
 
       {!answered && (
         <>
