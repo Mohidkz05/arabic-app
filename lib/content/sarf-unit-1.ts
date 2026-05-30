@@ -3,9 +3,10 @@
  *
  * STARTER SET. Original, hand-authored cards covering basic morphological facts
  * (facts, not copyrightable). Full unit (~15–25 cards) is Milestone 4 / MOH-27.
- * Each card declares an objective answer format (D12): "select" (tap a choice)
- * or "build" (tap tiles to assemble — no Arabic keyboard needed). For "build",
- * `tiles` joined in order must equal `answer` exactly.
+ *
+ * Prompts lead with **plain meaning** ("she wrote") so a beginner can start cold;
+ * the grammar term lives in `note` as light teaching (D15). Each card declares an
+ * objective format (D12). For "build", `tiles` joined in order must equal `answer`.
  */
 import type { SarfCard } from "./schema";
 
@@ -17,12 +18,11 @@ export const sarfUnit1: SarfCard[] = [
     pattern: "فَعَلَ",
     skill: "conjugate",
     format: "build",
-    prompt:
-      "Build كَتَبَ (to write) for the 3rd person feminine singular, past tense.",
+    prompt: "Build the verb for “she wrote”. Start from كَتَبَ (“he wrote”).",
     answer: "كَتَبَتْ",
     tiles: ["كَ", "تَ", "بَ", "تْ"],
     distractorTiles: ["نَ", "تِ", "وا"],
-    note: "Past-tense 3rd-person feminine singular attaches ـَتْ to the base.",
+    note: "Adding ـَتْ makes it “she” (feminine singular). Grammar name: 3rd-person feminine singular.",
   },
   {
     id: "sarf-1-kataba-masc-dual",
@@ -32,10 +32,10 @@ export const sarfUnit1: SarfCard[] = [
     skill: "conjugate",
     format: "select",
     prompt:
-      "Which is كَتَبَ (to write) for the 3rd person masculine dual, past tense?",
+      "Which word means “the two of them (m) wrote”? Base: كَتَبَ (“he wrote”).",
     answer: "كَتَبَا",
     choices: ["كَتَبَا", "كَتَبَتْ", "كَتَبُوا", "كَتَبْنَ"],
-    note: "The masculine dual attaches ـَا.",
+    note: "The ending ـَا marks exactly two (the masculine dual).",
   },
   {
     id: "sarf-1-darasa-masc-plural",
@@ -45,11 +45,11 @@ export const sarfUnit1: SarfCard[] = [
     skill: "conjugate",
     format: "build",
     prompt:
-      "Build دَرَسَ (to study) for the 3rd person masculine plural, past tense.",
+      "Build the verb for “they (m) studied”. Start from دَرَسَ (“he studied”).",
     answer: "دَرَسُوا",
     tiles: ["دَ", "رَ", "سُ", "وا"],
     distractorTiles: ["تْ", "نَ", "بَ"],
-    note: "The masculine plural attaches ـُوا.",
+    note: "The ending ـُوا marks a group of three or more (the masculine plural).",
   },
   {
     id: "sarf-1-identify-nasara",
@@ -58,10 +58,11 @@ export const sarfUnit1: SarfCard[] = [
     pattern: "فَعَلَ",
     skill: "identify-pattern",
     format: "select",
-    prompt: "What is the wazn (pattern) of نَصَرَ?",
+    prompt:
+      "Arabic verbs follow patterns written with ف-ع-ل. Which pattern fits نَصَرَ (“he helped”)?",
     answer: "فَعَلَ",
     choices: ["فَعَلَ", "فَعُلَ", "فَعِلَ", "فَاعَلَ"],
-    note: "Map the radicals onto ف-ع-ل: ن→ف, ص→ع, ر→ل.",
+    note: "Line the root up with ف-ع-ل: ن→ف, ص→ع, ر→ل.",
   },
   {
     id: "sarf-1-identify-fataha",
@@ -70,9 +71,10 @@ export const sarfUnit1: SarfCard[] = [
     pattern: "فَعَلَ",
     skill: "identify-pattern",
     format: "select",
-    prompt: "What is the wazn (pattern) of فَتَحَ?",
+    prompt: "Which pattern fits فَتَحَ (“he opened”)?",
     answer: "فَعَلَ",
     choices: ["فَعَلَ", "فَعَّلَ", "أَفْعَلَ", "فَاعَلَ"],
+    note: "Three plain root letters, each with a fatḥa → the pattern فَعَلَ.",
   },
   {
     id: "sarf-1-derive-jalasa",
@@ -81,9 +83,10 @@ export const sarfUnit1: SarfCard[] = [
     pattern: "فَعَلَ",
     skill: "derive",
     format: "build",
-    prompt: "Apply the wazn فَعَلَ to the root ج-ل-س (to sit).",
+    prompt: "Make the basic “he did” verb from the root ج-ل-س (“to sit”).",
     answer: "جَلَسَ",
     tiles: ["جَ", "لَ", "سَ"],
     distractorTiles: ["مَ", "تُ", "نْ"],
+    note: "Pour the root into the pattern فَعَلَ → جَلَسَ.",
   },
 ];

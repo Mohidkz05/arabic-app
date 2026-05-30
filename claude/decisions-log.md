@@ -90,3 +90,17 @@ leaderboards — research shows extrinsic rewards/comparison undermine intrinsic
 motivation (overjustification), and it's the Duolingo model the product rejects.
 Principle: *reward competence and meaning, not currency and comparison.* →
 `rewards-and-progression.md`, MOH-56–59.
+
+### D15 — Add a teaching layer (teach → practice → review), kept micro ✅
+*2026-05-30. Updates D9 (drill-first was the right MVP call; now closing the gap.)*
+Novices can't retrieve what was never taught (worked-example + expertise-reversal
+effects). Add plain-language prompts + glossary, a ~20-sec worked-example teach
+step before first practice, a units→lessons pathway, and scaffolding that fades
+with mastery. Keep teaching **micro**, not textbook pages. → Epic MOH-60,
+`teaching-and-pathways.md`.
+
+### D16 — Variety of answer formats (fatigue-adverse), recognition → recall ✅
+*2026-05-30.* Rotate formats so sessions don't feel monotonous: matching
+(onboarding/recognition) → select/cloze → build/typed → ordering → listening.
+Formats stay **learning mechanics, not minigames** (per D14). → MOH-65, MOH-66,
+MOH-44, MOH-45.
