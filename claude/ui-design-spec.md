@@ -158,10 +158,46 @@ sync (`MOH-12`). The UI is built to *accept* these but ships on seed/in-memory d
 
 ---
 
-## 8. Build order (once approved)
+## 8. Expert UX review — refinements to build in (2026-05-30)
 
-1. `TopBar` + nav shell + routes for the 4 screens (`MOH-55`)
-2. Today hub (`MOH-51`)
-3. Review interaction redesign — objective answering, select + tap-to-build (`MOH-52`)
+A senior-UX pass against Nielsen heuristics + our research. These are **part of
+the M3 build**, not optional polish:
+
+- **R1 · First run → straight into a session.** A brand-new user opens *into* a
+  short session (instant value), not a cold/empty hub. Show the hub once they
+  have state. (time-to-first-value)
+- **R2 · Asymmetric advance.** Correct → brief juice, auto-advance. Incorrect →
+  **require a tap** to continue, so the correct form is actually studied. Never
+  auto-skip a wrong answer. (encoding + error visibility)
+- **R3 · Escape hatch on every card** — "Show answer / I don't know" → graded
+  *Again*. No traps. (user control & freedom)
+- **R4 · Tap-to-build affordances** — visible answer slots, tap-to-remove last
+  tile, Clear. (error recovery)
+- **R5 · Focused review mode** — hide the bottom nav during a session; one
+  subtle, resumable exit. Protects the micro-session from drop-off.
+- **R6 · Enforce the session budget** — cap the queue to the ~5-min budget (card
+  limit); don't dump the whole due pile. (microlearning ≤7 min)
+- **R7 · Honour reduced-motion & mute** for the juice; keep it snappy (<~300ms).
+
+## 9. Arabic typography & accessibility (requirement, not polish)
+
+A diacritic can *be* the answer, so legibility is correctness.
+
+- **Arabic ~20% larger** than equivalent Latin; prompts/answers larger still.
+- **line-height ≥ 1.8**, with generous vertical room so ḥarakāt/tashkīl never clip.
+- **Medium weight** (avoid thin Arabic faces).
+- Proper **RTL** handling; mixed RTL/LTR (Arabic + transliteration/English) laid
+  out correctly.
+- **Tap targets ≥ 44px**; mind Arabic density on small screens.
+- **WCAG AA contrast (4.5:1)** — re-check the muted tokens (muted text on warm
+  canvas) and adjust if they fail.
+- Screen-reader labels; transliteration/translation aids a11y.
+
+## 10. Build order (once approved)
+
+1. `TopBar` + nav shell + routes; **focused review mode (R5)** (`MOH-55`)
+2. Today hub + **first-run-into-session (R1)** (`MOH-51`)
+3. Review redesign — objective answering, select + tap-to-build with **R2/R3/R4**;
+   script-native juice (`MOH-52`, `MOH-56`)
 4. Progress (`MOH-53`) + Settings (`MOH-54`)
-5. Polish pass against principles (tap-count audit, RTL, thumb-reach)
+5. Polish pass: tap-count audit, **Arabic type + contrast (§9)**, thumb-reach
