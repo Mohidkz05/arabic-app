@@ -9,6 +9,23 @@
 /** The three learning domains the app interleaves in a session. */
 export type Domain = "sarf" | "nahw" | "vocab";
 
+/** A micro worked-example shown before a lesson's first practice (teach step). */
+export interface TeachContent {
+  /** Plain-language explanation, kept short (not a textbook page). */
+  body: string;
+  /** A single worked example (Arabic + gloss). */
+  example?: string;
+}
+
+/** An ordered lesson: a short teach step + the cards that practise it. */
+export interface Lesson {
+  id: string;
+  title: string;
+  teach: TeachContent;
+  /** Card ids practised in this lesson, in order. */
+  cardIds: string[];
+}
+
 /** The learner's self-graded recall outcome, mapped to FSRS ratings. */
 export type Grade = "again" | "hard" | "good" | "easy";
 

@@ -1,76 +1,111 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Container } from "@/components/ui";
 import { useSettings } from "@/components/providers";
-import { getAllCards } from "@/lib/content";
+import { getAllCards, getLessons } from "@/lib/content";
 import { isAnswerCorrect } from "@/lib/core/grade";
 import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
-import { buildSession, type ReviewItem } from "@/lib/core/session";
-import type { Card as CardModel, Grade } from "@/lib/core/types";
+import { buildLearningSession, cardStepCount } from "@/lib/core/learning";
+import type { Grade } from "@/lib/core/types";
 import { AnswerInput } from "./answer-input";
 import { Hint } from "./hint";
 import { ReviewFeedback } from "./review-feedback";
 import { SessionComplete } from "./session-complete";
+import { TeachStep } from "./teach-step";
 
-// Session "feel" knobs (UI spec). Named so they're discoverable and tunable.
 const AUTO_ADVANCE_MS = 1600; // R2: dwell on a correct answer before moving on
 const ON_A_ROLL_AT = 2; // show within-session momentum from this streak up
-const MAX_CONSECUTIVE_SAME = 1; // interleave: don't repeat a card type in a row
-
-const keyOf = (card: CardModel): string => card.interleaveKey ?? card.domain;
-
-function buildQueue(limit: number): ReviewItem[] {
-  const now = new Date();
-  const items = getAllCards().map((card) => ({
-    card,
-    state: newReviewState(now),
-  }));
-  return buildSession(items, {
-    now,
-    keyOf,
-    maxConsecutiveSameType: MAX_CONSECUTIVE_SAME,
-    limit,
-  });
-}
 
 type Result = "correct" | "incorrect" | null;
 
+/** Progress + within-session momentum + a subtle exit (R5). */
+function SessionHeader({
+  index,
+  total,
+  streak,
+}: {
+  index: number;
+  total: number;
+  streak: number;
+}) {
+  const progress = Math.round((index / total) * 100);
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="text-muted flex items-center justify-between text-sm">
+        <span>
+          Step {Math.min(index + 1, total)} of {total}
+        </span>
+        <div className="flex items-center gap-3">
+          {streak >= ON_A_ROLL_AT && (
+            <span className="text-secondary font-medium">
+              On a roll · {streak}
+            </span>
+          )}
+          <Link href="/" className="hover:text-ink" aria-label="End session">
+            ✕
+          </Link>
+        </div>
+      </div>
+      <div className="bg-border h-1.5 w-full overflow-hidden rounded-full">
+        <div
+          className="bg-primary h-full transition-all"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function ReviewSession() {
   const { sessionSize, showTransliteration } = useSettings();
-  const [queue] = useState<ReviewItem[]>(() => buildQueue(sessionSize));
-  // Per-card FSRS state, updated on each grade. Held in a ref (not rendered) for
-  // now; Milestone 5 (MOH-31) persists this map to local storage.
-  const statesRef = useRef<Map<string, ReviewState> | null>(null);
-  if (statesRef.current === null) {
-    statesRef.current = new Map(queue.map((it) => [it.card.id, it.state]));
-  }
+
+  // Compose the session once: the system walks lessons (teach → practice),
+  // it isn't a flat quiz (D19). FSRS state lives in a stable map (persisted in M6).
+  const [{ steps, states }] = useState(() => {
+    const now = new Date();
+    const items = getAllCards().map((card) => ({
+      card,
+      state: newReviewState(now),
+    }));
+    const byId = new Map(items.map((it) => [it.card.id, it]));
+    return {
+      steps: buildLearningSession(getLessons(), byId, { limit: sessionSize }),
+      states: new Map<string, ReviewState>(
+        items.map((it) => [it.card.id, it.state]),
+      ),
+    };
+  });
+
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result>(null);
   const [streak, setStreak] = useState(0);
 
-  const total = queue.length;
-  const card = index < total ? queue[index].card : null;
-  const cardId = card?.id ?? "";
+  const total = steps.length;
+  const step = index < total ? steps[index] : null;
 
-  const advance = useCallback(
-    (grade: Grade) => {
-      const store = statesRef.current!;
-      const s = store.get(cardId);
-      if (s) store.set(cardId, reviewCard(s, grade));
-      setIndex((i) => i + 1);
-      setResult(null);
+  const goNext = useCallback(() => {
+    setIndex((i) => i + 1);
+    setResult(null);
+  }, []);
+
+  const gradeAndAdvance = useCallback(
+    (cardId: string, grade: Grade) => {
+      const s = states.get(cardId);
+      if (s) states.set(cardId, reviewCard(s, grade));
+      goNext();
     },
-    [cardId],
+    [states, goNext],
   );
 
   // R2: auto-advance only on a CORRECT answer; wrong answers wait for the learner.
   useEffect(() => {
-    if (result !== "correct") return;
-    const t = setTimeout(() => advance("good"), AUTO_ADVANCE_MS);
+    if (result !== "correct" || step?.kind !== "card") return;
+    const id = step.item.card.id;
+    const t = setTimeout(() => gradeAndAdvance(id, "good"), AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
-  }, [result, advance]);
+  }, [result, step, gradeAndAdvance]);
 
   if (total === 0) {
     return (
@@ -91,48 +126,22 @@ export function ReviewSession() {
     );
   }
 
-  if (index >= total) return <SessionComplete reviewed={total} />;
+  if (step === null) return <SessionComplete reviewed={cardStepCount(steps)} />;
 
-  const c = card!;
-  const progress = Math.round((index / total) * 100);
-
-  function answer(given: string) {
-    const correct = isAnswerCorrect(c, given);
-    setResult(correct ? "correct" : "incorrect");
-    setStreak((s) => (correct ? s + 1 : 0));
+  if (step.kind === "teach") {
+    return (
+      <Container width="sm" className="flex flex-1 flex-col gap-6 py-8">
+        <SessionHeader index={index} total={total} streak={streak} />
+        <TeachStep lesson={step.lesson} onContinue={goNext} />
+      </Container>
+    );
   }
 
-  function giveUp() {
-    setResult("incorrect");
-    setStreak(0);
-  }
+  const c = step.item.card;
 
   return (
     <Container width="sm" className="flex flex-1 flex-col gap-6 py-8">
-      {/* Header: progress + within-session momentum + a subtle exit (R5) */}
-      <div className="flex flex-col gap-2">
-        <div className="text-muted flex items-center justify-between text-sm">
-          <span>
-            Card {index + 1} of {total}
-          </span>
-          <div className="flex items-center gap-3">
-            {streak >= ON_A_ROLL_AT && (
-              <span className="text-secondary font-medium">
-                On a roll · {streak}
-              </span>
-            )}
-            <Link href="/" className="hover:text-ink" aria-label="End session">
-              ✕
-            </Link>
-          </div>
-        </div>
-        <div className="bg-border h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            className="bg-primary h-full transition-all"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
+      <SessionHeader index={index} total={total} streak={streak} />
 
       <Card className="flex flex-col gap-5">
         <Badge tone="primary">{c.label ?? c.domain}</Badge>
@@ -142,8 +151,15 @@ export function ReviewSession() {
           key={c.id}
           card={c}
           result={result}
-          onAnswer={answer}
-          onGiveUp={giveUp}
+          onAnswer={(given) => {
+            const correct = isAnswerCorrect(c, given);
+            setResult(correct ? "correct" : "incorrect");
+            setStreak((s) => (correct ? s + 1 : 0));
+          }}
+          onGiveUp={() => {
+            setResult("incorrect");
+            setStreak(0);
+          }}
         />
 
         {result === null && <Hint note={c.note} termIds={c.terms} />}
@@ -155,7 +171,7 @@ export function ReviewSession() {
             transliteration={
               showTransliteration ? c.transliteration : undefined
             }
-            onAdvance={advance}
+            onAdvance={(g) => gradeAndAdvance(c.id, g)}
           />
         )}
       </Card>
