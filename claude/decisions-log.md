@@ -111,3 +111,22 @@ local persistence (MOH-31). **Why:** the teaching layer adds lessons, new card
 formats, and mastery to the data shape; persisting first would store a schema we'd
 immediately have to migrate. Settle the model, then save it. → phases/phase-1.md
 (M4 → M5 → M6 reorder).
+
+### D18 — In-context card help, not a standalone glossary ✅
+*2026-05-31.* People won't consult a separate reference. Make the *card* clear:
+plain-language prompts (done), **optional transliteration** (toggle, default on,
+fades with confidence), and an **on-demand "Hint"** that folds in the method note
++ term definitions. Always-on glossary chips removed. → MOH-67, MOH-61.
+
+### D19 — The system composes sessions; the learner doesn't choose ✅
+*2026-05-31.* No learn/review mode toggle and no chapter-picking. One "Start";
+the system serves due reviews (FSRS) + new material in fixed curriculum order —
+like a teacher deciding the path (avoids choice overload). A **progression tree**
+is a *read-only* orientation view, not a chooser. → MOH-68, MOH-69, MOH-63.
+
+### D20 — Content modelled on the pattern/paradigm method; evaluate arabiyya/sarf ✅
+*2026-05-31.* Teach Ṣarf the way English speakers learn it: root → wazn → form +
+paradigm tables (patterns are derivable, not rote). Evaluate the open
+`arabiyya/sarf` JSON data library as a schema model and possible card-generation
+source — **pending its license**; still author originals / public-domain examples
+otherwise. → MOH-27.
