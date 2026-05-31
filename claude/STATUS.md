@@ -1,6 +1,8 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-05-31 · **Phase:** 1 (local MVP) · **Next:** Milestone 4 — Teaching layer
+**Last updated:** 2026-05-31 · **Phase:** 1 (local MVP) · **In:** Milestone 4 — Teaching layer (learning logic landed)
+
+**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63; sessions now open with a teach step, then practice — not a flat quiz). Remaining: matching/ordering formats (MOH-65/66), fading scaffolds (MOH-64), mix due reviews into sessions (MOH-68, needs persistence). Then M5 content (MOH-27), M6 persistence (MOH-31).
 
 Read this first when resuming. For the full doc map see [README.md](README.md);
 for *why* any choice was made see [decisions-log.md](decisions-log.md) (D1–D17).
