@@ -5,9 +5,9 @@
  * (facts, not copyrightable). Full unit (~15–25 cards) is Milestone 5 / MOH-27.
  *
  * Prompts lead with **plain meaning** ("she wrote") so a beginner can start cold;
- * the grammar term lives in `note` + tap-to-define `terms` (D15). Each card
- * declares an objective format (D12). For "build", `tiles` in order must equal
- * `answer`.
+ * `transliteration` + an on-demand Hint (note + terms) keep cards accessible
+ * (D15/D18). Each card declares an objective format (D12). For "build", `tiles`
+ * in order must equal `answer`.
  */
 import type { SarfCard } from "./schema";
 
@@ -21,6 +21,7 @@ export const sarfUnit1: SarfCard[] = [
     format: "build",
     prompt: "Build the verb for “she wrote”. Start from كَتَبَ (“he wrote”).",
     answer: "كَتَبَتْ",
+    transliteration: "katabat",
     tiles: ["كَ", "تَ", "بَ", "تْ"],
     distractorTiles: ["نَ", "تِ", "وا"],
     terms: ["feminine-singular", "past-tense"],
@@ -36,6 +37,7 @@ export const sarfUnit1: SarfCard[] = [
     prompt:
       "Which word means “the two of them (m) wrote”? Base: كَتَبَ (“he wrote”).",
     answer: "كَتَبَا",
+    transliteration: "katabā",
     choices: ["كَتَبَا", "كَتَبَتْ", "كَتَبُوا", "كَتَبْنَ"],
     terms: ["masculine-dual"],
     note: "The ending ـَا marks exactly two (the masculine dual).",
@@ -50,6 +52,7 @@ export const sarfUnit1: SarfCard[] = [
     prompt:
       "Build the verb for “they (m) studied”. Start from دَرَسَ (“he studied”).",
     answer: "دَرَسُوا",
+    transliteration: "darasū",
     tiles: ["دَ", "رَ", "سُ", "وا"],
     distractorTiles: ["تْ", "نَ", "بَ"],
     terms: ["masculine-plural"],
@@ -65,6 +68,7 @@ export const sarfUnit1: SarfCard[] = [
     prompt:
       "Arabic verbs follow patterns written with ف-ع-ل. Which pattern fits نَصَرَ (“he helped”)?",
     answer: "فَعَلَ",
+    transliteration: "faʿala",
     choices: ["فَعَلَ", "فَعُلَ", "فَعِلَ", "فَاعَلَ"],
     terms: ["pattern", "root"],
     note: "Line the root up with ف-ع-ل: ن→ف, ص→ع, ر→ل.",
@@ -78,6 +82,7 @@ export const sarfUnit1: SarfCard[] = [
     format: "select",
     prompt: "Which pattern fits فَتَحَ (“he opened”)?",
     answer: "فَعَلَ",
+    transliteration: "faʿala",
     choices: ["فَعَلَ", "فَعَّلَ", "أَفْعَلَ", "فَاعَلَ"],
     terms: ["pattern"],
     note: "Three plain root letters, each with a fatḥa → the pattern فَعَلَ.",
@@ -91,6 +96,7 @@ export const sarfUnit1: SarfCard[] = [
     format: "build",
     prompt: "Make the basic “he did” verb from the root ج-ل-س (“to sit”).",
     answer: "جَلَسَ",
+    transliteration: "jalasa",
     tiles: ["جَ", "لَ", "سَ"],
     distractorTiles: ["مَ", "تُ", "نْ"],
     terms: ["root", "pattern"],

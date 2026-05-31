@@ -9,16 +9,27 @@ import type { Card, Grade } from "@/lib/core/types";
 export function ReviewFeedback({
   card,
   result,
+  transliteration,
   onAdvance,
 }: {
   card: Card;
   result: "correct" | "incorrect";
+  /** Romanization to show under the answer (when the toggle is on). */
+  transliteration?: string;
   onAdvance: (grade: Grade) => void;
 }) {
   if (result === "correct") {
     return (
       <div className="flex flex-col gap-3">
         <p className="text-success font-medium">Correct ✓</p>
+        {transliteration && (
+          <p className="text-muted text-sm">
+            <span lang="ar" dir="rtl">
+              {card.answer}
+            </span>{" "}
+            · <span className="italic">{transliteration}</span>
+          </p>
+        )}
         {card.note && <p className="text-muted text-sm">{card.note}</p>}
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={() => onAdvance("good")}>
@@ -43,6 +54,9 @@ export function ReviewFeedback({
         <span className="text-ink text-xl" lang="ar" dir="rtl">
           {card.answer}
         </span>
+        {transliteration && (
+          <span className="italic"> · {transliteration}</span>
+        )}
       </p>
       {card.note && <p className="text-muted text-sm">{card.note}</p>}
       <Button size="sm" onClick={() => onAdvance("again")} className="w-fit">

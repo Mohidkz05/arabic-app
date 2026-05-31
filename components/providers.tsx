@@ -11,8 +11,11 @@ interface Settings {
   sessionSize: number;
   /** Identity statement (identity-based habits). */
   identity: string;
+  /** Show romanized transliteration of Arabic as a reading aid (D18). */
+  showTransliteration: boolean;
   setSessionSize: (n: number) => void;
   setIdentity: (s: string) => void;
+  setShowTransliteration: (b: boolean) => void;
 }
 
 /** Rough minutes for a given card count (~35s/card), for friendly labels. */
@@ -29,10 +32,20 @@ const SettingsContext = createContext<Settings | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [sessionSize, setSessionSize] = useState(DEFAULT_SESSION);
   const [identity, setIdentity] = useState("I study Arabic every day.");
+  // Default on — helps absolute beginners read/pronounce; they can switch it off
+  // as they gain confidence (scaffolding that fades).
+  const [showTransliteration, setShowTransliteration] = useState(true);
 
   return (
     <SettingsContext.Provider
-      value={{ sessionSize, identity, setSessionSize, setIdentity }}
+      value={{
+        sessionSize,
+        identity,
+        showTransliteration,
+        setSessionSize,
+        setIdentity,
+        setShowTransliteration,
+      }}
     >
       {children}
     </SettingsContext.Provider>

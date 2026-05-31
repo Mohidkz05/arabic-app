@@ -36,6 +36,8 @@ export interface Card {
   prompt: string;
   /** The expected answer, revealed for self-grading. */
   answer: string;
+  /** Romanized transliteration of the answer (reading/pronunciation aid). */
+  transliteration?: string;
   /** Vocab/grammar context — example sentence, never an isolated word. */
   example?: string;
   /** Short post-answer hint ("why" this is the answer). */

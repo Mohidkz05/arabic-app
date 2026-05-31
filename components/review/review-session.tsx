@@ -10,7 +10,7 @@ import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
 import { buildSession, type ReviewItem } from "@/lib/core/session";
 import type { Card as CardModel, Grade } from "@/lib/core/types";
 import { AnswerInput } from "./answer-input";
-import { GlossaryChips } from "./glossary-chips";
+import { Hint } from "./hint";
 import { ReviewFeedback } from "./review-feedback";
 import { SessionComplete } from "./session-complete";
 
@@ -38,7 +38,7 @@ function buildQueue(limit: number): ReviewItem[] {
 type Result = "correct" | "incorrect" | null;
 
 export function ReviewSession() {
-  const { sessionSize } = useSettings();
+  const { sessionSize, showTransliteration } = useSettings();
   const [queue] = useState<ReviewItem[]>(() => buildQueue(sessionSize));
   // Per-card FSRS state, updated on each grade. Held in a ref (not rendered) for
   // now; Milestone 5 (MOH-31) persists this map to local storage.
@@ -137,7 +137,6 @@ export function ReviewSession() {
       <Card className="flex flex-col gap-5">
         <Badge tone="primary">{c.label ?? c.domain}</Badge>
         <p className="text-ink text-xl">{c.prompt}</p>
-        <GlossaryChips termIds={c.terms} />
 
         <AnswerInput
           key={c.id}
@@ -147,8 +146,17 @@ export function ReviewSession() {
           onGiveUp={giveUp}
         />
 
+        {result === null && <Hint note={c.note} termIds={c.terms} />}
+
         {result !== null && (
-          <ReviewFeedback card={c} result={result} onAdvance={advance} />
+          <ReviewFeedback
+            card={c}
+            result={result}
+            transliteration={
+              showTransliteration ? c.transliteration : undefined
+            }
+            onAdvance={advance}
+          />
         )}
       </Card>
     </Container>

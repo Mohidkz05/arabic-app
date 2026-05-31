@@ -9,7 +9,14 @@ import {
 } from "@/components/providers";
 
 export default function SettingsPage() {
-  const { sessionSize, setSessionSize, identity, setIdentity } = useSettings();
+  const {
+    sessionSize,
+    setSessionSize,
+    identity,
+    setIdentity,
+    showTransliteration,
+    setShowTransliteration,
+  } = useSettings();
 
   return (
     <Container width="md" className="flex flex-1 flex-col gap-6 py-12">
@@ -66,6 +73,24 @@ export default function SettingsPage() {
           onChange={(e) => setIdentity(e.target.value)}
           dir="ltr"
         />
+      </Card>
+
+      <Card className="flex flex-row items-center justify-between gap-4">
+        <div className="flex flex-col">
+          <span className="text-ink font-medium">Transliteration</span>
+          <span className="text-muted text-sm">
+            Show romanized pronunciation (e.g. “katabat”) alongside Arabic.
+          </span>
+        </div>
+        <Button
+          variant={showTransliteration ? "primary" : "outline"}
+          size="sm"
+          role="switch"
+          aria-checked={showTransliteration}
+          onClick={() => setShowTransliteration(!showTransliteration)}
+        >
+          {showTransliteration ? "On" : "Off"}
+        </Button>
       </Card>
 
       <p className="text-muted text-sm">
