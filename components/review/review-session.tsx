@@ -10,6 +10,7 @@ import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
 import { buildSession, type ReviewItem } from "@/lib/core/session";
 import type { Card as CardModel, Grade } from "@/lib/core/types";
 import { AnswerInput } from "./answer-input";
+import { GlossaryChips } from "./glossary-chips";
 import { ReviewFeedback } from "./review-feedback";
 import { SessionComplete } from "./session-complete";
 
@@ -136,6 +137,7 @@ export function ReviewSession() {
       <Card className="flex flex-col gap-5">
         <Badge tone="primary">{c.label ?? c.domain}</Badge>
         <p className="text-ink text-xl">{c.prompt}</p>
+        <GlossaryChips termIds={c.terms} />
 
         <AnswerInput
           key={c.id}

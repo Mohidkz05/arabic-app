@@ -2,11 +2,12 @@
  * Ṣarf Unit 1 — the sound triliteral past-tense verb (الفِعْل الماضي الصحيح).
  *
  * STARTER SET. Original, hand-authored cards covering basic morphological facts
- * (facts, not copyrightable). Full unit (~15–25 cards) is Milestone 4 / MOH-27.
+ * (facts, not copyrightable). Full unit (~15–25 cards) is Milestone 5 / MOH-27.
  *
  * Prompts lead with **plain meaning** ("she wrote") so a beginner can start cold;
- * the grammar term lives in `note` as light teaching (D15). Each card declares an
- * objective format (D12). For "build", `tiles` joined in order must equal `answer`.
+ * the grammar term lives in `note` + tap-to-define `terms` (D15). Each card
+ * declares an objective format (D12). For "build", `tiles` in order must equal
+ * `answer`.
  */
 import type { SarfCard } from "./schema";
 
@@ -22,6 +23,7 @@ export const sarfUnit1: SarfCard[] = [
     answer: "كَتَبَتْ",
     tiles: ["كَ", "تَ", "بَ", "تْ"],
     distractorTiles: ["نَ", "تِ", "وا"],
+    terms: ["feminine-singular", "past-tense"],
     note: "Adding ـَتْ makes it “she” (feminine singular). Grammar name: 3rd-person feminine singular.",
   },
   {
@@ -35,6 +37,7 @@ export const sarfUnit1: SarfCard[] = [
       "Which word means “the two of them (m) wrote”? Base: كَتَبَ (“he wrote”).",
     answer: "كَتَبَا",
     choices: ["كَتَبَا", "كَتَبَتْ", "كَتَبُوا", "كَتَبْنَ"],
+    terms: ["masculine-dual"],
     note: "The ending ـَا marks exactly two (the masculine dual).",
   },
   {
@@ -49,6 +52,7 @@ export const sarfUnit1: SarfCard[] = [
     answer: "دَرَسُوا",
     tiles: ["دَ", "رَ", "سُ", "وا"],
     distractorTiles: ["تْ", "نَ", "بَ"],
+    terms: ["masculine-plural"],
     note: "The ending ـُوا marks a group of three or more (the masculine plural).",
   },
   {
@@ -62,6 +66,7 @@ export const sarfUnit1: SarfCard[] = [
       "Arabic verbs follow patterns written with ف-ع-ل. Which pattern fits نَصَرَ (“he helped”)?",
     answer: "فَعَلَ",
     choices: ["فَعَلَ", "فَعُلَ", "فَعِلَ", "فَاعَلَ"],
+    terms: ["pattern", "root"],
     note: "Line the root up with ف-ع-ل: ن→ف, ص→ع, ر→ل.",
   },
   {
@@ -74,6 +79,7 @@ export const sarfUnit1: SarfCard[] = [
     prompt: "Which pattern fits فَتَحَ (“he opened”)?",
     answer: "فَعَلَ",
     choices: ["فَعَلَ", "فَعَّلَ", "أَفْعَلَ", "فَاعَلَ"],
+    terms: ["pattern"],
     note: "Three plain root letters, each with a fatḥa → the pattern فَعَلَ.",
   },
   {
@@ -87,6 +93,7 @@ export const sarfUnit1: SarfCard[] = [
     answer: "جَلَسَ",
     tiles: ["جَ", "لَ", "سَ"],
     distractorTiles: ["مَ", "تُ", "نْ"],
+    terms: ["root", "pattern"],
     note: "Pour the root into the pattern فَعَلَ → جَلَسَ.",
   },
 ];

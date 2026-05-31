@@ -44,6 +44,8 @@ export interface Card {
   label?: string;
   /** Grouping key for interleaving within a session; falls back to domain. */
   interleaveKey?: string;
+  /** Glossary term ids relevant to this card (tap-to-define chips). */
+  terms?: string[];
   /** Tags for clustering (root, wazn/pattern, topic). */
   tags?: string[];
   /** How to present it for recall. Defaults to "flip" when unset. */
