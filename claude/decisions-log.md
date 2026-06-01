@@ -188,3 +188,19 @@ never the full "mountain" (distance = pressure + demotivation); SDT competence i
 fed by mastery feedback and starved by overwhelm; and this is the explicit
 opposite of the Reels/TikTok variable-reward, no-stopping-cue loop. → MOH-69,
 D19, D14, D8, D10, D11, MOH-57.
+
+### D23 — Authored content stays typed-in-repo behind the loader; Supabase is for user-state ✅
+*2026-06-02.* **Authored content** (cards, lessons) and **user state** (FSRS
+review state, mastery, settings, study log) are different data with different
+homes. Authored content stays as **typed TS data in `lib/content/`**, read only
+through the `getAllCards()`/`getLessons()` **loader seam** (`index.ts`) — so the
+source is swappable without touching core/UI. **Why TS over JSON now:**
+compile-time validation against `Card`/`SarfCard` (tsc catches authoring errors),
+no parser/fetch, and the schema is still settling (D17). **JSON later** only when
+content is authored by non-devs, edited without a rebuild, or **generated from an
+external source** (the `arabiyya/sarf` library, D20) — then JSON + a runtime
+validator behind the same loader. **Supabase** (D3) is the firm target for
+**user-state** (M6 local persistence MOH-31 → Supabase Phase 2); moving *content*
+into Supabase is optional and only if a content-management/authoring UI is wanted.
+Migration cost is near-zero because of the loader seam (TS objects ≅ JSON).
+→ MOH-27, MOH-31, D1/D2/D3/D17/D20.
