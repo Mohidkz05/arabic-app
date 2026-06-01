@@ -75,8 +75,9 @@ accounts/Supabase `[MOH-12]`, more domains (Naḥw/vocab). See
 ## Dev environment notes
 
 - Develop **inside WSL Ubuntu 24.04**; repo at `/home/mohid/projects/arabic-app`.
-- The agent reaches WSL from Windows, so it runs commands via
-  `MSYS_NO_PATHCONV=1 wsl.exe -d ubuntu-24.04 -- bash .../.dev.sh <cmd>` and must
-  format tool-authored (root-owned) files via a root-side prettier run. A human
-  in a normal WSL terminal just uses `pnpm …` directly.
-- Preview/screenshots: `.claude/launch.json` config name `dev` (gitignored).
+- **If the agent is running inside WSL (current setup):** run `pnpm …` directly;
+  HMR/file-ownership all work normally. `pnpm dev` → http://localhost:3000.
+- The gitignored `.dev.sh`, `.fmt-root.sh`, `.claude/launch.json` were workarounds
+  for a *previous Windows-hosted* agent (reaching into WSL over a share — broke
+  HMR and made files root-owned). **Ignore them when running inside WSL.** If you
+  ever find stray root-owned files from that era, `sudo chown -R mohid:mohid .`.
