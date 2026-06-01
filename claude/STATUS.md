@@ -1,8 +1,8 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-05-31 · **Phase:** 1 (local MVP) · **In:** Milestone 4 — Teaching layer (learning logic landed)
+**Last updated:** 2026-06-02 · **Phase:** 1 (local MVP) · **In:** Milestone 4 — Teaching layer (formats landing)
 
-**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63; sessions now open with a teach step, then practice — not a flat quiz). Remaining: matching/ordering formats (MOH-65/66), fading scaffolds (MOH-64), mix due reviews into sessions (MOH-68, needs persistence). Then M5 content (MOH-27), M6 persistence (MOH-31).
+**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66) formats** (grading moved into `AnswerInput`/core; `MatchBoard` + parametrized `TokenBuilder`). Remaining: fading scaffolds (MOH-64), mix due reviews into sessions (MOH-68, needs persistence). Then M5 content (MOH-27, now with verified D21 chronology), M6 persistence (MOH-31). Progression-tree model speced (D22/MOH-69, Phase 2).
 
 Read this first when resuming. For the full doc map see [README.md](README.md);
 for *why* any choice was made see [decisions-log.md](decisions-log.md) (D1–D17).
@@ -49,12 +49,12 @@ Checks: `pnpm test` · `pnpm lint` · `pnpm format` · `pnpm exec tsc --noEmit`.
 
 ## Roadmap — remaining Phase 1 (in order, D17)
 
-**▶ M4 — Teaching layer & pathways** `[Epic MOH-60]` ← start here
-1. Plain-language prompts + **tap-to-define glossary** `[MOH-61]` (prompts done; glossary TODO)
-2. **Micro worked-example teach step** before first practice `[MOH-62]`
-3. **Curriculum pathway**: units → lessons (teach→practice→review) `[MOH-63]`
-4. **Format variety**: matching `[MOH-65]`, ordering `[MOH-66]`, cloze `[MOH-44]`
-5. **Fading scaffolds** as mastery grows `[MOH-64]`
+**▶ M4 — Teaching layer & pathways** `[Epic MOH-60]`
+1. ✅ Plain-language prompts + in-context Hint/transliteration `[MOH-61/67]`
+2. ✅ **Micro worked-example teach step** before first practice `[MOH-62]`
+3. ✅ **Curriculum pathway**: units → lessons (teach→practice→review) `[MOH-63]`
+4. ✅ **Format variety**: matching `[MOH-65]` + ordering `[MOH-66]` (cloze `[MOH-44]` → Phase 2)
+5. ◀ **Fading scaffolds** as mastery grows `[MOH-64]` ← next (needs per-item mastery MOH-57)
 
 **M5 — Content** `[MOH-27]` — author the full Ṣarf unit (~15–25 cards) into the pathway.
 
