@@ -125,8 +125,66 @@ like a teacher deciding the path (avoids choice overload). A **progression tree*
 is a *read-only* orientation view, not a chooser. → MOH-68, MOH-69, MOH-63.
 
 ### D20 — Content modelled on the pattern/paradigm method; evaluate arabiyya/sarf ✅
-*2026-05-31.* Teach Ṣarf the way English speakers learn it: root → wazn → form +
+*2026-05-31. Chronology refined by D21.* Teach Ṣarf the way English speakers learn it: root → wazn → form +
 paradigm tables (patterns are derivable, not rote). Evaluate the open
 `arabiyya/sarf` JSON data library as a schema model and possible card-generation
 source — **pending its license**; still author originals / public-domain examples
 otherwise. → MOH-27.
+
+### D21 — Ṣarf chronology (verified vs Tasheel) + two-axis form labelling ✅
+*2026-06-02. Refines D20.* **Verified against the source PDFs** (Tasheel us-Ṣarf
+Parts 1–4 + "The Science of Ṣarf" L1; English layers extracted via `pdftotext`,
+since the Arabic is a non-Unicode glyph font). Both texts agree the 6 abwāb are
+**not** taught in a vacuum — you first need the māḍī/muḍāriʿ idea and the wazn.
+Correcting the initial draft ("abwāb literally first"), the **sequence** is:
+
+1. **Word-building** — root (جذر) + the scale/mīzān (ف-ع-ل); mujarrad vs mazīd.
+2. **Māḍī & muḍāriʿ** introduced on one concrete Form I verb (what the tenses are).
+3. **The 6 أبواب** as the organizing framework — every Form I verb is one of six
+   māḍī–muḍāriʿ vowel combinations: نَصَرَ a–u, ضَرَبَ a–i, فَتَحَ a–a, سَمِعَ i–a,
+   كَرُمَ u–u, حَسِبَ i–i. (Science-of-Ṣarf foregrounds this early; Tasheel reaches
+   it after fully conjugating one verb — we take the earlier framing, lighter for
+   short-attention learners: map before territory.)
+4. **Full Form I conjugation** across persons/number/gender (the ~14-form
+   paradigm): māḍī, muḍāriʿ, negatives/emphatics, **amr**, **nahy**.
+5. **Form I derivatives:** maṣdar, ism fāʿil, ism mafʿūl, ism makān/zamān,
+   ism ālah, ism tafḍīl. (Tasheel Part 1.)
+6. **Mazīd (derived) forms** — triliteral mazīd II–X & rubāʿī: pattern + meaning
+   (causative/intensive/reciprocal/reflexive…). (Tasheel Part 2.)
+7. **Verb categories by root composition** ("seven categories"): sālim, mahmūz,
+   muḍāʿaf, then weak — mithāl, ajwaf, nāqis, lafīf — with iʿlāl/idghām laws.
+   (Tasheel Part 3.)
+8. **Advanced:** quadriliteral detail; noun morphology (jamʿ taksīr, taṣghīr,
+   nisbah). (Tasheel Part 4 / Phase 2.)
+
+**Two-axis labelling:** (1) **form number** in Hans-Wehr Roman numerals (I–X) —
+the dictionary lingua franca, so the app's knowledge transfers; emphasise
+high-frequency II/III/IV/V/VIII/X, de-emphasise rare IX/VI/VII — and (2) for
+Form I, its **bāb**. They're independent: the bāb is an *intra-Form-I*
+classification that gates the muḍāriʿ vowel and isn't predictable from the root
+(Hans Wehr's citation vowel, e.g. "kataba *u*"); the Roman numeral is the
+*inter-form* axis. **Schema:** model `form` (I–X) and `bab` (Form-I only) as
+separate fields, not one "pattern" string. Source order is a spine, adapted not
+copied (D4). → MOH-27, MOH-66 (ordering can drill abwāb/paradigm sequences).
+
+### D22 — Progression view = read-only mastery map, "reveal-near / fog-far" ✅
+*2026-06-02.* The progression tree (D19's read-only orientation view, MOH-69) uses
+a **three-zone** model at the grain of the D21 macro-stages (~8 nodes, each
+expanding to its lessons only when current):
+1. **Behind (done)** — fully shown, coloured by **mastery state** (new/learning/
+   solid, from FSRS / MOH-57). Competence feedback, not a score.
+2. **Ahead — reveal the next 2 steps**, named, with a one-line "what you'll be
+   able to do." This is the deliberate *moderate* curiosity gap.
+3. **Horizon — fogged.** A silhouette ("more, later"); **no detail, no count, no
+   %, no padlocks.**
+**Hard nos** (keep it off the dopamine-casino schedule): no global completion %,
+no "N to go", no locks (loss-framing, D8/D14), no variable/surprise reveals
+(predictable, *not* slot-machine), and it stays a **bounded glanceable map**
+(≤2 taps, D11) — not a scrollable feed; the bounded session keeps its stopping
+cue (MOH-30). **Why:** information-gap curiosity peaks at a *moderate* gap and
+turns aversive (overwhelm) when too large (Loewenstein 1994); the Zeigarnik open
+loop pulls returns; goal-gradient is exploited only at the *current-module* scale,
+never the full "mountain" (distance = pressure + demotivation); SDT competence is
+fed by mastery feedback and starved by overwhelm; and this is the explicit
+opposite of the Reels/TikTok variable-reward, no-stopping-cue loop. → MOH-69,
+D19, D14, D8, D10, D11, MOH-57.
