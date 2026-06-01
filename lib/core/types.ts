@@ -36,11 +36,21 @@ export type Grade = "again" | "hard" | "good" | "easy";
  *  - "build"  — tap {@link Card.tiles} (+ distractors) to assemble the answer
  *               (production-level recall, no Arabic keyboard needed)
  *  - "typed"  — type the answer
+ *  - "match"  — connect each left item to its right item ({@link Card.pairs});
+ *               the lowest-barrier recognition format (D16, onboarding)
  *  - "flip"   — recall mentally, then reveal (fallback)
  * More formats (cloze, listen) arrive in Phase 2 (MOH-44). The review UI
  * switches on this field, so adding a format doesn't touch existing cards.
  */
-export type CardFormat = "flip" | "typed" | "select" | "build";
+export type CardFormat = "flip" | "typed" | "select" | "build" | "match";
+
+/** One pair the learner connects in a "match" card. */
+export interface MatchPair {
+  /** Cue side (e.g. a root); stays in authored order as the column of prompts. */
+  left: string;
+  /** The item that correctly pairs with {@link left} (e.g. its derived form). */
+  right: string;
+}
 
 /**
  * A reviewable item's content, independent of any learner's memory state.
@@ -75,4 +85,6 @@ export interface Card {
   tiles?: string[];
   /** "build" format: extra wrong tiles mixed into the tile bank. */
   distractorTiles?: string[];
+  /** "match" format: the pairs to connect (left↔right). */
+  pairs?: MatchPair[];
 }

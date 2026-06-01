@@ -15,6 +15,7 @@ export const lessons: Lesson[] = [
       example: "root ك-ت-ب + pattern فَعَلَ → كَتَبَ (kataba) — “he wrote”",
     },
     cardIds: [
+      "sarf-1-match-root-form",
       "sarf-1-identify-nasara",
       "sarf-1-identify-fataha",
       "sarf-1-derive-jalasa",

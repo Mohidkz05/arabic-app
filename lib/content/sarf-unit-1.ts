@@ -13,6 +13,25 @@ import type { SarfCard } from "./schema";
 
 export const sarfUnit1: SarfCard[] = [
   {
+    id: "sarf-1-match-root-form",
+    domain: "sarf",
+    root: "ك ت ب", // representative; this recognition card spans several roots
+    pattern: "فَعَلَ",
+    skill: "derive",
+    format: "match",
+    prompt: "Match each root to its basic “he did” verb (the pattern فَعَلَ).",
+    // Not shown to the learner — the board reveals the pairing. Kept readable.
+    answer: "root → فَعَلَ verb",
+    pairs: [
+      { left: "ك-ت-ب", right: "كَتَبَ" },
+      { left: "ج-ل-س", right: "جَلَسَ" },
+      { left: "د-ر-س", right: "دَرَسَ" },
+      { left: "ف-ت-ح", right: "فَتَحَ" },
+    ],
+    terms: ["root", "pattern"],
+    note: "Each root keeps its three letters in order; the pattern فَعَلَ just pours in the vowels (a-a-a).",
+  },
+  {
     id: "sarf-1-kataba-fem-sing",
     domain: "sarf",
     root: "ك ت ب",

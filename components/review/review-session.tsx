@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Container } from "@/components/ui";
 import { useSettings } from "@/components/providers";
 import { getAllCards, getLessons } from "@/lib/content";
-import { isAnswerCorrect } from "@/lib/core/grade";
 import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
 import { buildLearningSession, cardStepCount } from "@/lib/core/learning";
 import type { Grade } from "@/lib/core/types";
@@ -151,8 +150,7 @@ export function ReviewSession() {
           key={c.id}
           card={c}
           result={result}
-          onAnswer={(given) => {
-            const correct = isAnswerCorrect(c, given);
+          onAnswer={(correct) => {
             setResult(correct ? "correct" : "incorrect");
             setStreak((s) => (correct ? s + 1 : 0));
           }}

@@ -2,15 +2,18 @@
 
 import { useState } from "react";
 import { Button, Input } from "@/components/ui";
+import { isAnswerCorrect, isMatchCorrect } from "@/lib/core/grade";
 import type { Card } from "@/lib/core/types";
 import { AnswerOptions } from "./answer-options";
+import { MatchBoard } from "./match-board";
 import { TokenBuilder } from "./token-builder";
 
 type Result = "correct" | "incorrect" | null;
 
 /**
- * Renders the answer affordance for a card's `format` and reports the produced
- * answer. All format-specific branching lives here, so the review session stays
+ * Renders the answer affordance for a card's `format`, grades the produced answer
+ * against core (so grading stays pure and testable), and reports correctness up.
+ * All format-specific branching lives here, so the review session stays
  * format-agnostic and a new format (cloze, listen — MOH-44) is a change to this
  * one file. Mount with `key={card.id}` so input state resets per card.
  */
@@ -22,7 +25,7 @@ export function AnswerInput({
 }: {
   card: Card;
   result: Result;
-  onAnswer: (given: string) => void;
+  onAnswer: (correct: boolean) => void;
   onGiveUp: () => void;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
@@ -39,7 +42,7 @@ export function AnswerInput({
           answeredWith={picked}
           onSelect={(choice) => {
             setPicked(choice);
-            onAnswer(choice);
+            onAnswer(isAnswerCorrect(card, choice));
           }}
         />
       )}
@@ -49,7 +52,15 @@ export function AnswerInput({
           tiles={card.tiles}
           distractorTiles={card.distractorTiles}
           result={result}
-          onSubmit={onAnswer}
+          onSubmit={(assembled) => onAnswer(isAnswerCorrect(card, assembled))}
+        />
+      )}
+
+      {format === "match" && card.pairs && (
+        <MatchBoard
+          pairs={card.pairs}
+          result={result}
+          onCheck={(chosen) => onAnswer(isMatchCorrect(card, chosen))}
         />
       )}
 
@@ -57,7 +68,7 @@ export function AnswerInput({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!answered) onAnswer(typed);
+            if (!answered) onAnswer(isAnswerCorrect(card, typed));
           }}
         >
           <Input
@@ -73,7 +84,12 @@ export function AnswerInput({
       )}
 
       {(format === "flip" || format === "typed") && !answered && (
-        <Button onClick={() => onAnswer(typed)} className="w-fit">
+        <Button
+          onClick={() =>
+            onAnswer(format === "typed" ? isAnswerCorrect(card, typed) : false)
+          }
+          className="w-fit"
+        >
           {format === "typed" ? "Check" : "Reveal answer"}
         </Button>
       )}
