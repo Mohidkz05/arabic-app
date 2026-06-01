@@ -38,11 +38,19 @@ export type Grade = "again" | "hard" | "good" | "easy";
  *  - "typed"  — type the answer
  *  - "match"  — connect each left item to its right item ({@link Card.pairs});
  *               the lowest-barrier recognition format (D16, onboarding)
+ *  - "order"  — arrange {@link Card.sequence} units (words/forms) into the right
+ *               order; good for syntax and paradigm sequences (D16)
  *  - "flip"   — recall mentally, then reveal (fallback)
  * More formats (cloze, listen) arrive in Phase 2 (MOH-44). The review UI
  * switches on this field, so adding a format doesn't touch existing cards.
  */
-export type CardFormat = "flip" | "typed" | "select" | "build" | "match";
+export type CardFormat =
+  | "flip"
+  | "typed"
+  | "select"
+  | "build"
+  | "match"
+  | "order";
 
 /** One pair the learner connects in a "match" card. */
 export interface MatchPair {
@@ -87,4 +95,6 @@ export interface Card {
   distractorTiles?: string[];
   /** "match" format: the pairs to connect (left↔right). */
   pairs?: MatchPair[];
+  /** "order" format: the units (words/forms) in their correct order. */
+  sequence?: string[];
 }

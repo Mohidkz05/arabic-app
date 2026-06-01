@@ -21,4 +21,23 @@ describe("content loader", () => {
     expect(getCardsByDomain("sarf").length).toBe(getAllCards().length);
     expect(getCardsByDomain("nahw")).toEqual([]);
   });
+
+  it("keeps each card's format-specific fields consistent with its answer", () => {
+    for (const c of getAllCards()) {
+      switch (c.format) {
+        case "select":
+          expect(c.choices).toContain(c.answer);
+          break;
+        case "build":
+          expect(c.tiles?.join("")).toBe(c.answer);
+          break;
+        case "order":
+          expect(c.sequence?.join(" ")).toBe(c.answer);
+          break;
+        case "match":
+          expect(c.pairs?.length ?? 0).toBeGreaterThan(1);
+          break;
+      }
+    }
+  });
 });

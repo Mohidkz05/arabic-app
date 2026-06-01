@@ -32,6 +32,7 @@ export const lessons: Lesson[] = [
       "sarf-1-kataba-fem-sing",
       "sarf-1-kataba-masc-dual",
       "sarf-1-darasa-masc-plural",
+      "sarf-1-order-number",
     ],
   },
 ];

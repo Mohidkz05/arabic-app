@@ -78,6 +78,21 @@ export const sarfUnit1: SarfCard[] = [
     note: "The ending ـُوا marks a group of three or more (the masculine plural).",
   },
   {
+    id: "sarf-1-order-number",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    skill: "conjugate",
+    format: "order",
+    prompt:
+      "Arrange these past-tense verbs by how many did it: one → two → many.",
+    answer: "كَتَبَ كَتَبَا كَتَبُوا",
+    sequence: ["كَتَبَ", "كَتَبَا", "كَتَبُوا"],
+    transliteration: "kataba · katabā · katabū",
+    terms: ["masculine-dual", "masculine-plural"],
+    note: "The ending grows with number: bare (he) → ـَا (two) → ـُوا (three or more).",
+  },
+  {
     id: "sarf-1-identify-nasara",
     domain: "sarf",
     root: "ن ص ر",

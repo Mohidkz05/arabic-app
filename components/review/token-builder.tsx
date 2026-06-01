@@ -15,18 +15,22 @@ interface TokenBuilderProps {
   distractorTiles?: string[];
   /** null while answering; set once submitted/revealed. */
   result: "correct" | "incorrect" | null;
+  /** Joins assembled tiles into the answer string: "" for build, " " for order. */
+  separator?: string;
   onSubmit: (assembled: string) => void;
 }
 
 /**
- * "build" format: tap tiles to assemble the answer — production-level recall
- * without an Arabic keyboard. Affordances per UI spec R4: visible answer slot,
- * tap an assembled tile to remove it, and a Clear button.
+ * Tap tiles to assemble an answer in order — production-level recall without an
+ * Arabic keyboard. Powers both "build" (morpheme tiles → a word, `separator=""`)
+ * and "order" (word/form tiles → a sequence, `separator=" "`). Affordances per UI
+ * spec R4: visible answer slot, tap an assembled tile to remove it, Clear button.
  */
 export function TokenBuilder({
   tiles,
   distractorTiles = [],
   result,
+  separator = "",
   onSubmit,
 }: TokenBuilderProps) {
   const bank = useMemo<Tile[]>(
@@ -42,7 +46,7 @@ export function TokenBuilder({
 
   const used = new Set(assembled.map((t) => t.id));
   const available = bank.filter((t) => !used.has(t.id));
-  const assembledText = assembled.map((t) => t.value).join("");
+  const assembledText = assembled.map((t) => t.value).join(separator);
 
   return (
     <div className="flex flex-col gap-4">

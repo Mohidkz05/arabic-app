@@ -64,6 +64,15 @@ export function AnswerInput({
         />
       )}
 
+      {format === "order" && card.sequence && (
+        <TokenBuilder
+          tiles={card.sequence}
+          result={result}
+          separator=" "
+          onSubmit={(assembled) => onAnswer(isAnswerCorrect(card, assembled))}
+        />
+      )}
+
       {format === "typed" && (
         <form
           onSubmit={(e) => {
