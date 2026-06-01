@@ -1,26 +1,30 @@
 /**
- * Ṣarf Unit 1 — the sound triliteral past-tense verb (الفِعْل الماضي الصحيح).
+ * Ṣarf Unit 1 — The Form I past-tense verb (الفِعْل الماضي، وزن فَعَلَ).
  *
- * STARTER SET. Original, hand-authored cards covering basic morphological facts
- * (facts, not copyrightable). Full unit (~15–25 cards) is Milestone 5 / MOH-27.
+ * Original, hand-authored cards (facts, not copyrightable prose; examples from
+ * public-domain Qur'anic/classical sources only — D4). The unit follows the
+ * verified chronology (D21): root + wazn → the māḍī "he did" base → who-did-it
+ * endings → a soft preview of the middle-vowel families (abwāb). The muḍāriʿ and
+ * the full 6 abwāb open Unit 2, where the present tense makes the bāb meaningful.
  *
- * Prompts lead with **plain meaning** ("she wrote") so a beginner can start cold;
- * `transliteration` + an on-demand Hint (note + terms) keep cards accessible
- * (D15/D18). Each card declares an objective format (D12). For "build", `tiles`
- * in order must equal `answer`.
+ * Every card is Form I (`form: "I"`); `bab` is deferred to Unit 2 (D21). Prompts
+ * lead with plain meaning; `transliteration` + an on-demand Hint (note + terms)
+ * keep cards accessible (D15/D18). Each card declares an objective format (D12);
+ * the four lessons together exercise every format (match/select/build/order).
  */
 import type { SarfCard } from "./schema";
 
 export const sarfUnit1: SarfCard[] = [
+  // ── Lesson 1 · Roots & patterns ──────────────────────────────────────────
   {
     id: "sarf-1-match-root-form",
     domain: "sarf",
     root: "ك ت ب", // representative; this recognition card spans several roots
     pattern: "فَعَلَ",
+    form: "I",
     skill: "derive",
     format: "match",
     prompt: "Match each root to its basic “he did” verb (the pattern فَعَلَ).",
-    // Not shown to the learner — the board reveals the pairing. Kept readable.
     answer: "root → فَعَلَ verb",
     pairs: [
       { left: "ك-ت-ب", right: "كَتَبَ" },
@@ -32,71 +36,11 @@ export const sarfUnit1: SarfCard[] = [
     note: "Each root keeps its three letters in order; the pattern فَعَلَ just pours in the vowels (a-a-a).",
   },
   {
-    id: "sarf-1-kataba-fem-sing",
-    domain: "sarf",
-    root: "ك ت ب",
-    pattern: "فَعَلَ",
-    skill: "conjugate",
-    format: "build",
-    prompt: "Build the verb for “she wrote”. Start from كَتَبَ (“he wrote”).",
-    answer: "كَتَبَتْ",
-    transliteration: "katabat",
-    tiles: ["كَ", "تَ", "بَ", "تْ"],
-    distractorTiles: ["نَ", "تِ", "وا"],
-    terms: ["feminine-singular", "past-tense"],
-    note: "Adding ـَتْ makes it “she” (feminine singular). Grammar name: 3rd-person feminine singular.",
-  },
-  {
-    id: "sarf-1-kataba-masc-dual",
-    domain: "sarf",
-    root: "ك ت ب",
-    pattern: "فَعَلَ",
-    skill: "conjugate",
-    format: "select",
-    prompt:
-      "Which word means “the two of them (m) wrote”? Base: كَتَبَ (“he wrote”).",
-    answer: "كَتَبَا",
-    transliteration: "katabā",
-    choices: ["كَتَبَا", "كَتَبَتْ", "كَتَبُوا", "كَتَبْنَ"],
-    terms: ["masculine-dual"],
-    note: "The ending ـَا marks exactly two (the masculine dual).",
-  },
-  {
-    id: "sarf-1-darasa-masc-plural",
-    domain: "sarf",
-    root: "د ر س",
-    pattern: "فَعَلَ",
-    skill: "conjugate",
-    format: "build",
-    prompt:
-      "Build the verb for “they (m) studied”. Start from دَرَسَ (“he studied”).",
-    answer: "دَرَسُوا",
-    transliteration: "darasū",
-    tiles: ["دَ", "رَ", "سُ", "وا"],
-    distractorTiles: ["تْ", "نَ", "بَ"],
-    terms: ["masculine-plural"],
-    note: "The ending ـُوا marks a group of three or more (the masculine plural).",
-  },
-  {
-    id: "sarf-1-order-number",
-    domain: "sarf",
-    root: "ك ت ب",
-    pattern: "فَعَلَ",
-    skill: "conjugate",
-    format: "order",
-    prompt:
-      "Arrange these past-tense verbs by how many did it: one → two → many.",
-    answer: "كَتَبَ كَتَبَا كَتَبُوا",
-    sequence: ["كَتَبَ", "كَتَبَا", "كَتَبُوا"],
-    transliteration: "kataba · katabā · katabū",
-    terms: ["masculine-dual", "masculine-plural"],
-    note: "The ending grows with number: bare (he) → ـَا (two) → ـُوا (three or more).",
-  },
-  {
     id: "sarf-1-identify-nasara",
     domain: "sarf",
     root: "ن ص ر",
     pattern: "فَعَلَ",
+    form: "I",
     skill: "identify-pattern",
     format: "select",
     prompt:
@@ -112,6 +56,7 @@ export const sarfUnit1: SarfCard[] = [
     domain: "sarf",
     root: "ف ت ح",
     pattern: "فَعَلَ",
+    form: "I",
     skill: "identify-pattern",
     format: "select",
     prompt: "Which pattern fits فَتَحَ (“he opened”)?",
@@ -126,6 +71,7 @@ export const sarfUnit1: SarfCard[] = [
     domain: "sarf",
     root: "ج ل س",
     pattern: "فَعَلَ",
+    form: "I",
     skill: "derive",
     format: "build",
     prompt: "Make the basic “he did” verb from the root ج-ل-س (“to sit”).",
@@ -135,5 +81,209 @@ export const sarfUnit1: SarfCard[] = [
     distractorTiles: ["مَ", "تُ", "نْ"],
     terms: ["root", "pattern"],
     note: "Pour the root into the pattern فَعَلَ → جَلَسَ.",
+  },
+
+  // ── Lesson 2 · “He did it” + meaning ──────────────────────────────────────
+  {
+    id: "sarf-1-derive-kataba",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "derive",
+    format: "build",
+    prompt: "Build the basic past-tense verb “he wrote” from the root ك-ت-ب.",
+    answer: "كَتَبَ",
+    transliteration: "kataba",
+    tiles: ["كَ", "تَ", "بَ"],
+    distractorTiles: ["تْ", "نَ", "وا"],
+    terms: ["root", "pattern", "past-tense"],
+    note: "The plainest past-tense verb: root + فَعَلَ, all fatḥas → كَتَبَ (“he wrote”).",
+  },
+  {
+    id: "sarf-1-match-meaning",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "recognize",
+    format: "match",
+    prompt: "Match each past-tense verb to its meaning.",
+    answer: "verb → meaning",
+    pairs: [
+      { left: "كَتَبَ", right: "he wrote" },
+      { left: "جَلَسَ", right: "he sat" },
+      { left: "دَخَلَ", right: "he entered" },
+      { left: "خَرَجَ", right: "he went out" },
+    ],
+    terms: ["past-tense"],
+    note: "All four are the basic فَعَلَ pattern — only the root letters change the meaning.",
+  },
+  {
+    id: "sarf-1-meaning-dakhala",
+    domain: "sarf",
+    root: "د خ ل",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "recognize",
+    format: "select",
+    prompt: "Which verb means “he entered”?",
+    answer: "دَخَلَ",
+    transliteration: "dakhala",
+    choices: ["دَخَلَ", "خَرَجَ", "جَلَسَ", "شَرِبَ"],
+    terms: ["past-tense"],
+    note: "دَخَلَ (dakhala) = he entered; its opposite خَرَجَ (kharaja) = he went out.",
+  },
+
+  // ── Lesson 3 · Who did it: the past-tense endings ─────────────────────────
+  {
+    id: "sarf-1-kataba-fem-sing",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "build",
+    prompt: "Build the verb for “she wrote”. Start from كَتَبَ (“he wrote”).",
+    answer: "كَتَبَتْ",
+    transliteration: "katabat",
+    tiles: ["كَ", "تَ", "بَ", "تْ"],
+    distractorTiles: ["نَ", "تِ", "وا"],
+    terms: ["feminine-singular", "past-tense"],
+    note: "Adding ـَتْ makes it “she” (feminine singular). Grammar name: 3rd-person feminine singular.",
+  },
+  {
+    id: "sarf-1-kataba-masc-dual",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "select",
+    prompt:
+      "Which word means “the two of them (m) wrote”? Base: كَتَبَ (“he wrote”).",
+    answer: "كَتَبَا",
+    transliteration: "katabā",
+    choices: ["كَتَبَا", "كَتَبَتْ", "كَتَبُوا", "كَتَبْنَ"],
+    terms: ["masculine-dual"],
+    note: "The ending ـَا marks exactly two (the masculine dual).",
+  },
+  {
+    id: "sarf-1-darasa-masc-plural",
+    domain: "sarf",
+    root: "د ر س",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "build",
+    prompt:
+      "Build the verb for “they (m) studied”. Start from دَرَسَ (“he studied”).",
+    answer: "دَرَسُوا",
+    transliteration: "darasū",
+    tiles: ["دَ", "رَ", "سُ", "وا"],
+    distractorTiles: ["تْ", "نَ", "بَ"],
+    terms: ["masculine-plural"],
+    note: "The ending ـُوا marks a group of three or more (the masculine plural).",
+  },
+  {
+    id: "sarf-1-kataba-fem-plural",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "select",
+    prompt: "Which word means “they (f) wrote” — a group of women?",
+    answer: "كَتَبْنَ",
+    transliteration: "katabna",
+    choices: ["كَتَبْنَ", "كَتَبُوا", "كَتَبَتَا", "كَتَبَا"],
+    terms: ["feminine-plural", "masculine-plural"],
+    note: "The ending ـْنَ marks a group of women (feminine plural); ـُوا would be the men.",
+  },
+  {
+    id: "sarf-1-kataba-first-sing",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "build",
+    prompt: "Build the verb for “I wrote”. Start from كَتَبَ (“he wrote”).",
+    answer: "كَتَبْتُ",
+    transliteration: "katabtu",
+    tiles: ["كَ", "تَ", "بْ", "تُ"],
+    distractorTiles: ["تَ", "نَ", "تِ"],
+    terms: ["first-person", "past-tense"],
+    note: "The ending ـْتُ means “I” (first person). Compare ـْتَ = “you (m)”.",
+  },
+  {
+    id: "sarf-1-order-number",
+    domain: "sarf",
+    root: "ك ت ب",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "conjugate",
+    format: "order",
+    prompt:
+      "Arrange these past-tense verbs by how many did it: one → two → many.",
+    answer: "كَتَبَ كَتَبَا كَتَبُوا",
+    sequence: ["كَتَبَ", "كَتَبَا", "كَتَبُوا"],
+    transliteration: "kataba · katabā · katabū",
+    terms: ["masculine-dual", "masculine-plural"],
+    note: "The ending grows with number: bare (he) → ـَا (two) → ـُوا (three or more).",
+  },
+
+  // ── Lesson 4 · The middle vowel (a preview of the abwāb) ──────────────────
+  {
+    id: "sarf-1-vowel-samia",
+    domain: "sarf",
+    root: "س م ع",
+    pattern: "فَعِلَ",
+    form: "I",
+    skill: "recognize",
+    format: "select",
+    prompt:
+      "Three of these have the middle vowel a (fatḥa). Which one is different — its middle letter takes i (kasra)?",
+    answer: "سَمِعَ",
+    transliteration: "samiʿa",
+    choices: ["سَمِعَ", "نَصَرَ", "كَتَبَ", "جَلَسَ"],
+    terms: ["middle-vowel"],
+    note: "سَمِعَ (samiʿa, “he heard”) has a kasra on the middle letter. The others are all fatḥa.",
+  },
+  {
+    id: "sarf-1-match-vowel",
+    domain: "sarf",
+    root: "ن ص ر",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "recognize",
+    format: "match",
+    prompt: "Match each verb to the vowel on its middle letter.",
+    answer: "verb → middle vowel",
+    pairs: [
+      { left: "نَصَرَ", right: "a — fatḥa" },
+      { left: "سَمِعَ", right: "i — kasra" },
+      { left: "كَرُمَ", right: "u — ḍamma" },
+    ],
+    terms: ["middle-vowel"],
+    note: "This middle vowel is what sorts Form I verbs into families (the abwāb) — more in the next unit.",
+  },
+  {
+    id: "sarf-1-quran-khalaqa",
+    domain: "sarf",
+    root: "خ ل ق",
+    pattern: "فَعَلَ",
+    form: "I",
+    skill: "derive",
+    format: "build",
+    prompt:
+      "Sūrat al-ʿAlaq opens: “Read, in the name of your Lord who ___.” Build the verb خَلَقَ (“created”) from خ-ل-ق.",
+    answer: "خَلَقَ",
+    transliteration: "khalaqa",
+    tiles: ["خَ", "لَ", "قَ"],
+    distractorTiles: ["مَ", "تُ", "نْ"],
+    example: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ — Qur’an 96:1",
+    terms: ["root", "pattern"],
+    note: "The same فَعَلَ pattern you’ve been building — now in a verse you may recognise.",
   },
 ];

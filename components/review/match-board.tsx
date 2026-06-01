@@ -14,6 +14,11 @@ interface MatchBoardProps {
   onCheck: (chosen: ReadonlyMap<string, string>) => void;
 }
 
+/** Per-chip direction: Arabic renders RTL in the Arabic font; anything else LTR. */
+function scriptProps(s: string): { lang?: string; dir: "rtl" | "ltr" } {
+  return /[؀-ۿ]/.test(s) ? { lang: "ar", dir: "rtl" } : { dir: "ltr" };
+}
+
 /**
  * "match" format: connect each left cue to its right partner, then Check
  * (all-or-nothing, mirroring the "build" format). Tap a left to select it, then
@@ -95,9 +100,7 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                   isWrong && "border-error bg-error-subtle",
                 )}
               >
-                <span lang="ar" dir="rtl">
-                  {left}
-                </span>
+                <span {...scriptProps(left)}>{left}</span>
                 {linked && !answered && (
                   <span className="bg-primary text-on-primary absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full text-xs">
                     {numberOf(left)}
@@ -106,8 +109,7 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                 {isWrong && (
                   <span
                     className="text-success absolute right-2 text-sm"
-                    lang="ar"
-                    dir="rtl"
+                    {...scriptProps(correctRight.get(left) ?? "")}
                   >
                     {correctRight.get(left)}
                   </span>
@@ -136,9 +138,7 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                   answered && "opacity-80",
                 )}
               >
-                <span lang="ar" dir="rtl">
-                  {right}
-                </span>
+                <span {...scriptProps(right)}>{right}</span>
                 {owner !== undefined && !answered && (
                   <span className="bg-primary text-on-primary absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full text-xs">
                     {numberOf(owner)}

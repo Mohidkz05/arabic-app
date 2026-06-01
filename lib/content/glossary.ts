@@ -55,6 +55,27 @@ const TERMS: GlossaryTerm[] = [
       "“They” (male/mixed) — three or more doers. The past tense adds ـُوا.",
     example: "دَرَسُوا — they studied",
   },
+  {
+    id: "feminine-plural",
+    term: "feminine plural",
+    definition:
+      "“They” (female) — three or more female doers. The past tense adds ـْنَ.",
+    example: "كَتَبْنَ — they (women) wrote",
+  },
+  {
+    id: "first-person",
+    term: "first person",
+    definition:
+      "The speaker — “I” (or “we”). In the past tense “I” adds the ending ـْتُ.",
+    example: "كَتَبْتُ — I wrote",
+  },
+  {
+    id: "middle-vowel",
+    term: "middle vowel",
+    definition:
+      "The vowel on the middle root letter. In the past tense it is usually a, but some verbs take i or u — this difference sorts verbs into families (the abwāb).",
+    example: "نَصَرَ (a) · سَمِعَ (i) · كَرُمَ (u)",
+  },
 ];
 
 const BY_ID = new Map(TERMS.map((t) => [t.id, t]));
