@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-06-02 · **Phase:** 1 (local MVP) · **In:** Milestone 4 — Teaching layer (formats landing)
 
-**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66) formats** (grading moved into `AnswerInput`/core; `MatchBoard` + parametrized `TokenBuilder`). Remaining: fading scaffolds (MOH-64), mix due reviews into sessions (MOH-68, needs persistence). Then M5 content (MOH-27, now with verified D21 chronology), M6 persistence (MOH-31). Progression-tree model speced (D22/MOH-69, Phase 2).
+**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66) formats** (grading moved into `AnswerInput`/core; `MatchBoard` + parametrized `TokenBuilder`) · ✅ **per-item mastery from FSRS** (MOH-57, `masteryState()`) · ✅ **progression path** (MOH-69, in progress) — 8-stage `curriculum` outline + pure `buildProgression()` (reveal-near/fog-far, D22) + `ProgressionPath` on Today (placement = D24). Remaining: fading scaffolds (MOH-64), mix due reviews (MOH-68, needs persistence), MOH-69 live-mastery + node-tap + session-complete echo (all gated on persistence). Then M5 content (MOH-27, verified D21 chronology), M6 persistence (MOH-31).
 
 Read this first when resuming. For the full doc map see [README.md](README.md);
 for *why* any choice was made see [decisions-log.md](decisions-log.md) (D1–D17).
