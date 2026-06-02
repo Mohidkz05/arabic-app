@@ -204,3 +204,21 @@ validator behind the same loader. **Supabase** (D3) is the firm target for
 into Supabase is optional and only if a content-management/authoring UI is wanted.
 Migration cost is near-zero because of the loader seam (TS objects ≅ JSON).
 → MOH-27, MOH-31, D1/D2/D3/D17/D20.
+
+### D24 — Progression tree lives on the surfaces the user already lands on (Today + session-complete), not a standalone tab ✅
+*2026-06-02.* The D22 path map is **placed**, not just built, for retention.
+Primary placement: a **small glanceable strip on the Today hub** (current node +
+the next 2 revealed — *not* the full scrollable map) and the **same strip echoed
+on the session-complete summary** (MOH-30); the **full bounded map** opens from
+the strip in one tap (≤2 taps, D11/D22). **Not** a standalone "Path" nav tab, and
+**not** buried in Progress. **Why (retention research):** the three pull
+mechanisms each dictate *when* the map must be seen — the **Zeigarnik open loop**
+needs visibility at **app open** (a tab you must seek has low passive exposure);
+the **Loewenstein curiosity gap** (next 2 steps) lands hardest at **session
+completion**, when competence is fresh (peak-end); **goal-gradient** (current-
+module scale only, D22) works on the surface already visited. Progress is a
+"look-back" surface, but the path's pull is look-back *and* forward, so it doesn't
+belong there. The guardrail: the home presence stays a **bounded, glanceable
+strip** so we get the ethical inversion of the Reels hook — same "what's next"
+pull, but **predictable, bounded, stopping-cue intact** (D22, D8/D14) — never a
+feed to compulsively check. → MOH-69, MOH-30, D22, D19, D11, D8, D14.
