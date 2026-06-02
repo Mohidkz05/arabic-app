@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDue, newReviewState, reviewCard } from "./fsrs";
+import { isDue, masteryState, newReviewState, reviewCard } from "./fsrs";
 
 describe("fsrs engine", () => {
   it("a new card is due immediately", () => {
@@ -42,5 +42,56 @@ describe("fsrs engine", () => {
     expect(state.stability).toBeGreaterThan(firstStability);
     expect(state.scheduled_days).toBeGreaterThan(firstInterval);
     expect(state.reps).toBe(6);
+  });
+});
+
+describe("masteryState", () => {
+  const now = new Date("2026-01-01T00:00:00Z");
+
+  it("a brand-new, never-reviewed card is 'new'", () => {
+    expect(masteryState(newReviewState(now))).toBe("new");
+  });
+
+  it("a just-reviewed card is no longer 'new'", () => {
+    const reviewed = reviewCard(newReviewState(now), "good", now);
+    expect(masteryState(reviewed)).not.toBe("new");
+  });
+
+  it("a card that keeps being recalled climbs the mastery tiers", () => {
+    // Drive many successful reviews so stability grows well past the thresholds.
+    let clock = now;
+    let state = reviewCard(newReviewState(clock), "good", clock);
+    const early = masteryState(state);
+
+    for (let i = 0; i < 12; i++) {
+      clock = new Date(state.due.getTime());
+      state = reviewCard(state, "good", clock);
+    }
+
+    const order: Record<string, number> = {
+      new: 0,
+      learning: 1,
+      familiar: 2,
+      known: 3,
+      mastered: 4,
+    };
+    // A long history of recall should land at a higher tier than the first rep.
+    expect(order[masteryState(state)]).toBeGreaterThan(order[early]);
+    expect(state.stability).toBeGreaterThanOrEqual(60);
+    expect(masteryState(state)).toBe("mastered");
+  });
+
+  it("a lapse drops a card back to 'learning' (relearning)", () => {
+    // Build some stability, then fail it well after it was due.
+    let clock = now;
+    let state = reviewCard(newReviewState(clock), "good", clock);
+    for (let i = 0; i < 4; i++) {
+      clock = new Date(state.due.getTime());
+      state = reviewCard(state, "good", clock);
+    }
+    clock = new Date(state.due.getTime());
+    const lapsed = reviewCard(state, "again", clock);
+    expect(lapsed.lapses).toBeGreaterThan(0);
+    expect(masteryState(lapsed)).toBe("learning");
   });
 });
