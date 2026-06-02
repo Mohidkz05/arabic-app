@@ -26,6 +26,23 @@ export interface Lesson {
   cardIds: string[];
 }
 
+/**
+ * A macro-stage on the learning path — coarser than a {@link Lesson}, at the
+ * grain of the verified Ṣarf chronology (D21). These are the ~8 nodes the
+ * progression tree walks (D22). A stage groups the lessons that realise it;
+ * not-yet-authored stages carry an empty `lessonIds` and surface as the
+ * "ahead"/"horizon" nodes.
+ */
+export interface CurriculumStage {
+  id: string;
+  /** Short node title, e.g. "The māḍī". */
+  title: string;
+  /** One-line "what you'll be able to do" — the curiosity hook for revealed nodes. */
+  outcome: string;
+  /** Lessons that make up this stage, in order. Empty = not yet authored. */
+  lessonIds: string[];
+}
+
 /** The learner's self-graded recall outcome, mapped to FSRS ratings. */
 export type Grade = "again" | "hard" | "good" | "easy";
 

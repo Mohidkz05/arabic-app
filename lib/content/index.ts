@@ -3,7 +3,8 @@
  * also projects domain-specific fields (Ṣarf skill) onto the generic, UI-facing
  * card fields (`label`, `interleaveKey`) so the review UI stays domain-agnostic.
  */
-import type { Card, Domain, Lesson } from "../core/types";
+import type { Card, CurriculumStage, Domain, Lesson } from "../core/types";
+import { curriculum } from "./curriculum";
 import { lessons } from "./lessons";
 import { SARF_SKILL_LABELS } from "./schema";
 import { sarfUnit1 } from "./sarf-unit-1";
@@ -25,4 +26,18 @@ export function getCardsByDomain(domain: Domain): Card[] {
 /** The ordered lesson path. */
 export function getLessons(): Lesson[] {
   return lessons;
+}
+
+/** The ordered macro-stages of the path (the progression-tree spine, D22). */
+export function getCurriculumStages(): CurriculumStage[] {
+  return curriculum;
+}
+
+/** Card ids belonging to a stage, in lesson order (empty if unauthored). */
+export function getStageCardIds(stageId: string): string[] {
+  const stage = curriculum.find((s) => s.id === stageId);
+  if (!stage) return [];
+  return stage.lessonIds.flatMap(
+    (lessonId) => lessons.find((l) => l.id === lessonId)?.cardIds ?? [],
+  );
 }
