@@ -266,7 +266,7 @@ export const sarfUnit1: SarfCard[] = [
       { left: "كَرُمَ", right: "u — ḍamma" },
     ],
     terms: ["middle-vowel"],
-    note: "This middle vowel is what sorts Form I verbs into families (the abwāb) — more in the next unit.",
+    note: "This past-tense vowel is half the story of the abwāb (the verb families); the present-tense vowel completes it — that's the muḍāriʿ, coming next.",
   },
   {
     id: "sarf-1-quran-khalaqa",

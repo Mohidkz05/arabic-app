@@ -73,7 +73,7 @@ const TERMS: GlossaryTerm[] = [
     id: "middle-vowel",
     term: "middle vowel",
     definition:
-      "The vowel on the middle root letter. In the past tense it is usually a, but some verbs take i or u — this difference sorts verbs into families (the abwāb).",
+      "The vowel on the middle root letter. In the past tense it is usually a, but some verbs take i or u. Together with the present-tense (muḍāriʿ) vowel, it sorts verbs into families (the abwāb).",
     example: "نَصَرَ (a) · سَمِعَ (i) · كَرُمَ (u)",
   },
 ];

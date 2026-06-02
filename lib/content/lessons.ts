@@ -58,7 +58,7 @@ export const lessons: Lesson[] = [
     id: "l4-middle-vowel",
     title: "The middle vowel",
     teach: {
-      body: "Most Form I past verbs put a fatḥa (a) on the middle letter — كَتَبَ, نَصَرَ. But some take a kasra (i) like سَمِعَ (“he heard”), and a few a ḍamma (u) like كَرُمَ (“he was noble”). This middle vowel is fixed per verb, and it's what sorts verbs into families — the abwāb you'll meet next unit.",
+      body: "Most Form I past verbs put a fatḥa (a) on the middle letter — كَتَبَ, نَصَرَ. But some take a kasra (i) like سَمِعَ (“he heard”), and a few a ḍamma (u) like كَرُمَ (“he was noble”). This middle vowel is fixed per verb — and it's *half* of what sorts verbs into families (the abwāb). The other half is the present-tense vowel: you'll meet it with the muḍāriʿ next, and the two together unlock the families.",
       example: "نَصَرَ (a) · سَمِعَ (i) · كَرُمَ (u)",
     },
     cardIds: [
