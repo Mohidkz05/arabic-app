@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { Badge, Button, Card, Container, Stat } from "@/components/ui";
+import { ProgressionPath } from "@/components/progression/progression-path";
 import { estimateMinutes, useSettings } from "@/components/providers";
-import { getAllCards } from "@/lib/content";
+import { getAllCards, getProgressionStages } from "@/lib/content";
+import { buildProgression } from "@/lib/core/progression";
 import { cardLabel } from "@/lib/format";
 
 export default function Home() {
@@ -12,6 +14,9 @@ export default function Home() {
   const due = getAllCards().length;
   const sessionCount = Math.min(sessionSize, due);
   const minutes = estimateMinutes(sessionCount);
+  // Mastery seam: empty until persistence (M6) → every item reads "new", so the
+  // path shows stage 1 current with the next 2 revealed and the rest fogged.
+  const pathNodes = buildProgression(getProgressionStages());
 
   return (
     <Container
@@ -40,6 +45,8 @@ export default function Home() {
           </Button>
         </Link>
       </Card>
+
+      <ProgressionPath nodes={pathNodes} />
 
       <div className="grid grid-cols-3 gap-3">
         <Stat label="Due" value={due} />

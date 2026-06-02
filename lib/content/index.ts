@@ -3,6 +3,8 @@
  * also projects domain-specific fields (Ṣarf skill) onto the generic, UI-facing
  * card fields (`label`, `interleaveKey`) so the review UI stays domain-agnostic.
  */
+import type { MasteryState } from "../core/fsrs";
+import type { StageProgress } from "../core/progression";
 import type { Card, CurriculumStage, Domain, Lesson } from "../core/types";
 import { curriculum } from "./curriculum";
 import { lessons } from "./lessons";
@@ -40,4 +42,24 @@ export function getStageCardIds(stageId: string): string[] {
   return stage.lessonIds.flatMap(
     (lessonId) => lessons.find((l) => l.id === lessonId)?.cardIds ?? [],
   );
+}
+
+/**
+ * Project the curriculum into {@link StageProgress} for the progression tree,
+ * stamping each authored item with its mastery. `masteryById` is the seam to the
+ * learner's review state — pass the live map once persistence lands (M6); until
+ * then an absent/empty map reads every item as "new" (matching the rest of the
+ * pre-persistence UI). Feed the result to `buildProgression()`.
+ */
+export function getProgressionStages(
+  masteryById?: ReadonlyMap<string, MasteryState>,
+): StageProgress[] {
+  return curriculum.map((stage) => ({
+    id: stage.id,
+    title: stage.title,
+    outcome: stage.outcome,
+    itemMastery: getStageCardIds(stage.id).map(
+      (cardId) => masteryById?.get(cardId) ?? "new",
+    ),
+  }));
 }
