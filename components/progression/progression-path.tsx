@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { NodeMastery, ProgressionNode } from "@/lib/core/progression";
 
@@ -9,16 +9,19 @@ import type { NodeMastery, ProgressionNode } from "@/lib/core/progression";
  * The read-only progression path on the Today hub (D22 / D24, MOH-69).
  *
  * Collapsed it's a **glanceable strip** — the current stage + the next 2,
- * nothing more. Tapping "See the path" expands it **in place** into the full
- * bounded map: the stages behind (coloured by mastery), the current/next, and a
- * single fogged "more, later" silhouette. It is deliberately NOT a feed: no
- * global %, no "N to go" count, no padlocks, no surprise reveals — the ethical
- * inversion of the variable-reward loop (D8/D14/D22). The hard-nos are already
- * enforced by `buildProgression()` (horizon nodes carry no title/outcome); this
- * just renders what it's given.
+ * nothing more. "See the path" expands it **in place** into the full bounded
+ * map: the stages behind (coloured by mastery), the current/next, and a single
+ * fogged "more, later" silhouette. It is deliberately NOT a feed: no global %,
+ * no "N to go" count, no padlocks, no surprise reveals — the ethical inversion
+ * of the variable-reward loop (D8/D14/D22). The hard-nos are already enforced by
+ * `buildProgression()` (horizon nodes carry no title/outcome); this just renders.
+ *
+ * The nodes sit on a connected vertical rail so the path reads as a *path* — the
+ * goal-gradient made visible (a healthy competence/curiosity driver), which is
+ * also what gives the panel visual weight without revealing extra stages.
  */
 
-/** Mastery → the marker colour. Competence feedback, never a score (D8/D14). */
+/** Mastery → marker colour for stages behind you. Competence feedback (D8/D14). */
 const MASTERY_DOT: Record<NodeMastery, string> = {
   solid: "bg-success",
   learning: "bg-warning",
@@ -33,55 +36,74 @@ const MASTERY_LABEL: Record<NodeMastery, string> = {
   empty: "",
 };
 
-function NodeRow({ node }: { node: ProgressionNode }) {
+/** The dot's look depends on the zone, not just mastery: "here" must stand out. */
+function dotClass(node: ProgressionNode): string {
+  switch (node.zone) {
+    case "current":
+      return "bg-primary ring-primary/25";
+    case "next":
+      // Hollow — revealed but not yet reached.
+      return "bg-surface border-2 border-border ring-transparent";
+    case "behind":
+      return cn(MASTERY_DOT[node.mastery], "ring-transparent");
+    case "horizon":
+      return "bg-transparent border border-dashed border-border ring-transparent";
+  }
+}
+
+interface RowProps {
+  isFirst: boolean;
+  isLast: boolean;
+  children: React.ReactNode;
+  dot: string;
+}
+
+/** One rail row: a connecting line + a dot, beside its content. */
+function RailRow({ isFirst, isLast, dot, children }: RowProps) {
+  return (
+    <li className="flex gap-3 sm:gap-4">
+      <div className="flex flex-col items-center self-stretch" aria-hidden>
+        {/* line above the dot — transparent on the first row */}
+        <span
+          className={cn("h-3 w-px", isFirst ? "bg-transparent" : "bg-border")}
+        />
+        <span
+          className={cn(
+            "ring-canvas h-3 w-3 shrink-0 rounded-full ring-4",
+            dot,
+          )}
+        />
+        {/* line below the dot — fills to the next row; transparent on the last */}
+        <span
+          className={cn("w-px flex-1", isLast ? "bg-transparent" : "bg-border")}
+        />
+      </div>
+      <div className="min-w-0 flex-1 pb-5">{children}</div>
+    </li>
+  );
+}
+
+function NodeContent({ node }: { node: ProgressionNode }) {
   const isCurrent = node.zone === "current";
   const masteryNote = node.zone === "behind" ? MASTERY_LABEL[node.mastery] : "";
 
   return (
     <div
       className={cn(
-        "rounded-token flex items-start gap-3 border px-3 py-2.5",
-        isCurrent
-          ? "border-primary bg-primary-subtle"
-          : "border-border bg-surface",
-        node.zone === "next" && "border-dashed",
+        "rounded-token px-3 py-2",
+        isCurrent && "bg-primary-subtle",
       )}
     >
-      <span
-        className={cn(
-          "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full",
-          MASTERY_DOT[node.mastery],
-        )}
-        aria-hidden
-      />
-      <div className="flex flex-col gap-0.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-ink font-medium">{node.title}</span>
-          {isCurrent && <Badge tone="primary">You&apos;re here</Badge>}
-          {masteryNote && (
-            <span className="text-muted text-xs">{masteryNote}</span>
-          )}
-        </div>
-        {node.outcome && (
-          <span className="text-muted text-sm">{node.outcome}</span>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-ink font-medium">{node.title}</span>
+        {isCurrent && <Badge tone="primary">You&apos;re here</Badge>}
+        {masteryNote && (
+          <span className="text-muted text-xs">{masteryNote}</span>
         )}
       </div>
-    </div>
-  );
-}
-
-/** The single fogged "more, later" silhouette — no detail, no count (D22). */
-function HorizonRow() {
-  return (
-    <div
-      className="rounded-token border-border/60 flex items-center gap-3 border border-dashed px-3 py-2.5 opacity-60"
-      aria-label="More to come, later"
-    >
-      <span
-        className="border-border h-2.5 w-2.5 shrink-0 rounded-full border border-dashed"
-        aria-hidden
-      />
-      <span className="text-muted text-sm">More, later</span>
+      {node.outcome && (
+        <p className="text-muted mt-0.5 text-sm">{node.outcome}</p>
+      )}
     </div>
   );
 }
@@ -96,10 +118,18 @@ export function ProgressionPath({ nodes }: { nodes: ProgressionNode[] }) {
   const hasHorizon = nodes.some((n) => n.zone === "horizon");
   const canExpand = behind.length > 0 || hasHorizon;
 
+  // What's actually rendered, top to bottom — drives the rail's first/last ends.
+  const visible: ProgressionNode[] = [...(expanded ? behind : []), ...revealed];
+  const lastIsHorizon = expanded && hasHorizon;
+
   return (
-    <section className="flex flex-col gap-3" aria-label="Your learning path">
+    <Card
+      role="region"
+      className="flex flex-col gap-4 sm:p-8"
+      aria-label="Your learning path"
+    >
       <div className="flex items-center justify-between">
-        <h2 className="text-muted text-sm font-medium">Your path</h2>
+        <h2 className="text-ink font-semibold">Your path</h2>
         {canExpand && (
           <button
             type="button"
@@ -112,24 +142,29 @@ export function ProgressionPath({ nodes }: { nodes: ProgressionNode[] }) {
         )}
       </div>
 
-      <ol className="flex flex-col gap-2">
-        {expanded &&
-          behind.map((n) => (
-            <li key={n.id}>
-              <NodeRow node={n} />
-            </li>
-          ))}
-        {revealed.map((n) => (
-          <li key={n.id}>
-            <NodeRow node={n} />
-          </li>
+      <ol className="flex flex-col">
+        {visible.map((n, i) => (
+          <RailRow
+            key={n.id}
+            isFirst={i === 0}
+            isLast={!lastIsHorizon && i === visible.length - 1}
+            dot={dotClass(n)}
+          >
+            <NodeContent node={n} />
+          </RailRow>
         ))}
-        {expanded && hasHorizon && (
-          <li>
-            <HorizonRow />
-          </li>
+        {lastIsHorizon && (
+          <RailRow
+            isFirst={visible.length === 0}
+            isLast
+            dot="bg-transparent border border-dashed border-border ring-transparent"
+          >
+            <p className="text-muted px-3 py-2 text-sm opacity-70">
+              More, later
+            </p>
+          </RailRow>
         )}
       </ol>
-    </section>
+    </Card>
   );
 }

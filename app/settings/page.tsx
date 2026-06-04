@@ -19,8 +19,11 @@ export default function SettingsPage() {
   } = useSettings();
 
   return (
-    <Container width="md" className="flex flex-1 flex-col gap-6 py-12">
-      <h1 className="text-ink text-2xl font-semibold tracking-tight">
+    <Container
+      width="md"
+      className="flex flex-1 flex-col gap-6 py-8 sm:py-10 lg:py-14"
+    >
+      <h1 className="text-ink text-2xl font-semibold tracking-tight sm:text-3xl">
         Settings
       </h1>
 

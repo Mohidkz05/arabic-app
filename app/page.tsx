@@ -20,38 +20,47 @@ export default function Home() {
 
   return (
     <Container
-      width="md"
-      className="flex flex-1 flex-col justify-center gap-6 py-12"
+      width="xl"
+      className="flex flex-1 flex-col gap-8 py-8 sm:py-10 lg:py-14"
     >
-      <div className="flex flex-col gap-1">
+      <header className="flex flex-col gap-1">
         <Badge tone="primary">Today</Badge>
-        <h1 className="text-ink text-2xl font-semibold tracking-tight">
+        <h1 className="text-ink text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
           {identity}
         </h1>
-        <p className="text-muted">Every session is a vote for that.</p>
-      </div>
+        <p className="text-muted sm:text-lg">
+          Every session is a vote for that.
+        </p>
+      </header>
 
-      {/* The one-tap start — the hero action */}
-      <Card className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="text-muted text-sm">Today&apos;s session</span>
-          <span className="text-ink text-lg font-medium">
-            {cardLabel(sessionCount)} · ~{minutes} min
-          </span>
+      {/* Two-column on wide screens: action + stats beside the path, so the
+          room is filled with real content instead of whitespace. Stacks on
+          phones/tablets. */}
+      <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-10">
+        <div className="flex flex-col gap-6">
+          {/* The one-tap start — the hero action */}
+          <Card className="flex flex-col gap-4 sm:p-8">
+            <div className="flex flex-col gap-1">
+              <span className="text-muted text-sm">Today&apos;s session</span>
+              <span className="text-ink text-lg font-medium sm:text-xl">
+                {cardLabel(sessionCount)} · ~{minutes} min
+              </span>
+            </div>
+            <Link href="/review">
+              <Button size="lg" className="w-full">
+                Start session
+              </Button>
+            </Link>
+          </Card>
+
+          <div className="grid grid-cols-3 gap-3">
+            <Stat label="Due" value={due} />
+            <Stat label="Mastered" value={0} />
+            <Stat label="Days studied" value={0} />
+          </div>
         </div>
-        <Link href="/review">
-          <Button size="lg" className="w-full sm:w-auto">
-            Start session
-          </Button>
-        </Link>
-      </Card>
 
-      <ProgressionPath nodes={pathNodes} />
-
-      <div className="grid grid-cols-3 gap-3">
-        <Stat label="Due" value={due} />
-        <Stat label="Mastered" value={0} />
-        <Stat label="Days studied" value={0} />
+        <ProgressionPath nodes={pathNodes} />
       </div>
     </Container>
   );
