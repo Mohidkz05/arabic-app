@@ -4,9 +4,15 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Container } from "@/components/ui";
 import { useSettings } from "@/components/providers";
-import { getAllCards, getLessons } from "@/lib/content";
-import { newReviewState, reviewCard, type ReviewState } from "@/lib/core/fsrs";
+import { getAllCards, getLessons, getProgressionStages } from "@/lib/content";
+import {
+  masteryState,
+  newReviewState,
+  reviewCard,
+  type ReviewState,
+} from "@/lib/core/fsrs";
 import { buildLearningSession, cardStepCount } from "@/lib/core/learning";
+import { buildProgression } from "@/lib/core/progression";
 import type { Grade } from "@/lib/core/types";
 import { AnswerInput } from "./answer-input";
 import { Hint } from "./hint";
@@ -125,7 +131,20 @@ export function ReviewSession() {
     );
   }
 
-  if (step === null) return <SessionComplete reviewed={cardStepCount(steps)} />;
+  if (step === null) {
+    // Peak-end open loop (D24/D25): tease the stage in progress, derived from
+    // the session's own (in-memory) mastery. Persists for real once M6 lands.
+    const masteryById = new Map(
+      [...states].map(([id, s]) => [id, masteryState(s)]),
+    );
+    const nodes = buildProgression(getProgressionStages(masteryById));
+    const current = nodes.find((n) => n.zone === "current");
+    const nextUp =
+      current?.title && current.outcome
+        ? { title: current.title, outcome: current.outcome }
+        : null;
+    return <SessionComplete reviewed={cardStepCount(steps)} nextUp={nextUp} />;
+  }
 
   if (step.kind === "teach") {
     return (
