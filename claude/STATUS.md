@@ -1,8 +1,10 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-06-02 · **Phase:** 1 (local MVP) · **In:** Milestone 4 — Teaching layer (formats landing)
+**Last updated:** 2026-06-04 · **Phase:** 1 (local MVP) · **In:** M6 persistence landed — assessing the real loop
 
-**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66) formats** (grading moved into `AnswerInput`/core; `MatchBoard` + parametrized `TokenBuilder`) · ✅ **per-item mastery from FSRS** (MOH-57, `masteryState()`) · ✅ **progression path** (MOH-69, in progress) — 8-stage `curriculum` outline + pure `buildProgression()` (reveal-near/fog-far, D22) + `ProgressionPath` on Today (placement = D24). Remaining: fading scaffolds (MOH-64), mix due reviews (MOH-68, needs persistence), MOH-69 live-mastery + node-tap + session-complete echo (all gated on persistence). Then M5 content (MOH-27, verified D21 chronology), M6 persistence (MOH-31).
+**M6 (MOH-31) ✅ + due-mixing (MOH-68) ✅:** state now persists across reload via a Zustand `persist` store (`lib/store/app-store.ts`: settings + per-card FSRS state + studied days; hydration-safe). `composeDailySession` runs the real loop (due reviews → new material). Today/Progress/path/calendar/session-complete echo all read live persisted mastery; Reset-progress in Settings. **Now durable:** the progression path advances and stays advanced; mastery ripens (new→learning→solid).
+
+**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66)** · ✅ **per-item mastery** (MOH-57) · ✅ **progression path** (MOH-69 — 8-stage outline + `buildProgression`, D22/D24; live now that M6 landed) · ✅ **session-complete path echo** (MOH-30, D24/D25). Remaining M4: fading scaffolds (MOH-64, now unblocked by persisted mastery). Engagement north-star = D25 ("Time Spent Learning Well").
 
 Read this first when resuming. For the full doc map see [README.md](README.md);
 for *why* any choice was made see [decisions-log.md](decisions-log.md) (D1–D17).
