@@ -7,6 +7,7 @@ import {
   MIN_SESSION,
   useSettings,
 } from "@/components/providers";
+import { useAppStore } from "@/lib/store/app-store";
 
 export default function SettingsPage() {
   const {
@@ -17,6 +18,7 @@ export default function SettingsPage() {
     showTransliteration,
     setShowTransliteration,
   } = useSettings();
+  const resetProgress = useAppStore((s) => s.resetProgress);
 
   return (
     <Container
@@ -96,9 +98,33 @@ export default function SettingsPage() {
         </Button>
       </Card>
 
+      <Card className="flex flex-row items-center justify-between gap-4">
+        <div className="flex flex-col">
+          <span className="text-ink font-medium">Reset progress</span>
+          <span className="text-muted text-sm">
+            Clears your review history and study days on this device. Settings
+            are kept. This can&apos;t be undone.
+          </span>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            if (
+              window.confirm(
+                "Reset all review progress and study days? This can't be undone.",
+              )
+            ) {
+              resetProgress();
+            }
+          }}
+        >
+          Reset
+        </Button>
+      </Card>
+
       <p className="text-muted text-sm">
-        Settings are in-memory for now; saving them locally arrives with the
-        next milestone.
+        Your progress and settings are saved on this device.
       </p>
     </Container>
   );

@@ -4,8 +4,8 @@ const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
 /**
  * Days-studied calendar — tracks *showing up* (behaviour), not a streak score
- * (D8). Studied days are marked; today is outlined. Real data arrives with
- * persistence (M5); until then `studiedDays` is empty.
+ * (D8). Studied days are marked; today is outlined. Fed by the persisted store
+ * (M6) via `studiedDays`; defaults to empty.
  */
 export function StudyCalendar({
   studiedDays = new Set<string>(),

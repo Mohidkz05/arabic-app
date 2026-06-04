@@ -1,59 +1,63 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { useShallow } from "zustand/react/shallow";
+import { MAX_SESSION, MIN_SESSION, useAppStore } from "@/lib/store/app-store";
+
+export { MIN_SESSION, MAX_SESSION };
 
 /**
- * App settings. In-memory for Phase 1 (resets on reload); Milestone 5 (MOH-31)
- * swaps the state for a local-storage-backed store without changing consumers.
+ * Settings + store wiring. State now lives in the persisted Zustand store
+ * (`lib/store/app-store.ts`, M6); these are thin, stable seams so existing
+ * consumers don't change.
  */
-interface Settings {
-  /** Session budget as a card count (the Minimum Viable Session, MOH-47). */
-  sessionSize: number;
-  /** Identity statement (identity-based habits). */
-  identity: string;
-  /** Show romanized transliteration of Arabic as a reading aid (D18). */
-  showTransliteration: boolean;
-  setSessionSize: (n: number) => void;
-  setIdentity: (s: string) => void;
-  setShowTransliteration: (b: boolean) => void;
-}
 
 /** Rough minutes for a given card count (~35s/card), for friendly labels. */
 export function estimateMinutes(cards: number): number {
   return Math.max(1, Math.round((cards * 35) / 60));
 }
 
-export const MIN_SESSION = 4;
-export const MAX_SESSION = 30;
-const DEFAULT_SESSION = 8; // ~5 minutes
+interface Settings {
+  sessionSize: number;
+  identity: string;
+  showTransliteration: boolean;
+  setSessionSize: (n: number) => void;
+  setIdentity: (s: string) => void;
+  setShowTransliteration: (b: boolean) => void;
+}
 
-const SettingsContext = createContext<Settings | null>(null);
-
-export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [sessionSize, setSessionSize] = useState(DEFAULT_SESSION);
-  const [identity, setIdentity] = useState("I study Arabic every day.");
-  // Default on — helps absolute beginners read/pronounce; they can switch it off
-  // as they gain confidence (scaffolding that fades).
-  const [showTransliteration, setShowTransliteration] = useState(true);
-
-  return (
-    <SettingsContext.Provider
-      value={{
-        sessionSize,
-        identity,
-        showTransliteration,
-        setSessionSize,
-        setIdentity,
-        setShowTransliteration,
-      }}
-    >
-      {children}
-    </SettingsContext.Provider>
+/** Settings slice of the persisted store (back-compat with the old context). */
+export function useSettings(): Settings {
+  return useAppStore(
+    useShallow((s) => ({
+      sessionSize: s.sessionSize,
+      identity: s.identity,
+      showTransliteration: s.showTransliteration,
+      setSessionSize: s.setSessionSize,
+      setIdentity: s.setIdentity,
+      setShowTransliteration: s.setShowTransliteration,
+    })),
   );
 }
 
-export function useSettings(): Settings {
-  const ctx = useContext(SettingsContext);
-  if (!ctx) throw new Error("useSettings must be used within SettingsProvider");
-  return ctx;
+/** True once the persisted store has rehydrated from localStorage on the client. */
+export function useHasHydrated(): boolean {
+  return useAppStore((s) => s._hasHydrated);
+}
+
+/**
+ * Rehydrate the persisted store after mount. `skipHydration` keeps the server
+ * render and first client render in sync (no hydration mismatch); this triggers
+ * the real load once we're on the client. Renders its children unchanged.
+ */
+export function StoreHydrator({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    void useAppStore.persist.rehydrate();
+  }, []);
+  return <>{children}</>;
+}
+
+/** @deprecated kept so existing imports/layout don't break; state is in the store. */
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  return <StoreHydrator>{children}</StoreHydrator>;
 }

@@ -9,8 +9,9 @@
  * of already-learned cards are interleaved separately (see `interleave`/`session`)
  * and folded in once we persist progress (M6). Framework-agnostic, pure.
  */
-import type { Lesson } from "./types";
+import type { Card, Lesson } from "./types";
 import type { ReviewItem } from "./session";
+import { buildSession } from "./session";
 
 export type SessionStep =
   | { kind: "teach"; lesson: Lesson }
@@ -65,4 +66,58 @@ export function buildLearningSession(
 /** Number of card (practice) steps in a composed session. */
 export function cardStepCount(steps: readonly SessionStep[]): number {
   return steps.reduce((n, s) => (s.kind === "card" ? n + 1 : n), 0);
+}
+
+export interface DailyOptions extends LearningOptions {
+  /** "Now" — defaults to current time. Injectable for tests. */
+  now?: Date;
+  /** Interleave key for due reviews; defaults to the card's domain. */
+  keyOf?: (card: Card) => string;
+}
+
+/**
+ * Compose a real daily session once progress persists (M6): **due spaced
+ * reviews first, then new material**, sharing one budget.
+ *
+ * - *Due reviews* are already-started cards (reps > 0) whose memory is due now —
+ *   picked most-at-risk-first and interleaved by {@link buildSession}.
+ * - *New material* fills the remaining budget via {@link buildLearningSession}
+ *   over never-seen cards (reps === 0), so it stays teach-first and
+ *   lesson-blocked. (A brand-new card is also technically "due", which is why
+ *   the two paths are split on `reps` to avoid double-counting.)
+ *
+ * Reviews lead because clearing at-risk memories is the priority; new material
+ * is introduced only with whatever budget remains. Pure and framework-agnostic.
+ */
+export function composeDailySession(
+  lessons: readonly Lesson[],
+  itemsById: ReadonlyMap<string, ReviewItem>,
+  options: DailyOptions = {},
+): SessionStep[] {
+  const limit = options.limit ?? DEFAULT_LIMIT;
+  const now = options.now ?? new Date();
+
+  const all = [...itemsById.values()];
+  const started = all.filter((it) => it.state.reps > 0);
+  const dueItems = buildSession(started, {
+    now,
+    limit,
+    keyOf: options.keyOf,
+  });
+  const dueSteps: SessionStep[] = dueItems.map((item) => ({
+    kind: "card",
+    item,
+  }));
+
+  const remaining = limit - dueSteps.length;
+  if (remaining <= 0) return dueSteps;
+
+  const newItems = new Map(
+    [...itemsById].filter(([, it]) => it.state.reps === 0),
+  );
+  const newSteps = buildLearningSession(lessons, newItems, {
+    limit: remaining,
+  });
+
+  return [...dueSteps, ...newSteps];
 }

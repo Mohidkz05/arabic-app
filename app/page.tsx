@@ -5,18 +5,39 @@ import { Badge, Button, Card, Container, Stat } from "@/components/ui";
 import { ProgressionPath } from "@/components/progression/progression-path";
 import { estimateMinutes, useSettings } from "@/components/providers";
 import { getAllCards, getProgressionStages } from "@/lib/content";
+import { newReviewState } from "@/lib/core/fsrs";
 import { buildProgression } from "@/lib/core/progression";
+import { dueCount } from "@/lib/core/session";
+import { cardMastery, masteryMap, useAppStore } from "@/lib/store/app-store";
 import { cardLabel } from "@/lib/format";
 
 export default function Home() {
   const { sessionSize, identity } = useSettings();
-  // No persistence yet (M5): every card is new, so everything is "due".
-  const due = getAllCards().length;
-  const sessionCount = Math.min(sessionSize, due);
+  const reviewStates = useAppStore((s) => s.reviewStates);
+  const studiedDays = useAppStore((s) => s.studiedDays);
+
+  // Real, persisted progress (M6). Before hydration the store is empty (every
+  // card new), which matches the server render; real values flow in after.
+  const cards = getAllCards();
+  const now = new Date();
+  const items = cards.map((card) => ({
+    card,
+    state: reviewStates[card.id] ?? newReviewState(now),
+  }));
+  const due = dueCount(items, now);
+  const mastered = cards.filter(
+    (c) => cardMastery(reviewStates, c.id) === "mastered",
+  ).length;
+  const sessionCount = Math.min(sessionSize, Math.max(due, 1));
   const minutes = estimateMinutes(sessionCount);
-  // Mastery seam: empty until persistence (M6) → every item reads "new", so the
-  // path shows stage 1 current with the next 2 revealed and the rest fogged.
-  const pathNodes = buildProgression(getProgressionStages());
+  const pathNodes = buildProgression(
+    getProgressionStages(
+      masteryMap(
+        reviewStates,
+        cards.map((c) => c.id),
+      ),
+    ),
+  );
 
   return (
     <Container
@@ -55,8 +76,8 @@ export default function Home() {
 
           <div className="grid grid-cols-3 gap-3">
             <Stat label="Due" value={due} />
-            <Stat label="Mastered" value={0} />
-            <Stat label="Days studied" value={0} />
+            <Stat label="Mastered" value={mastered} />
+            <Stat label="Days studied" value={studiedDays.length} />
           </div>
         </div>
 

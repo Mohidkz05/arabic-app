@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildLearningSession, cardStepCount } from "./learning";
+import {
+  buildLearningSession,
+  cardStepCount,
+  composeDailySession,
+} from "./learning";
 import { newReviewState } from "./fsrs";
 import type { ReviewItem } from "./session";
 import type { Card, Lesson } from "./types";
@@ -7,6 +11,19 @@ import type { Card, Lesson } from "./types";
 function item(id: string, reps = 0): ReviewItem {
   const card: Card = { id, domain: "sarf", prompt: "p", answer: "a" };
   return { card, state: { ...newReviewState(new Date("2026-01-01")), reps } };
+}
+
+/** A started (reps>0) card with an explicit due date — a spaced review. */
+function startedItem(id: string, due: string, reps = 2): ReviewItem {
+  const card: Card = { id, domain: "sarf", prompt: "p", answer: "a" };
+  return {
+    card,
+    state: {
+      ...newReviewState(new Date("2026-01-01")),
+      reps,
+      due: new Date(due),
+    },
+  };
 }
 
 const lessons: Lesson[] = [
@@ -59,5 +76,59 @@ describe("buildLearningSession", () => {
       mapOf(item("a", 3), item("b", 5), item("c")),
     );
     expect(labels(steps)).toEqual(["card:a", "card:b", "teach:L2", "card:c"]);
+  });
+});
+
+describe("composeDailySession", () => {
+  const now = new Date("2026-01-02");
+
+  it("with no prior progress, behaves like new-material learning", () => {
+    const steps = composeDailySession(
+      lessons,
+      mapOf(item("a"), item("b"), item("c")),
+      { now },
+    );
+    expect(labels(steps)).toEqual([
+      "teach:L1",
+      "card:a",
+      "card:b",
+      "teach:L2",
+      "card:c",
+    ]);
+  });
+
+  it("leads with due spaced reviews, then introduces new material", () => {
+    const steps = composeDailySession(
+      lessons,
+      mapOf(startedItem("a", "2026-01-01"), item("b"), item("c")),
+      { now },
+    );
+    // 'a' is a due review (no teach); b & c are new (teach-first per lesson).
+    expect(labels(steps)).toEqual([
+      "card:a",
+      "teach:L1",
+      "card:b",
+      "teach:L2",
+      "card:c",
+    ]);
+  });
+
+  it("shares one budget — reviews can crowd out new material", () => {
+    const steps = composeDailySession(
+      lessons,
+      mapOf(startedItem("a", "2026-01-01"), item("b"), item("c")),
+      { now, limit: 1 },
+    );
+    expect(labels(steps)).toEqual(["card:a"]);
+  });
+
+  it("excludes started cards that aren't due yet", () => {
+    const steps = composeDailySession(
+      lessons,
+      mapOf(startedItem("a", "2026-02-01"), item("b"), item("c")),
+      { now },
+    );
+    // 'a' is not due and not new → absent; only new b & c show.
+    expect(labels(steps)).toEqual(["teach:L1", "card:b", "teach:L2", "card:c"]);
   });
 });

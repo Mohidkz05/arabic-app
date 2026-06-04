@@ -3,17 +3,14 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Container } from "@/components/ui";
-import { useSettings } from "@/components/providers";
+import { useHasHydrated, useSettings } from "@/components/providers";
 import { getAllCards, getLessons, getProgressionStages } from "@/lib/content";
-import {
-  masteryState,
-  newReviewState,
-  reviewCard,
-  type ReviewState,
-} from "@/lib/core/fsrs";
-import { buildLearningSession, cardStepCount } from "@/lib/core/learning";
+import { newReviewState } from "@/lib/core/fsrs";
+import { cardStepCount, composeDailySession } from "@/lib/core/learning";
 import { buildProgression } from "@/lib/core/progression";
+import type { ReviewItem } from "@/lib/core/session";
 import type { Grade } from "@/lib/core/types";
+import { masteryMap, useAppStore } from "@/lib/store/app-store";
 import { AnswerInput } from "./answer-input";
 import { Hint } from "./hint";
 import { ReviewFeedback } from "./review-feedback";
@@ -63,24 +60,47 @@ function SessionHeader({
   );
 }
 
+/**
+ * The review session. Gated on store hydration so the queue is composed from the
+ * learner's *persisted* memory state (M6), not the empty default — otherwise a
+ * pre-hydration mount would treat every card as new.
+ */
 export function ReviewSession() {
-  const { sessionSize, showTransliteration } = useSettings();
+  const hydrated = useHasHydrated();
+  if (!hydrated) {
+    return (
+      <Container
+        width="sm"
+        className="flex flex-1 items-center justify-center py-24"
+      >
+        <p className="text-muted">Loading…</p>
+      </Container>
+    );
+  }
+  return <ReviewSessionInner />;
+}
 
-  // Compose the session once: the system walks lessons (teach → practice),
-  // it isn't a flat quiz (D19). FSRS state lives in a stable map (persisted in M6).
-  const [{ steps, states }] = useState(() => {
+function ReviewSessionInner() {
+  const { sessionSize, showTransliteration } = useSettings();
+  const gradeCard = useAppStore((s) => s.gradeCard);
+  const markStudiedToday = useAppStore((s) => s.markStudiedToday);
+
+  // Compose the session once, from a snapshot of persisted state at mount. The
+  // system walks due reviews then new material (D19); it isn't a flat quiz.
+  const [steps] = useState(() => {
     const now = new Date();
-    const items = getAllCards().map((card) => ({
-      card,
-      state: newReviewState(now),
-    }));
-    const byId = new Map(items.map((it) => [it.card.id, it]));
-    return {
-      steps: buildLearningSession(getLessons(), byId, { limit: sessionSize }),
-      states: new Map<string, ReviewState>(
-        items.map((it) => [it.card.id, it.state]),
-      ),
-    };
+    const reviewStates = useAppStore.getState().reviewStates;
+    const itemsById = new Map<string, ReviewItem>(
+      getAllCards().map((card) => [
+        card.id,
+        { card, state: reviewStates[card.id] ?? newReviewState(now) },
+      ]),
+    );
+    return composeDailySession(getLessons(), itemsById, {
+      limit: sessionSize,
+      now,
+      keyOf: (card) => card.interleaveKey ?? card.domain,
+    });
   });
 
   const [index, setIndex] = useState(0);
@@ -89,6 +109,7 @@ export function ReviewSession() {
 
   const total = steps.length;
   const step = index < total ? steps[index] : null;
+  const done = step === null && total > 0;
 
   const goNext = useCallback(() => {
     setIndex((i) => i + 1);
@@ -97,11 +118,10 @@ export function ReviewSession() {
 
   const gradeAndAdvance = useCallback(
     (cardId: string, grade: Grade) => {
-      const s = states.get(cardId);
-      if (s) states.set(cardId, reviewCard(s, grade));
+      gradeCard(cardId, grade);
       goNext();
     },
-    [states, goNext],
+    [gradeCard, goNext],
   );
 
   // R2: auto-advance only on a CORRECT answer; wrong answers wait for the learner.
@@ -111,6 +131,11 @@ export function ReviewSession() {
     const t = setTimeout(() => gradeAndAdvance(id, "good"), AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
   }, [result, step, gradeAndAdvance]);
+
+  // Record the studied day once the session is finished (behaviour, not a score).
+  useEffect(() => {
+    if (done) markStudiedToday();
+  }, [done, markStudiedToday]);
 
   if (total === 0) {
     return (
@@ -132,12 +157,13 @@ export function ReviewSession() {
   }
 
   if (step === null) {
-    // Peak-end open loop (D24/D25): tease the stage in progress, derived from
-    // the session's own (in-memory) mastery. Persists for real once M6 lands.
-    const masteryById = new Map(
-      [...states].map(([id, s]) => [id, masteryState(s)]),
+    // Peak-end open loop (D24/D25): tease the stage in progress from the now
+    // *persisted* mastery, so it reflects real progress across sessions.
+    const reviewStates = useAppStore.getState().reviewStates;
+    const cardIds = getAllCards().map((c) => c.id);
+    const nodes = buildProgression(
+      getProgressionStages(masteryMap(reviewStates, cardIds)),
     );
-    const nodes = buildProgression(getProgressionStages(masteryById));
     const current = nodes.find((n) => n.zone === "current");
     const nextUp =
       current?.title && current.outcome
