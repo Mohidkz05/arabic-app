@@ -126,6 +126,56 @@ body {
   animation: answer-correct 280ms ease-out;
 }
 
+/* A springy pop for the "Correct" line / checkmark (Tier 1 juice). */
+@keyframes pop-in {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* A one-shot success tint that fades out, flashed on the answer card. */
+@keyframes flash-success {
+  0% {
+    background-color: var(--color-success-subtle);
+    border-color: var(--color-success);
+  }
+  100% {
+    background-color: var(--color-surface);
+  }
+}
+
+.animate-flash-success {
+  animation: flash-success 700ms ease-out;
+}
+
+/* Each progressively-revealed teaching beat fades up as it appears. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 260ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-correct,
   * {

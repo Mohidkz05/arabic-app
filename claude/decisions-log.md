@@ -244,3 +244,20 @@ belong there. The guardrail: the home presence stays a **bounded, glanceable
 strip** so we get the ethical inversion of the Reels hook — same "what's next"
 pull, but **predictable, bounded, stopping-cue intact** (D22, D8/D14) — never a
 feed to compulsively check. → MOH-69, MOH-30, D22, D19, D11, D8, D14.
+
+### D26 — Celebratory "juice" is escalating + earned, never random ✅
+*2026-06-04.* Correct-answer and milestone feedback (the dopamine the learner
+asked for) is delivered as a **three-tier escalation**: a *light* beat per correct
+answer (pop + success flash + checkmark spring + a haptic blip), a *medium*
+confetti burst per **lesson** finished, a *bigger* one per **session** complete.
+**Why escalate:** constant max-celebration causes *hedonic adaptation* — confetti
+on every answer stops meaning anything (the "juice problem"); reserving bigger
+effects for bigger achievements keeps each meaningful and maps effort→reward.
+**The line (D25):** every effect is tied to a **genuine** achievement and is the
+same size for the same achievement — **no variable-ratio/surprise reward sizing**
+(we explicitly do *not* copy Duolingo's random XP), no loss framing. **Accessible:**
+all effects route through `lib/celebrate.ts` and no-op under
+`prefers-reduced-motion`; haptics are best-effort and never carry meaning on their
+own; nothing flashes fast enough to be a seizure risk. Sound is deliberately
+deferred (study is often silent/public) — visual + haptic only for now; a future
+opt-in sound toggle is allowed under the same rules. → MOH-40, MOH-30, D25, D8, D14.

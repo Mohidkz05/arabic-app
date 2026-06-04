@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
 import { Button, Card, Container } from "@/components/ui";
+import { celebrateSession } from "@/lib/celebrate";
 import { cardLabel } from "@/lib/format";
 
 /** The single forward step to tease at the close — the ethical open loop (D24). */
@@ -27,6 +31,11 @@ export function SessionComplete({
   reviewed: number;
   nextUp?: NextUp | null;
 }) {
+  // Tier-3 celebration — the biggest moment, once, on arrival (D26).
+  useEffect(() => {
+    celebrateSession();
+  }, []);
+
   return (
     <Container
       width="sm"

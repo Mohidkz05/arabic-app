@@ -1,10 +1,15 @@
+"use client";
+
+import { useEffect } from "react";
 import { Button } from "@/components/ui";
+import { haptic } from "@/lib/celebrate";
 import type { Card, Grade } from "@/lib/core/types";
 
 /**
- * Post-answer feedback + advance controls. Correct → celebrate + optional
- * Easy/Hard nudge (auto-advances anyway). Incorrect → show the answer + the
- * note, and wait for the learner to continue (R2).
+ * Post-answer feedback + advance controls. Correct → Tier-1 "juice" (pop +
+ * checkmark spring + a haptic blip, D26) + optional Easy/Hard nudge (auto-advances
+ * anyway). Incorrect → show the answer + the note, and wait for the learner to
+ * continue (R2).
  */
 export function ReviewFeedback({
   card,
@@ -22,10 +27,23 @@ export function ReviewFeedback({
   // answer/transliteration line to show here.
   const isMatch = card.format === "match";
 
+  // A single haptic blip the moment a correct answer lands (Tier 1, D26).
+  useEffect(() => {
+    if (result === "correct") haptic(12);
+  }, [result]);
+
   if (result === "correct") {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-success font-medium">Correct ✓</p>
+        <p className="text-success flex items-center gap-2 font-medium">
+          <span
+            className="bg-success text-on-primary animate-pop inline-flex h-6 w-6 items-center justify-center rounded-full text-sm"
+            aria-hidden
+          >
+            ✓
+          </span>
+          <span className="animate-pop">Correct</span>
+        </p>
         {!isMatch && transliteration && (
           <p className="text-muted text-sm">
             <span lang="ar" dir="rtl">

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Badge, Button, Card, Container } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { celebrateLesson } from "@/lib/celebrate";
 import { useHasHydrated, useSettings } from "@/components/providers";
 import { getAllCards, getLessons, getProgressionStages } from "@/lib/content";
 import { newReviewState } from "@/lib/core/fsrs";
@@ -137,6 +139,12 @@ function ReviewSessionInner() {
     if (done) markStudiedToday();
   }, [done, markStudiedToday]);
 
+  // Tier-2 celebration (D26): entering a new lesson's teach step (not the first)
+  // means the previous lesson — or the cleared review block — just finished.
+  useEffect(() => {
+    if (step?.kind === "teach" && index > 0) celebrateLesson();
+  }, [step, index]);
+
   if (total === 0) {
     return (
       <Container
@@ -187,7 +195,12 @@ function ReviewSessionInner() {
     <Container width="sm" className="flex flex-1 flex-col gap-6 py-8">
       <SessionHeader index={index} total={total} streak={streak} />
 
-      <Card className="flex flex-col gap-5">
+      <Card
+        className={cn(
+          "flex flex-col gap-5",
+          result === "correct" && "animate-flash-success",
+        )}
+      >
         <Badge tone="primary">{c.label ?? c.domain}</Badge>
         <p className="text-ink text-xl">{c.prompt}</p>
 
