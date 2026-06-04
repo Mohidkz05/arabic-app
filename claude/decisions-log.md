@@ -205,6 +205,28 @@ into Supabase is optional and only if a content-management/authoring UI is wante
 Migration cost is near-zero because of the loader seam (TS objects ≅ JSON).
 → MOH-27, MOH-31, D1/D2/D3/D17/D20.
 
+### D25 — North-star = "Time Spent Learning Well" (frequent short returns), never time-on-site ✅
+*2026-06-04.* Researched the retention machinery of TikTok / Instagram / YouTube
+(the most effective — and the explicit anti-pattern, D8/D14/D22). They all run the
+same neutral engine (Eyal's Hook Model: Trigger→Action→Variable Reward→Investment,
+on Skinner conditioning); the fork is whether the reward serves the *user's* goal
+or hijacks it. **Decision:** the app's success metric is **frequent short returns
+that build retention of Arabic** ("Time Spent Learning Well", borrowed from
+Duolingo's stated bar) — *not* minutes-on-site, session length, or a streak number.
+Every future engagement feature must pass this test. **The mechanic-by-mechanic
+ruling** (full table in engagement-and-personalisation.md): KEEP the healthy levers
+— curiosity gap (D22 path), Zeigarnik open loop (path echo), investment loop (FSRS
+state + mastery ripening MOH-57); REJECT the casino levers — variable-ratio reward
+(→ replace with *predictable* competence feedback), vanity metrics/social
+comparison; INVERT/REFRAME the rest — keep the bounded session + completion summary
+as the deliberate stopping cue (the finish *is* the feature, MOH-30); make starting
+the next session frictionless but never autoplay endless practice; notifications
+only as an honest, suppressible "reviews due" (MOH-34), never manufactured FOMO;
+streaks only with Duolingo-style freezes/repairs or not at all (D8). **Why:** the
+casino schedule works for weeks then collapses for serious learners (retention
+guide); aligning reward with the learner's own goal is what makes engagement
+durable. → MOH-30, MOH-34, MOH-32, MOH-47, MOH-48, MOH-57, MOH-69, D8/D14/D22/D24.
+
 ### D24 — Progression tree lives on the surfaces the user already lands on (Today + session-complete), not a standalone tab ✅
 *2026-06-02.* The D22 path map is **placed**, not just built, for retention.
 Primary placement: a **small glanceable strip on the Today hub** (current node +

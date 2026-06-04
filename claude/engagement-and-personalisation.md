@@ -90,8 +90,66 @@ guide identifies as a quitting trigger. `[MOH-32, MOH-34]` · decisions-log D8.
 
 ---
 
+## Learning from the attention economy (TikTok / Instagram / YouTube)
+
+Researched 2026-06-04. These are the most effective retention machines ever
+built — and the **explicit anti-pattern this app is designed against** (D8, D14,
+D22). The point of studying them is *not* to copy them; it's to dissect their
+mechanics and separate the levers we can use ethically from the ones that would
+betray the thesis. The decision is logged as **D25**.
+
+**They all run the same engine** — Nir Eyal's *Hook Model* (Trigger → Action →
+Variable Reward → Investment), built on Skinner's operant conditioning. The
+engine is morally neutral: the same four stages power Duolingo's skill-building
+*and* TikTok's compulsion loop. The fork is **whether the reward is aligned with
+the user's own goal or hijacked away from it.**
+
+Signature mechanic per platform:
+- **TikTok — the purest Skinner box:** variable-ratio reward (never know if the
+  next swipe is the great one — the slot-machine schedule), infinite scroll (no
+  decision to continue, no stopping point), watch-time-maximising feed → the
+  "5 minutes became an hour" trance.
+- **Instagram — social variable reward:** likes/comments on an unpredictable
+  schedule; red-dot notifications as manufactured re-entry triggers; the
+  Zeigarnik effect (unfinished/unseen loops nag you back).
+- **YouTube — effort asymmetry:** autoplay makes *continuing* the default and
+  *stopping* the active choice. That asymmetry is the whole trick.
+
+The Center for Humane Technology's prescribed fixes (remove endless scroll,
+require an action to see more, end autoplay, hide vanity metrics, give finite
+stopping points) read like this app's spec sheet — D8/D14/D22 arrived there
+independently. So "copy TikTok" = reverse the app's reason to exist.
+
+**The mechanics decompose — sort each one:**
+
+| Platform mechanic | Verdict | How it maps here |
+|---|---|---|
+| Curiosity gap (next great thing) | ✅ KEEP | Reveal-near/fog-far path (D22). The healthiest lever they have. |
+| Zeigarnik open loop | ✅ KEEP | "You're here → next 2 stages" — an open loop pointing at *learning*, not unread counts. |
+| Investment loop (effort → return) | ✅ KEEP | FSRS memory state accrues investment; mastery ripening (MOH-57) is the payoff. |
+| Variable-ratio reward | ❌ REJECT | The slot machine. Replace with **predictable competence feedback** — dopamine from earned progress, not a gamble. |
+| Infinite scroll / no stopping cue | 🔄 INVERT | Keep the **bounded session + completion summary** (MOH-30) as the deliberate stop. The finish *is* the feature. |
+| Autoplay / effort asymmetry | 🔄 REFRAME | Use the asymmetry *for* the user: frictionless to *start* the next session; never auto-advance into endless practice. |
+| Red-dot notifications | 🔄 REFRAME | Only an honest, suppressible "reviews due today" (real FSRS signal), never manufactured FOMO (MOH-34). |
+| Vanity metrics / social comparison | ❌ REJECT | No leaderboards, no public streaks. Progress is private competence (D14). |
+| Streaks (loss aversion) | ⚠️ CAREFUL | Only with Duolingo-style guardrails (freezes/repairs) so one bad day can't nuke months; otherwise the anxiety spiral D8 warns of. |
+
+**The Duolingo lesson (closest ethical benchmark):** it runs the same machinery
+but aims it at skill. Two takeaways that fit our thesis: (1) their stated ethical
+line — *loss-aversion that creates user value differs from dark patterns that
+exploit anxiety without benefit*; their freezes/repairs exist to prevent the
+spiral. (2) The thing to steal: they optimise **"Time Spent Learning Well"** (a
+learning proxy — session completion, retention) **not time-on-site.** That is our
+north-star too (D25): the test every future engagement feature must pass.
+
 ## Sources
 
+- TikTok variable-ratio + infinite scroll: Politics Today, *The Dopamine Cycle*;
+  davidlapadat.com, *TikTok's Skinner Box*. Instagram social reward + Zeigarnik:
+  rijularora.com; Medium (Kher). YouTube autoplay asymmetry: MindLab
+  Neuroscience. Hook Model: Amplitude; Yu-kai Chou (Octalysis). CHT fixes:
+  humanetech.com. Duolingo ethical line + "Time Spent Learning Well": trypropel.ai;
+  UX Magazine, *Psychology of Hot Streak Game Design*. (Researched 2026-06-04.)
 - Roediger & Karpicke (2006); Dunlosky et al. (2013); Donoghue & Hattie (2021) —
   active recall + spaced repetition efficacy.
 - Microlearning 3–7 min sweet spot; novelty/dopamine and motivation — IACET,
