@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui";
+import { haptic } from "@/lib/celebrate";
 import { cn } from "@/lib/cn";
 import { shuffle } from "@/lib/shuffle";
 import type { MatchPair } from "@/lib/core/types";
@@ -68,12 +69,30 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
       return next;
     });
     setSelectedLeft(null);
+    haptic(8); // a small blip confirms the connection landed
   };
 
   const allConnected = chosen.size === pairs.length;
+  const pickingMatch = selectedLeft !== null;
+
+  // Tell the learner exactly what to do next — the format isn't self-evident.
+  const guidance = answered
+    ? ""
+    : pickingMatch
+      ? "Now tap its match →"
+      : chosen.size === 0
+        ? "Tap a word on the left, then tap its match on the right."
+        : allConnected
+          ? "Tap Check — or tap a pair to change it."
+          : "Tap the next word.";
 
   return (
     <div className="flex flex-col gap-4">
+      {!answered && (
+        <p className="text-muted text-sm" aria-live="polite">
+          {guidance}
+        </p>
+      )}
       <div className="grid grid-cols-2 gap-3">
         {/* Cues (left) — authored order */}
         <div className="flex flex-col gap-2">
@@ -134,6 +153,12 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                   !answered &&
                     owner === undefined &&
                     "hover:border-primary hover:bg-primary-subtle",
+                  // When a cue is selected, the unlinked partners are the next
+                  // action — ring them so it's obvious where to tap.
+                  !answered &&
+                    pickingMatch &&
+                    owner === undefined &&
+                    "border-primary ring-primary/40 ring-2",
                   !answered && owner !== undefined && "border-primary",
                   answered && "opacity-80",
                 )}
@@ -152,7 +177,7 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
 
       {!answered && (
         <Button onClick={() => onCheck(chosen)} disabled={!allConnected}>
-          Check
+          {allConnected ? "Check" : `Check · ${chosen.size}/${pairs.length}`}
         </Button>
       )}
     </div>
