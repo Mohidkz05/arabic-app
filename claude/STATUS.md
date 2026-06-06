@@ -4,6 +4,8 @@
 
 **M6 (MOH-31) ✅ + due-mixing (MOH-68) ✅:** state now persists across reload via a Zustand `persist` store (`lib/store/app-store.ts`: settings + per-card FSRS state + studied days; hydration-safe). `composeDailySession` runs the real loop (due reviews → new material). Today/Progress/path/calendar/session-complete echo all read live persisted mastery; Reset-progress in Settings. **Now durable:** the progression path advances and stays advanced; mastery ripens (new→learning→solid).
 
+**Teaching redesign (D27):** lessons now interleave **teach a little → test a little** — each lesson is 2–3 concept *segments* (`Lesson.segments[]`), a teach chunk + its 2–3 cards, walked teach→test→teach. Unit 1 teach copy rewritten comprehensively. Plus **celebratory juice** (D26): escalating correct→lesson→session feedback (pop/flash/haptic + confetti), reduced-motion-safe; clearer **matching UX** (live guidance + ringed targets + progress).
+
 **M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66)** · ✅ **per-item mastery** (MOH-57) · ✅ **progression path** (MOH-69 — 8-stage outline + `buildProgression`, D22/D24; live now that M6 landed) · ✅ **session-complete path echo** (MOH-30, D24/D25). Remaining M4: fading scaffolds (MOH-64, now unblocked by persisted mastery). Engagement north-star = D25 ("Time Spent Learning Well").
 
 Read this first when resuming. For the full doc map see [README.md](README.md);
