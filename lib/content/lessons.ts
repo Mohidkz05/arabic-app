@@ -9,9 +9,9 @@
  * our learners are novices (worked-example effect, D15).
  *
  * Order is fixed and system-driven (D19) and follows the verified chronology
- * (D21): roots + wazn → the māḍī base + meaning → who-did-it endings → a soft
- * preview of the middle-vowel families (abwāb). The muḍāriʿ and the full 6 abwāb
- * come in Unit 2. Teach copy is original (facts, not book prose — D4).
+ * (D21): roots + wazn → the māḍī base + meaning → who-did-it endings → the
+ * middle-vowel preview (Unit 1) → the muḍāriʿ (Unit 2) → the 6 abwāb (next).
+ * Teach copy is original (facts, not book prose — D4).
  */
 import type { Lesson } from "../core/types";
 
@@ -108,6 +108,55 @@ export const lessons: Lesson[] = [
           example: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ — Qur'an 96:1",
         },
         cardIds: ["sarf-1-quran-khalaqa"],
+      },
+    ],
+  },
+
+  // ── Unit 2 · The present tense (muḍāriʿ) ──────────────────────────────────
+  {
+    id: "l5-mudari-intro",
+    title: "The present tense",
+    segments: [
+      {
+        teach: {
+          body: "The past tense told you what already happened. The present tense (المُضارِع) covers what's happening now — or what will happen. You make it from the same verb: add a prefix and reshape the vowels. For “he”, the prefix is يـ: كَتَبَ (he wrote) → يَكْتُبُ (he writes).",
+          example: "كَتَبَ (he wrote) → يَكْتُبُ (he writes / will write)",
+        },
+        cardIds: ["sarf-2-recognize-yaktubu", "sarf-2-build-yaktubu"],
+      },
+      {
+        teach: {
+          body: "The vowel on the middle letter of the present tense is fixed by the verb — a dictionary lists it. يَكْتُبُ takes ḍamma (u), يَجْلِسُ takes kasra (i), يَفْتَحُ takes fatḥa (a). Remember the middle vowel of the *past* tense from Unit 1? This past-and-present pairing is exactly what sorts verbs into the six families — the abwāb, coming next.",
+          example: "يَكْتُبُ (u) · يَجْلِسُ (i) · يَفْتَحُ (a)",
+        },
+        cardIds: ["sarf-2-recognize-yajlisu", "sarf-2-match-past-present"],
+      },
+    ],
+  },
+  {
+    id: "l6-mudari-doers",
+    title: "Who's doing it now",
+    segments: [
+      {
+        teach: {
+          body: "In the present tense it's mainly the prefix that changes to show the doer, not the ending. “He” takes يـ, and “she” takes تـ — يَكْتُبُ (he writes) → تَكْتُبُ (she writes). (All four present prefixes are the letters أ ن ي ت.)",
+          example: "يَكْتُبُ (he) → تَكْتُبُ (she)",
+        },
+        cardIds: ["sarf-2-match-prefixes", "sarf-2-she-taktubu"],
+      },
+      {
+        teach: {
+          body: "Two more prefixes: أـ for “I” and نـ for “we”. أَكْتُبُ (I write), نَكْتُبُ (we write). Same verb underneath — only the front letter tells you who.",
+          example: "أَكْتُبُ (I) · نَكْتُبُ (we)",
+        },
+        cardIds: ["sarf-2-build-aktubu", "sarf-2-we-nadrusu"],
+      },
+      {
+        teach: {
+          body: "For a group of men (or a mixed group), the present adds the ending ـُونَ: يَكْتُبُونَ (they write). It's the same ـُوا you learned in the past tense, now closed off with a نَ.",
+          example: "يَكْتُبُ (he) → يَكْتُبُونَ (they, m)",
+        },
+        cardIds: ["sarf-2-they-yaktubuna", "sarf-2-quran-nabudu"],
       },
     ],
   },

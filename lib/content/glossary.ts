@@ -21,6 +21,13 @@ const TERMS: GlossaryTerm[] = [
     example: "كَتَبَ — he wrote",
   },
   {
+    id: "present-tense",
+    term: "present tense",
+    definition:
+      "An action happening now or in the future (المضارع). Formed by adding a prefix (أ ن ي ت) to the verb.",
+    example: "يَكْتُبُ — he writes",
+  },
+  {
     id: "root",
     term: "root",
     definition:

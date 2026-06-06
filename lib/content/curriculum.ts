@@ -38,7 +38,7 @@ export const curriculum: CurriculumStage[] = [
     id: "stage-mudari",
     title: "The present tense",
     outcome: "Build the muḍāriʿ — “he is doing / will do”.",
-    lessonIds: [],
+    lessonIds: ["l5-mudari-intro", "l6-mudari-doers"],
   },
   {
     id: "stage-abwab",

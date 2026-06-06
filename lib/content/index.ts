@@ -11,10 +11,11 @@ import { curriculum } from "./curriculum";
 import { lessons } from "./lessons";
 import { SARF_SKILL_LABELS } from "./schema";
 import { sarfUnit1 } from "./sarf-unit-1";
+import { sarfUnit2 } from "./sarf-unit-2";
 
 /** All authored cards, with generic display/grouping fields filled in. */
 export function getAllCards(): Card[] {
-  return sarfUnit1.map((card) => ({
+  return [...sarfUnit1, ...sarfUnit2].map((card) => ({
     ...card,
     label: SARF_SKILL_LABELS[card.skill],
     interleaveKey: card.skill,
