@@ -6,6 +6,7 @@
 import type { MasteryState } from "../core/fsrs";
 import type { StageProgress } from "../core/progression";
 import type { Card, CurriculumStage, Domain, Lesson } from "../core/types";
+import { lessonCardIds } from "../core/types";
 import { curriculum } from "./curriculum";
 import { lessons } from "./lessons";
 import { SARF_SKILL_LABELS } from "./schema";
@@ -39,9 +40,10 @@ export function getCurriculumStages(): CurriculumStage[] {
 export function getStageCardIds(stageId: string): string[] {
   const stage = curriculum.find((s) => s.id === stageId);
   if (!stage) return [];
-  return stage.lessonIds.flatMap(
-    (lessonId) => lessons.find((l) => l.id === lessonId)?.cardIds ?? [],
-  );
+  return stage.lessonIds.flatMap((lessonId) => {
+    const lesson = lessons.find((l) => l.id === lessonId);
+    return lesson ? lessonCardIds(lesson) : [];
+  });
 }
 
 /**

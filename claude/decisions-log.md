@@ -261,3 +261,21 @@ all effects route through `lib/celebrate.ts` and no-op under
 own; nothing flashes fast enough to be a seizure risk. Sound is deliberately
 deferred (study is often silent/public) — visual + haptic only for now; a future
 opt-in sound toggle is allowed under the same rules. → MOH-40, MOH-30, D25, D8, D14.
+
+### D27 — Lessons interleave teaching and practice in concept segments (teach a little, test a little) ✅
+*2026-06-04.* A lesson is no longer one teach block followed by all its cards; it
+is an ordered list of **segments**, each a small **concept** chunk + the 2–3
+cards that immediately practise it. The session walks `segment.teach → its cards
+→ next segment.teach → its cards`. ~2–3 concepts per lesson, 2–3 questions each.
+**Why:** Mayer's *segmenting principle* (learner-paced concept-sized chunks beat
+one block, ES ≈ 1.36) **+** the *testing effect* (retrieving right after learning
+beats re-reading, and the *forward testing effect* means being quizzed on chunk 1
+improves learning of chunk 2). The earlier one-sentence-per-tap reveal was
+rejected as *pagination, not pedagogy* — segments must be **concept-sized**, not
+arbitrary fragments, and must be followed by **retrieval** to earn the
+interruption. **Teach-first, not pretest** (unlike Brilliant): our learners are
+novices, so the worked example leads (worked-example effect / expertise-reversal,
+D15) — try-first can come as scaffolds fade (MOH-64). This refines D15/D19 and
+required authoring more comprehensive, concept-by-concept teach copy for Unit 1.
+Model: `Lesson.segments: { teach, cardIds }[]` (`lessonCardIds()` flattens).
+→ MOH-62, MOH-60, MOH-27, D15, D19, D21.

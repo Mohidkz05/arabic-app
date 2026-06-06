@@ -184,7 +184,12 @@ function ReviewSessionInner() {
     return (
       <Container width="sm" className="flex flex-1 flex-col gap-6 py-8">
         <SessionHeader index={index} total={total} streak={streak} />
-        <TeachStep lesson={step.lesson} onContinue={goNext} />
+        <TeachStep
+          title={step.title}
+          teach={step.teach}
+          lessonStart={step.lessonStart}
+          onContinue={goNext}
+        />
       </Container>
     );
   }

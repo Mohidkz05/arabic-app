@@ -17,13 +17,29 @@ export interface TeachContent {
   example?: string;
 }
 
-/** An ordered lesson: a short teach step + the cards that practise it. */
+/**
+ * One concept inside a lesson: a small teach chunk immediately followed by the
+ * cards that practise *that* chunk. Lessons interleave teaching and retrieval
+ * this way — teach a little, test a little (D27, segmenting + testing effect) —
+ * rather than one big lesson then all the questions.
+ */
+export interface LessonSegment {
+  teach: TeachContent;
+  /** Cards practising this concept, in order. */
+  cardIds: string[];
+}
+
+/** An ordered lesson: a sequence of teach→practice concept segments. */
 export interface Lesson {
   id: string;
   title: string;
-  teach: TeachContent;
-  /** Card ids practised in this lesson, in order. */
-  cardIds: string[];
+  /** Concept segments, in order (each: a teach chunk + its practice cards). */
+  segments: LessonSegment[];
+}
+
+/** Every card id a lesson practises, across its segments, in order. */
+export function lessonCardIds(lesson: Lesson): string[] {
+  return lesson.segments.flatMap((s) => s.cardIds);
 }
 
 /**

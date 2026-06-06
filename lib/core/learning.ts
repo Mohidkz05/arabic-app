@@ -9,12 +9,20 @@
  * of already-learned cards are interleaved separately (see `interleave`/`session`)
  * and folded in once we persist progress (M6). Framework-agnostic, pure.
  */
-import type { Card, Lesson } from "./types";
+import type { Card, Lesson, TeachContent } from "./types";
 import type { ReviewItem } from "./session";
 import { buildSession } from "./session";
 
 export type SessionStep =
-  | { kind: "teach"; lesson: Lesson }
+  | {
+      kind: "teach";
+      /** The lesson this concept belongs to (shown for context). */
+      title: string;
+      /** The concept chunk to teach before its practice cards. */
+      teach: TeachContent;
+      /** True for a lesson's first segment ("New lesson" vs a continuing concept). */
+      lessonStart: boolean;
+    }
   | { kind: "card"; item: ReviewItem };
 
 export interface LearningOptions {
@@ -46,18 +54,30 @@ export function buildLearningSession(
   let budget = limit;
 
   for (const lesson of lessons) {
-    if (budget <= 0) break;
+    let shownInLesson = false;
 
-    const items = lesson.cardIds
-      .map((id) => itemsById.get(id))
-      .filter((it): it is ReviewItem => it !== undefined)
-      .slice(0, budget);
-    if (items.length === 0) continue;
+    for (const segment of lesson.segments) {
+      if (budget <= 0) break;
 
-    // Teach first only when this lesson is introducing something new.
-    if (items.some(isNew)) steps.push({ kind: "teach", lesson });
-    for (const item of items) steps.push({ kind: "card", item });
-    budget -= items.length;
+      const items = segment.cardIds
+        .map((id) => itemsById.get(id))
+        .filter((it): it is ReviewItem => it !== undefined)
+        .slice(0, budget);
+      if (items.length === 0) continue;
+
+      // Teach the concept first only when it's introducing something new.
+      if (items.some(isNew)) {
+        steps.push({
+          kind: "teach",
+          title: lesson.title,
+          teach: segment.teach,
+          lessonStart: !shownInLesson,
+        });
+      }
+      for (const item of items) steps.push({ kind: "card", item });
+      budget -= items.length;
+      shownInLesson = true;
+    }
   }
 
   return steps;

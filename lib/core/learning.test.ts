@@ -27,17 +27,25 @@ function startedItem(id: string, due: string, reps = 2): ReviewItem {
 }
 
 const lessons: Lesson[] = [
-  { id: "L1", title: "L1", teach: { body: "b1" }, cardIds: ["a", "b"] },
-  { id: "L2", title: "L2", teach: { body: "b2" }, cardIds: ["c"] },
+  {
+    id: "L1",
+    title: "L1",
+    segments: [{ teach: { body: "b1" }, cardIds: ["a", "b"] }],
+  },
+  {
+    id: "L2",
+    title: "L2",
+    segments: [{ teach: { body: "b2" }, cardIds: ["c"] }],
+  },
 ];
 
 const mapOf = (...items: ReviewItem[]) =>
   new Map(items.map((i) => [i.card.id, i]));
 
-/** Compact step labels for assertions. */
+/** Compact step labels for assertions (teach labelled by its lesson title). */
 const labels = (steps: ReturnType<typeof buildLearningSession>) =>
   steps.map((s) =>
-    s.kind === "teach" ? `teach:${s.lesson.id}` : `card:${s.item.card.id}`,
+    s.kind === "teach" ? `teach:${s.title}` : `card:${s.item.card.id}`,
   );
 
 describe("buildLearningSession", () => {
@@ -76,6 +84,36 @@ describe("buildLearningSession", () => {
       mapOf(item("a", 3), item("b", 5), item("c")),
     );
     expect(labels(steps)).toEqual(["card:a", "card:b", "teach:L2", "card:c"]);
+  });
+
+  it("interleaves a teach chunk before each concept segment (teach→test→teach)", () => {
+    const twoSegment: Lesson[] = [
+      {
+        id: "L1",
+        title: "L1",
+        segments: [
+          { teach: { body: "concept 1" }, cardIds: ["a"] },
+          { teach: { body: "concept 2" }, cardIds: ["b", "c"] },
+        ],
+      },
+    ];
+    const steps = buildLearningSession(
+      twoSegment,
+      mapOf(item("a"), item("b"), item("c")),
+    );
+    expect(labels(steps)).toEqual([
+      "teach:L1",
+      "card:a",
+      "teach:L1",
+      "card:b",
+      "card:c",
+    ]);
+    // First segment marks the lesson start; the second is a continuing concept.
+    const teaches = steps.filter((s) => s.kind === "teach");
+    expect(teaches.map((s) => s.kind === "teach" && s.lessonStart)).toEqual([
+      true,
+      false,
+    ]);
   });
 });
 
