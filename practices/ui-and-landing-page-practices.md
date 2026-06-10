@@ -1,9 +1,27 @@
 # UI Colour & Landing-Page Practices
 
 Research-backed rules for how arabic-app should use colour and how its future
-landing page should be built. Researched 2026-06-08. Apply these together with
-the engagement guardrails (D25/D26 — earned, predictable reward; no casino
+landing page should be built. Researched 2026-06-08/10. Apply these together
+with the engagement guardrails (D25/D26 — earned, predictable reward; no casino
 mechanics) and the existing token palette in `app/globals.css`.
+
+**How to use this doc:** each section ends in **"Rules to hold"** — those are
+the enforceable bar for any UI work (check new components against them at
+review time). Every _shortcoming this research found in the app_ is tracked as
+a Linear issue below, with the research baked into the issue description, so
+the work is referenceable even without this doc open.
+
+## Implementation tracker (research → Linear)
+
+| §        | Finding / shortcoming                                                                                                                                         | Linear                     | Priority                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- |
+| §7       | Match board signals correct/wrong by green-vs-red border only — the worst pair for deuteranopia (~6–8% of men). Add ✓/✗ glyphs; rule: never colour-alone.     | **MOH-70**                 | High                       |
+| §6       | "Nothing due right now" is an informational dead-end; make it celebratory + honest next-due time + path echo (84%-abandon-on-blank-states research).          | **MOH-71**                 | Medium                     |
+| §3       | Vocalised Arabic needs ≥1.8 line-height and ~1.2× Latin size everywhere — conformance not yet audited.                                                        | **MOH-72**                 | Medium                     |
+| §6       | No first-run beat; the aha moment (first Qur'anic word) is unframed. ≤2 screens: identity → straight into lesson 1; aha within 5 min ≈ +40% 30-day retention. | **MOH-35** (rescoped)      | Medium                     |
+| §2       | Public landing page to the conversion spec (≤600 words, hero-carries-all, single CTA, F-pattern, honest).                                                     | **MOH-73**                 | Low (Phase 2, with MOH-12) |
+| §5       | Dark mode as the first cosmetic unlock (real value, zero pay-to-win, D14).                                                                                    | **MOH-59** (comment added) | Phase 2                    |
+| §1/§4/§5 | Palette, motion budget, typography choices **validated as-is** — no change needed; the "Rules to hold" prevent regressions.                                   | — (review-time bar)        | —                          |
 
 ---
 

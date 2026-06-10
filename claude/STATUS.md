@@ -74,12 +74,17 @@ Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
 1. **User reviews Unit 2 muḍāriʿ forms** (gates everything stacked on it).
 2. **Stage 5 content: the 6 abwāb** — adds the `bab` field (D21); the payoff
    Units 1–2 have been seeding.
-3. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
+3. **UI-research fixes** (tracker in
+   [../practices/ui-and-landing-page-practices.md](../practices/ui-and-landing-page-practices.md)):
+   colour-blind glyphs on the match board `[MOH-70, quick]` · "Nothing due"
+   empty state → celebratory/forward `[MOH-71]` · Arabic typography audit
+   `[MOH-72]` · first-run beat `[MOH-35]`.
+4. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
    mastery + segments exist). Formats harden as mastery grows.
-4. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
-5. **Playwright + screenshots** — so the agent can verify visuals itself.
-6. Then **Phase 2**: audio, onboarding, Supabase accounts/sync, analytics,
-   more domains. See [phase-2.md](phase-2.md).
+5. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
+6. **Playwright + screenshots** — so the agent can verify visuals itself.
+7. Then **Phase 2**: audio, Supabase accounts/sync, analytics, the landing
+   page `[MOH-73]`, more domains. See [phase-2.md](phase-2.md).
 
 ## Milestone ledger (Phase 1)
 
