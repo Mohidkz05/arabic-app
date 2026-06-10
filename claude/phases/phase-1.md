@@ -1,5 +1,13 @@
 # Phase 1 — The Usable Local Learning Loop
 
+> **Historical plan.** This is Phase 1 as designed (2026-05-30). Outcome: **all
+> milestones delivered** except fading scaffolds (MOH-64); content authoring
+> continues beyond the original "one unit" scope. Live state:
+> [../STATUS.md](../STATUS.md). Notable refinements along the way: teaching went
+> from "drill-first, minimal lessons" to a full segmented teach→test layer
+> (D15→D27), and persistence landed as a Zustand store rather than a bespoke
+> `lib/storage` module (M6).
+
 > **Goal:** turn the Phase 0 foundation (FSRS engine, design system, component
 > library) into an app you can genuinely **study Arabic with every day** — fully
 > local, no account, no backend. By the end of Phase 1 you open the app, get a
@@ -109,7 +117,7 @@ Built all Phase-1 screens as clickable static UI on seed/in-memory data — nav
 shell, Today hub, objective review (select + tap-to-build + juice), Progress,
 Settings. Per D11/D12/D13. Detail in [`../ui-design-spec.md`](../ui-design-spec.md).
 
-### Milestone 4 — Teaching layer & pathways (NEXT) `[Epic MOH-60]`
+### Milestone 4 — Teaching layer & pathways ✅ (done, except MOH-64) `[Epic MOH-60]`
 Done **before persistence** so the data model is settled before we store anything
 (D17). Per D15 (teach→practice→review, micro) and D16 (format variety).
 1. **Plain-language prompts + glossary** `[MOH-61]` — prompts already reworded;
@@ -119,12 +127,12 @@ Done **before persistence** so the data model is settled before we store anythin
 4. **Format variety** — matching `[MOH-65]`, ordering `[MOH-66]`, cloze `[MOH-44]`.
 5. **Fading scaffolds** `[MOH-64]` — ease → recall as mastery grows.
 
-### Milestone 5 — Content
+### Milestone 5 — Content 🔄 (ongoing — Units 1–2 authored, more stages to come)
 6. **Author Ṣarf Unit 1** `[MOH-27]` — ~15–25 **original** cards authored *into the
    pathway*. Public-domain examples (Qur'an/classical) only — nothing copied from
    the reference PDFs.
 
-### Milestone 6 — Local persistence (last)
+### Milestone 6 — Local persistence ✅ (done)
 7. **Local storage** `[MOH-31]` — save/restore review state, mastery, settings, and
    the study log once the model above is final. Powers the Progress calendar/counts
    and survives refresh.
@@ -137,13 +145,13 @@ Done **before persistence** so the data model is settled before we store anythin
 
 ## Definition of Done (Phase 1)
 
-- [ ] `pnpm dev` → open the app → a daily session of due Ṣarf cards appears.
-- [ ] Each card: I produce/recall, reveal, and grade; the next due date updates.
-- [ ] The queue interleaves card sub-types (mechanism in place + tested).
-- [ ] Closing and reopening the browser preserves my review progress.
-- [ ] A real authored Ṣarf unit (no copyrighted content) drives the session.
-- [ ] A dashboard shows days studied + due/known counts; I can set my minimum session.
-- [ ] `pnpm test`, `pnpm lint`, `pnpm format:check`, `tsc --noEmit` all pass.
+- [x] `pnpm dev` → open the app → a daily session of due Ṣarf cards appears.
+- [x] Each card: I produce/recall, reveal, and grade; the next due date updates.
+- [x] The queue interleaves card sub-types (mechanism in place + tested).
+- [x] Closing and reopening the browser preserves my review progress.
+- [x] A real authored Ṣarf unit (no copyrighted content) drives the session.
+- [x] A dashboard shows days studied + due/known counts; I can set my minimum session.
+- [x] `pnpm test`, `pnpm lint`, `pnpm format:check`, `tsc --noEmit` all pass.
 
 ---
 

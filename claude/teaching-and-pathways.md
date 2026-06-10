@@ -1,8 +1,12 @@
 # Teaching & Learning Pathways
 
-Closes the gap that Phase 0–1 left open: the app currently **assesses** but
-doesn't **teach**. You can't retrieve what was never encoded. Confirmed model
-(D15): **teach → practice → review**, kept *micro*. Linear epic `MOH-60`.
+How the app teaches (it began as assess-only — you can't retrieve what was never
+encoded). Confirmed model: **teach → practice → review**, kept *micro* (D15),
+refined to **interleaved concept segments** (D27): a lesson is 2–3 small concept
+chunks, each immediately followed by its 2–3 practice cards (segmenting
+principle + testing effect; teach-first because our learners are novices —
+worked-example effect). Linear epic `MOH-60`. Delivery state: see
+[STATUS.md](STATUS.md).
 
 ## Why (research)
 
@@ -65,10 +69,7 @@ with D14 — engage through the learning itself).
 ## Phasing
 
 Pulled into **Phase 1, before persistence** (D17): the teaching layer changes the
-data shape (lessons, formats, mastery), so it must settle before we store anything.
-
-- ✅ **Done:** seed prompts reworded to plain language; grammar term moved to the note.
-- **Phase 1 · M4 (next):** glossary, micro teach step, pathway structure, the new
-  formats, fading scaffolds.
-- **Phase 1 · M5:** author the full Ṣarf unit into the pathway (`MOH-27`).
-- **Phase 1 · M6:** local persistence (`MOH-31`) — once the model is final.
+data shape (lessons, formats, mastery), so it had to settle before storing
+anything. Delivery status lives in [STATUS.md](STATUS.md) — as of 2026-06 all of
+the above is built except **fading scaffolds** (`MOH-64`) and cloze (`MOH-44`,
+Phase 2).

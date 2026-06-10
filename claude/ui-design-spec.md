@@ -1,5 +1,11 @@
 # UI/UX Design Spec (Phase 1)
 
+> **Historical baseline** — the approved M3 UI as designed. Since extended:
+> responsive layout (wider containers, two-column Today/Progress at `lg`),
+> match/order formats with guided UX, segmented teach steps (D27), the
+> progression path (D22/D24), and tiered celebrations (D26). For current
+> behaviour, trust the code + [STATUS.md](STATUS.md).
+
 The screens, navigation, and interaction model for the local MVP — to **approve
 before building** (`MOH-50`). Built as clickable static UI on seed/in-memory data;
 no backend. Tracks Linear epic `MOH-49`. Decisions: D11 (≤2 taps), D12 (objective

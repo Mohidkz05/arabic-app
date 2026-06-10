@@ -1,87 +1,105 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-06-04 · **Phase:** 1 (local MVP) · **In:** M6 persistence landed — assessing the real loop
+**Last updated:** 2026-06-06 · **Phase:** 1 (local MVP) — core loop complete; deepening content
 
-**M6 (MOH-31) ✅ + due-mixing (MOH-68) ✅:** state now persists across reload via a Zustand `persist` store (`lib/store/app-store.ts`: settings + per-card FSRS state + studied days; hydration-safe). `composeDailySession` runs the real loop (due reviews → new material). Today/Progress/path/calendar/session-complete echo all read live persisted mastery; Reset-progress in Settings. **Now durable:** the progression path advances and stays advanced; mastery ripens (new→learning→solid).
-
-**Teaching redesign (D27):** lessons now interleave **teach a little → test a little** — each lesson is 2–3 concept *segments* (`Lesson.segments[]`), a teach chunk + its 2–3 cards, walked teach→test→teach. Unit 1 teach copy rewritten comprehensively. Plus **celebratory juice** (D26): escalating correct→lesson→session feedback (pop/flash/haptic + confetti), reduced-motion-safe; clearer **matching UX** (live guidance + ringed targets + progress).
-
-**M4 progress:** ✅ glossary→Hint + transliteration (MOH-61/67) · ✅ **lessons + teach steps + system-composed sessions** (MOH-62/63) · ✅ **matching (MOH-65) + ordering (MOH-66)** · ✅ **per-item mastery** (MOH-57) · ✅ **progression path** (MOH-69 — 8-stage outline + `buildProgression`, D22/D24; live now that M6 landed) · ✅ **session-complete path echo** (MOH-30, D24/D25). Remaining M4: fading scaffolds (MOH-64, now unblocked by persisted mastery). Engagement north-star = D25 ("Time Spent Learning Well").
-
-Read this first when resuming. For the full doc map see [README.md](README.md);
-for *why* any choice was made see [decisions-log.md](decisions-log.md) (D1–D17).
-
----
+> **This is the only doc that tracks current status.** Everything else in this
+> folder is stable thinking (guides, specs, decisions) or historical plans
+> (phases/). If a status claim elsewhere conflicts with this file, this file wins.
+> For *why* any choice was made, see [decisions-log.md](decisions-log.md) (D1–D27).
 
 ## TL;DR
 
-A retention-first Classical-Arabic learning app. The **engine + UI are built and
-working**: you can run it, get an interleaved Ṣarf session, answer cards
-objectively (tap-to-build / select), get graded by FSRS, and see Today / Progress
-/ Settings. **Nothing persists yet** (resets on refresh) — that's deliberate and
-comes last (M6), after the teaching layer settles the data model (D17).
+A retention-first Classical-Arabic (Ṣarf-first) learning app. **The full local
+learning loop works and persists:** open the app → one "Start session" → the
+system composes due FSRS reviews + new material in curriculum order → lessons
+teach in small concept chunks each followed by 2–3 practice cards → answers are
+graded objectively → progress (memory state, mastery, study days) survives
+reload. Engagement is deliberately anti-casino (D8/D14/D22/D25): curiosity-gap
+progression path, earned escalating celebrations, bounded sessions with a real
+finish.
 
 ## How to run
 
 Inside WSL: `cd ~/projects/arabic-app && pnpm dev` → http://localhost:3000.
-Checks: `pnpm test` · `pnpm lint` · `pnpm format` · `pnpm exec tsc --noEmit`.
-(Agent runs commands via `MOH`-machine wrapper `.dev.sh`; see [dev env notes](#dev-environment-notes).)
+Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
+`pnpm format` · `pnpm exec tsc --noEmit`.
 
 ## What's built & verified ✅
 
-- **Toolchain:** Next.js 16 + React 19 + TS + Tailwind 4, pnpm, Vitest. (Phase 0)
-- **Engine** (`lib/core`, pure/framework-agnostic): FSRS scheduling, session
-  builder, interleaving, grading. (M1)
-- **Design system** (`components/ui`) + tokens; `/styleguide`.
-- **Objective review UI** (M3): nav shell (hides during review), Today hub,
-  review with **select** + **tap-to-build** formats, asymmetric advance, escape
-  hatch, script-native "juice", Progress (calendar), Settings (session budget +
-  identity). Arabic a11y (Noto Naskh, larger type, AA contrast).
-- **Content seam** (`lib/content`): schema + loader; starter Ṣarf unit (6 cards)
-  with **plain-language prompts**.
-- **Status:** build passes (all 6 routes prerender), 23 tests green, tsc/lint/
-  format clean. Verified in-browser via screenshots.
+- **Toolchain:** Next.js 16 + React 19 + TS + Tailwind 4, pnpm, Vitest,
+  Zustand (persist), ts-fsrs, canvas-confetti. 51 tests green; build prerenders
+  all routes.
+- **Engine** (`lib/core`, pure, no React): FSRS scheduling + per-item mastery
+  tiers (`masteryState`, MOH-57) · grading (`grade.ts`, incl. match) ·
+  interleaving · due-session builder · `composeDailySession` (due reviews →
+  new material, one budget, MOH-68) · `buildLearningSession` walking **lesson
+  segments** (teach→test→teach, D27) · `buildProgression` (path zones, D22).
+- **Content** (`lib/content`, typed-in-repo behind a loader seam, D23):
+  8-stage verified curriculum spine (D21) · **Unit 1** (Form-I māḍī: 4 lessons,
+  16 cards) · **Unit 2 stage 4** (muḍāriʿ: 2 lessons, 10 cards — *awaiting the
+  user's Ṣarf review*) · glossary with tap-to-define terms · card formats:
+  select / build / match / order / typed / flip.
+- **Persistence** (M6, `lib/store/app-store.ts`): Zustand `persist` →
+  localStorage (settings + per-card FSRS state + studied days), hydration-safe,
+  versioned, Date-reviving; reset-progress in Settings. Supabase = Phase 2.
+- **Review UI** (`components/review`): session header w/ progress + in-session
+  streak · segmented teach steps ("New lesson"/"Next") · objective answering
+  for all formats (match board has live guidance + ringed targets) · Hint
+  (note + glossary chips) · transliteration toggle · asymmetric advance
+  (auto-advance on correct only) · **escalating celebration** (D26): pop/flash/
+  haptic per correct → confetti per lesson → bigger confetti + path echo
+  ("Where you're headed") on session complete. All reduced-motion-safe.
+- **Dashboards:** Today (responsive 2-col: session CTA + real Due/Mastered/Days
+  stats beside the **progression path** — current + next-2 revealed, rest
+  fogged, mastery-coloured, D22/D24) · Progress (stats + filled study calendar)
+  · Settings (session budget, identity, transliteration, reset).
 
-## Caveats / not done yet
+## Caveats / honest gaps
 
-- **No persistence** — progress, settings, and study days reset on reload.
-  (FSRS state is updated in a ref as the seam; M6 saves it.)
-- **Only 6 starter cards**; full unit is M5.
-- **No teaching** — prompts have light notes, but no lessons/worked-examples/
-  glossary/pathway yet. That's M4 (next).
-- Mastery progression, audio, Qur'anic context, accounts/Supabase = Phase 2.
+- **Content is the bottleneck:** ~26 cards ≈ 2–3 sessions of new material;
+  stages 5–8 (abwāb onward) are named-only. The habit loop can't be fully felt
+  yet.
+- **Unit 2 muḍāriʿ forms not yet user-verified** (he's the Ṣarf authority).
+- **Visuals unverified by agent** — no browser in the dev environment, so
+  animations/breakpoints have only the user's eyes (no Playwright/screenshots).
+- **No instrumentation** for the D25 north-star ("Time Spent Learning Well").
+- Mastery thresholds (7/21/60 days) are reasonable guesses, untuned.
+- Not built: audio (MOH-45), onboarding/identity capture (MOH-35), nudges
+  (MOH-34), sound effects (deferred by D26), fading scaffolds (MOH-64),
+  accounts/sync (Phase 2). Single-device only.
 
-## Roadmap — remaining Phase 1 (in order, D17)
+## Next steps (in order)
 
-**▶ M4 — Teaching layer & pathways** `[Epic MOH-60]`
-1. ✅ Plain-language prompts + in-context Hint/transliteration `[MOH-61/67]`
-2. ✅ **Micro worked-example teach step** before first practice `[MOH-62]`
-3. ✅ **Curriculum pathway**: units → lessons (teach→practice→review) `[MOH-63]`
-4. ✅ **Format variety**: matching `[MOH-65]` + ordering `[MOH-66]` (cloze `[MOH-44]` → Phase 2)
-5. ◀ **Fading scaffolds** as mastery grows `[MOH-64]` ← next (needs per-item mastery MOH-57)
+1. **User reviews Unit 2 muḍāriʿ forms** (gates everything stacked on it).
+2. **Stage 5 content: the 6 abwāb** — adds the `bab` field (D21); the payoff
+   Units 1–2 have been seeding.
+3. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
+   mastery + segments exist). Formats harden as mastery grows.
+4. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
+5. **Playwright + screenshots** — so the agent can verify visuals itself.
+6. Then **Phase 2**: audio, onboarding, Supabase accounts/sync, analytics,
+   more domains. See [phases/phase-2.md](phases/phase-2.md).
 
-**M5 — Content** `[MOH-27]` — author the full Ṣarf unit (~15–25 cards) into the pathway.
+## Milestone ledger (Phase 1)
 
-**M6 — Local persistence** `[MOH-31]` — save review state / mastery / settings /
-study log once the model is final. (Linear: blocked by MOH-60.)
+M1 engine ✅ · M2 loop proof ✅ · M3 review UI ✅ · M4 teaching layer ✅ *except
+MOH-64* · M5 content 🔄 *ongoing (Units 1–2 of 8 stages)* · M6 persistence ✅.
 
-Then **Phase 2**: personalisation `[MOH-39]`, rewards/mastery `[MOH-40]`,
-accounts/Supabase `[MOH-12]`, more domains (Naḥw/vocab). See
-[phases/phase-2.md](phases/phase-2.md).
+## Linear (team "Arabic-app", prefix MOH)
 
-## Linear snapshot (team "Arabic-app", prefix MOH)
-
-- **Done:** Phase 0 + Phase 1 M1–M3 (epics MOH-49 done; MOH-24/25/26/28/29/30/50–56).
-- **Next:** MOH-60 family (MOH-61–66), then MOH-27, then MOH-31.
-- Spawned-but-deferred Phase 2 epics: MOH-39 (personalisation), MOH-40 (engagement/
-  formats), MOH-60 (teaching), MOH-11/12.
+Live tracker — trust Linear over any doc snapshot. Open threads: MOH-27
+(content, in progress) · MOH-64 (scaffolds) · MOH-69 (path: node-tap detail
+outstanding) · MOH-34/35/44/45/46 + Phase-2 epics (MOH-11/12/39/40) in backlog.
+D20 (`arabiyya/sarf` license evaluation) still pending before MOH-27 closes.
 
 ## Dev environment notes
 
 - Develop **inside WSL Ubuntu 24.04**; repo at `/home/mohid/projects/arabic-app`.
-- **If the agent is running inside WSL (current setup):** run `pnpm …` directly;
-  HMR/file-ownership all work normally. `pnpm dev` → http://localhost:3000.
-- The gitignored `.dev.sh`, `.fmt-root.sh`, `.claude/launch.json` were workarounds
-  for a *previous Windows-hosted* agent (reaching into WSL over a share — broke
-  HMR and made files root-owned). **Ignore them when running inside WSL.** If you
-  ever find stray root-owned files from that era, `sudo chown -R mohid:mohid .`.
+- Run `pnpm …` directly (the agent runs inside WSL; HMR works).
+- The gitignored `.dev.sh`, `.fmt-root.sh`, `.claude/launch.json` are artifacts
+  of a *previous Windows-hosted* agent — **ignore them**. Stray root-owned
+  files from that era: `sudo chown -R mohid:mohid .`.
+- Reference PDFs in `resources/` are **gitignored, private skeleton only** (D4):
+  author original cards; public-domain examples (Qur'an/classical) only. The
+  PDFs' Arabic layer is glyph-encoded — extract the English layer via
+  `pdftotext` (poppler is installed).

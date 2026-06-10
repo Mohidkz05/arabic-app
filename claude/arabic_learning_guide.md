@@ -1,5 +1,10 @@
 # Learning Fuṣḥā Arabic: Naḥw, Ṣarf & Vocabulary Guide
 
+> **Stable reference** (the traditional curriculum landscape). The app's actual
+> Ṣarf chronology was later verified against primary sources and refined — see
+> **D21** in [decisions-log.md](decisions-log.md) and the 8-stage spine in
+> `lib/content/curriculum.ts`.
+
 ## The Traditional Learning Sequence
 
 ### Step 1 — Foundation: Start with Ṣarf Before Naḥw

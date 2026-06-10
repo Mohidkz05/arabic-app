@@ -6,11 +6,12 @@ recall Ṣarf/Naḥw/vocab via spaced repetition. Deliberately **anti-gamificati
 
 ## Start here (resume context)
 
-1. **[claude/STATUS.md](claude/STATUS.md)** — current state, what's built/verified, and the ordered next steps. **Read this first.**
-2. **[claude/decisions-log.md](claude/decisions-log.md)** — every confirmed decision (D1–D20) with rationale. The "why".
-3. **[claude/README.md](claude/README.md)** — index/map of all docs + the Linear epic table.
+1. **[claude/STATUS.md](claude/STATUS.md)** — current state, what's built/verified, and the ordered next steps. **Read this first — it is the only doc that tracks status.**
+2. **[claude/decisions-log.md](claude/decisions-log.md)** — every confirmed decision (D1–D27, append-only) with rationale. The "why".
+3. **[claude/README.md](claude/README.md)** — index/map of all docs (live vs stable vs historical) + the Linear epic table.
 
-When resuming, read STATUS.md and continue from the current milestone.
+When resuming, read STATUS.md and continue from its "Next steps". When work
+state changes, update STATUS.md + Linear — never status notes in other docs.
 
 ## How we work
 
@@ -25,17 +26,23 @@ When resuming, read STATUS.md and continue from the current milestone.
 Run them directly — you're inside WSL. HMR works for edits made here.
 
 > Note: `.dev.sh`, `.fmt-root.sh`, `.claude/launch.json` are gitignored artifacts
-> from a previous *Windows-hosted* agent (which reached into WSL over a share and
+> from a previous _Windows-hosted_ agent (which reached into WSL over a share and
 > had to work around file-watching/ownership). **Inside WSL, ignore them** and use
 > `pnpm` directly.
 
 ## Architecture
 
 - `lib/core/` — **framework-agnostic** engine (NO React/Next imports): FSRS
-  scheduling, session builder, interleaving, grading, learning-session
-  composition, domain types. Keep it pure (reusable by a future mobile UI).
-- `lib/content/` — authored content (Ṣarf unit, lessons, glossary) + loader.
-- `components/ui/` — token-driven primitives; `components/review/` — the session UI.
+  scheduling + mastery tiers, session builders (due + learning + daily compose),
+  interleaving, grading, progression-path zones, domain types. Keep it pure
+  (reusable by a future mobile UI).
+- `lib/content/` — authored content (Ṣarf units, segmented lessons, curriculum
+  stages, glossary) behind the loader seam (`index.ts`) — D23.
+- `lib/store/` — the persisted Zustand store (settings + FSRS review state +
+  study log → localStorage, hydration-safe). `lib/celebrate.ts` — all
+  celebration effects (reduced-motion-gated, D26).
+- `components/ui/` — token-driven primitives; `components/review/` — the session
+  UI; `components/progression/` — the path view.
 - `app/` — Next.js routes (Today, review, progress, settings). Tokens in `app/globals.css`.
 
 ## Hard constraints
@@ -49,4 +56,4 @@ Run them directly — you're inside WSL. HMR works for edits made here.
 ## Stack
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind 4 · `ts-fsrs` ·
-Vitest · pnpm. Develop inside WSL Ubuntu.
+Zustand (persist) · canvas-confetti · Vitest · pnpm. Develop inside WSL Ubuntu.

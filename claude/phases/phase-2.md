@@ -18,9 +18,12 @@
 - **Adaptive card selection** — new material at the edge of ability `[MOH-43]`
 
 ### B. Engagement & card formats `[Epic MOH-40]`
-- **Multi-format cards**: flip / typed / cloze / tap-to-parse / listen `[MOH-44]`
+- **Multi-format cards**: cloze / tap-to-parse / listen `[MOH-44]` (match/order
+  landed in Phase 1; mastery tiers `[MOH-57]` + the progression path `[MOH-69]`
+  also pulled forward — see STATUS)
 - **Audio** for words & example sentences (dual coding) `[MOH-45]`
-- **Qur'anic/classical context** per card for intrinsic meaning `[MOH-46]`
+- **Qur'anic/classical context** per card `[MOH-46]` (cards already carry āyah
+  examples; the richer reveal treatment remains)
 
 ### C. Richer consistency & session model `[Epic MOH-11]`
 - **Editable session-length budget**, 5-min default `[MOH-47]`

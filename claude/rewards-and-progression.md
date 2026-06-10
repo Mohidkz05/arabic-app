@@ -12,28 +12,39 @@ for sources. Linear: epic `MOH-40` (+ `MOH-49` for the in-review feedback).
 
 ---
 
-## Layer 1 — Correct-answer "juice" (Phase 1) `[MOH-56]`
+## Layer 1 — Celebration "juice" (built — D26) `[MOH-56, MOH-40]`
 
-The dopamine moment, tied directly to *getting it right* (competence), and unique
-to an Arabic app — **the script itself is the reward**, not generic confetti.
+The dopamine moment, tied directly to *getting it right* (competence). As built
+(D26), it's a **three-tier escalation** so celebration stays meaningful (no
+hedonic adaptation) and **earned, never random** (no variable-ratio sizing —
+the D25 casino line):
 
-- **Correct:** the letters snap together in cursive, the ḥarakāt bloom into
-  place, a soft glow + a clean sound; light haptic on mobile.
-- **Wrong:** gentle and non-punishing — the correct form calmly assembles so you
-  still see it. No harsh red flash / buzzer.
-- **Within-session "on a roll"** glow for consecutive correct answers. Resets each
+- **Tier 1 — every correct answer:** success flash on the card + a springing
+  checkmark + a light haptic blip.
+- **Tier 2 — a lesson finished:** a small confetti burst.
+- **Tier 3 — session complete:** a bigger confetti moment + the "where you're
+  headed" path echo (D24).
+- **Wrong:** gentle and non-punishing — the correct answer is shown calmly. No
+  harsh buzzer.
+- **Within-session "on a roll"** for consecutive correct answers. Resets each
   session — *not* a daily login streak (no loss framing).
-- Respect reduced-motion / mute settings.
+- Everything routes through `lib/celebrate.ts` and no-ops under
+  `prefers-reduced-motion`. **Sound deferred** (study is often silent/public);
+  a future opt-in toggle is allowed under the same rules. The original
+  "script-native" idea (letters snapping, ḥarakāt blooming) remains a Phase-2
+  upgrade direction.
 
-## Layer 2 — Mastery progression (Phase 2) `[MOH-57, MOH-58]`
+## Layer 2 — Mastery progression `[MOH-57 ✅, MOH-69 ✅, MOH-58]`
 
 Progress that *is* knowledge, derived from real FSRS performance — not points.
 
-- **Per-item mastery state** from FSRS stability: Learning → Familiar → Known →
-  Mastered. Shown on the card and in progress. `[MOH-57]`
-- **Root mastery tree:** a root (e.g. ك-ت-ب) visibly lights up / grows as you
-  master its derived forms — your map *is* your competence. `[MOH-58]`
-- A simple "N roots · M forms mastered" summary on Today / Progress.
+- **Per-item mastery state** from FSRS stability (new → learning → familiar →
+  known → mastered) — built (`masteryState`, MOH-57); colours the progression
+  path and feeds the Mastered counts.
+- **Progression path** (MOH-69, D22/D24): the read-only reveal-near/fog-far map
+  on Today + session-complete — built.
+- **Root mastery tree** `[MOH-58]` (a root lights up as its derived forms are
+  mastered) — still Phase 2.
 
 ## Layer 3 — Cosmetic unlocks (Phase 2) `[MOH-59]`
 
@@ -56,5 +67,5 @@ Celebration, never coercion.
 
 ## Phasing
 
-- **Phase 1:** Layer 1 (correct-answer juice) — part of the M3 review build.
-- **Phase 2:** Layers 2 & 3 (mastery progression + cosmetic unlocks).
+Layers 1–2 are built (see [STATUS.md](STATUS.md)); Layer 3 (cosmetic unlocks)
+and the root mastery tree remain Phase 2.
