@@ -214,6 +214,79 @@ decoration-while-thinking). We use the first kind only (D25/D26).
 
 ---
 
+## 6. First-run & retention moments (onboarding, empty states)
+
+The retention research is unambiguous: **what happens in the first session and
+at the "nothing to do" moments decides who comes back.**
+
+### What the research says
+
+- **The first session is the whole game:** users who don't engage within the
+  first 3 days have a ~90% chance of churning; users who experience real value
+  in their _first session_ are 2–3× more likely to retain; reaching the "aha
+  moment" within ~5 minutes correlates with ~40% higher 30-day retention.
+- **Activation is the metric that predicts everything downstream** — activated
+  users retain; non-activated users almost never come back. Interactive
+  first-runs (do the thing, don't read about the thing) show ~50% higher
+  activation than static instructions.
+- **Blank screens kill:** ~84% of users who hit an empty state with no
+  contextual help abandon within the first session. Empty states are not
+  gaps — they are **retention surfaces** with three jobs: explain why it's
+  empty, point at the next action, or **celebrate** ("all done") and set up
+  the return.
+
+### How this maps to arabic-app
+
+- **The app's aha moment is already designed — it just isn't framed.** It's
+  the first time a learner builds a real Qur'anic word (خَلَقَ / نَعْبُدُ) and
+  realises "I just read a word of the Qur'an." The first-run job is to get a
+  brand-new user from landing → that moment in **under 5 minutes** — which the
+  5-minute session + one-tap start already structurally permit (D11). What's
+  missing is the _framing_: a first-run beat (≤2 screens) that sets the
+  identity ("I study Arabic every day", MOH-35) and launches straight into
+  lesson 1. Never a tour; the product _is_ the tutorial (teach→test segments
+  D27 already onboard the mechanics).
+- **"Nothing due right now" is currently an informational dead-end** — the
+  research says make it a **celebratory + forward state**: acknowledge the
+  cleared queue (that's an achievement), show _when_ the next reviews unlock
+  (honest FSRS fact, not FOMO), and echo the path's next stage (the D24
+  curiosity hook). One state change, three retention levers.
+- **Day-1 → day-3 is the cliff.** The honest re-entry nudge ("never miss
+  twice", MOH-34) earns its priority here — it's the only lever that operates
+  _outside_ the app during the churn window.
+
+## 7. Colour-blind safety — never colour alone
+
+### What the research says
+
+- **Deuteranopia (weak/missing green perception) affects ~6–8% of men** — the
+  most common form. For them **green, amber, orange, and light red are
+  near-indistinguishable**: exactly the hues most apps (and ours) use for
+  status.
+- **The rule: colour must never be the only signal.** Pair every
+  colour-coded state with a second channel — icon, text label, shape, or
+  position. Accessible palettes _reduce_ the problem; redundancy _solves_ it.
+
+### How this maps to arabic-app (audit)
+
+| Surface         | Today                                                                                        | Verdict                                                                                    |
+| --------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Answer feedback | green "Correct ✓" / red "Not quite."                                                         | ✅ text + icon redundancy already there                                                    |
+| Path nodes      | green (solid) / amber (learning) dots **+ text labels** ("Solid"/"Learning") on behind-nodes | ✅ mostly — keep the labels mandatory, never dot-only                                      |
+| **Match board** | correct pair = green border, wrong = red border (+ revealed partner)                         | ⚠️ **green-vs-red border is the worst-case pair** — add a ✓/✗ glyph per chip when revealed |
+| Calendar        | filled teal vs outline                                                                       | ✅ shape-based already                                                                     |
+
+### Rules to hold
+
+1. **Every status colour ships with a glyph or label** (✓ ✗ ⚠ / "Solid" /
+   "Learning"). New components inherit this rule at review time.
+2. **Don't pair green-vs-red as the only differentiator** anywhere; if two
+   states differ, they differ in _shape or text_ too.
+3. When charts/heat-maps arrive (Progress, Phase 2), use **pattern or
+   intensity + labels**, not hue alone.
+
+---
+
 ## Sources
 
 - Colour & learning: Adobe Express (colour/mood/learning) · psychology.town
@@ -236,5 +309,14 @@ decoration-while-thinking). We use the first kind only (D25/D26).
   Ripplix (UI animation principles 2026) · educationalvoice.co.uk (UX
   animation) · elmlearning (animation & the learning brain) · PMC12364914
   (animated-logo unpredictability & attention — the rejected lever).
+- Onboarding/activation: userguiding.com (100+ onboarding statistics) ·
+  amplitude.com (time-to-value & retention) · designwithvalue.com (aha
+  moment) · digitalapplied.com (TTV metrics framework).
+- Empty states: NN/g (_Designing Empty States in Complex Applications_) ·
+  Toptal (_The Most Overlooked Aspect of UX_) · eleken.co + pencilandpaper.io
+  (empty-state patterns).
+- Colour-blindness: courseux.com + colorblind.io (designing for colour
+  blindness) · atmos.style (colour blindness in UI) · designsystemproblems.com
+  (deuteranopia palettes) · Medium/Queer Design Club (_Going beyond color_).
 - Internal: `app/globals.css` (tokens) · `claude/decisions-log.md`
   (D8/D25/D26) · `claude/engagement-and-personalisation.md` (the playbook).
