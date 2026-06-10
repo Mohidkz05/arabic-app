@@ -1,6 +1,6 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-06-06 · **Phase:** 1 (local MVP) — core loop complete; deepening content
+**Last updated:** 2026-06-10 · **Phase:** 1 (local MVP) — core loop complete; deepening content
 
 > **This is the only doc that tracks current status.** Everything else in this
 > folder is stable thinking (guides, the playbook, the decisions log) or the
@@ -54,6 +54,11 @@ Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
   stats beside the **progression path** — current + next-2 revealed, rest
   fogged, mastery-coloured, D22/D24) · Progress (stats + filled study calendar)
   · Settings (session budget, identity, transliteration, reset).
+- **First-run + retention edges:** ≤2-screen first-run (identity → lesson 1,
+  MOH-35) · "all caught up" state when the queue is clear (honest next-due time
+  + path echo, MOH-71) · colour-blind-safe status (✓/✗ glyphs + SR labels,
+  MOH-70) · Arabic typography conformance (inline-Arabic Naskh + ≥1.8 leading,
+  MOH-72). Research basis: `practices/ui-and-landing-page-practices.md`.
 
 ## Caveats / honest gaps
 
@@ -65,26 +70,28 @@ Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
   animations/breakpoints have only the user's eyes (no Playwright/screenshots).
 - **No instrumentation** for the D25 north-star ("Time Spent Learning Well").
 - Mastery thresholds (7/21/60 days) are reasonable guesses, untuned.
-- Not built: audio (MOH-45), onboarding/identity capture (MOH-35), nudges
-  (MOH-34), sound effects (deferred by D26), fading scaffolds (MOH-64),
-  accounts/sync (Phase 2). Single-device only.
+- Not built: audio (MOH-45), nudges (MOH-34), sound effects (deferred by D26),
+  fading scaffolds (MOH-64), accounts/sync (Phase 2). Single-device only.
+
+**UI-research fixes ✅ (2026-06-10)** — the near-term tracker from the practices
+doc is done: colour-blind glyphs on the match board `[MOH-70]` · "all caught up"
+retention state replacing the empty dead-end `[MOH-71]` · Arabic typography
+conformance (inline-Arabic font + ≥1.8 leading) `[MOH-72]` · first-run beat
+(identity → straight into lesson 1) `[MOH-35]`. Tracker table in
+[../practices/ui-and-landing-page-practices.md](../practices/ui-and-landing-page-practices.md).
 
 ## Next steps (in order)
 
 1. **User reviews Unit 2 muḍāriʿ forms** (gates everything stacked on it).
 2. **Stage 5 content: the 6 abwāb** — adds the `bab` field (D21); the payoff
    Units 1–2 have been seeding.
-3. **UI-research fixes** (tracker in
-   [../practices/ui-and-landing-page-practices.md](../practices/ui-and-landing-page-practices.md)):
-   colour-blind glyphs on the match board `[MOH-70, quick]` · "Nothing due"
-   empty state → celebratory/forward `[MOH-71]` · Arabic typography audit
-   `[MOH-72]` · first-run beat `[MOH-35]`.
-4. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
+3. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
    mastery + segments exist). Formats harden as mastery grows.
-5. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
-6. **Playwright + screenshots** — so the agent can verify visuals itself.
-7. Then **Phase 2**: audio, Supabase accounts/sync, analytics, the landing
-   page `[MOH-73]`, more domains. See [phase-2.md](phase-2.md).
+4. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
+5. **Playwright + screenshots** — so the agent can verify visuals itself.
+6. Then **Phase 2**: audio, Supabase accounts/sync, analytics, the landing
+   page `[MOH-73]`, dark-mode unlock `[MOH-59]`, more domains. See
+   [phase-2.md](phase-2.md).
 
 ## Milestone ledger (Phase 1)
 
