@@ -17,6 +17,7 @@ into a topic doc — that's how docs rot.
 | [arabic_learning_guide.md](arabic_learning_guide.md) | stable | The traditional Naḥw/Ṣarf/vocab curriculum landscape (Ṣarf chronology since verified & refined — see D21). |
 | [engagement-and-personalisation.md](engagement-and-personalisation.md) | stable | **The product playbook:** session & personalisation models, the attention-economy teardown (D25), how the app teaches (D15/D27), rewards & celebration (D14/D26). |
 | [phase-2.md](phase-2.md) | plan | What comes after Phase 1: depth, personalisation, accounts, more domains. |
+| [../practices/ui-and-landing-page-practices.md](../practices/ui-and-landing-page-practices.md) | stable | Research-backed colour-psychology + landing-page rules (lives in `practices/`). |
 | README.md (this file) | live | The map + conventions. |
 
 Retired docs (original build plan, Phase-1 plan, M3 UI spec, separate
