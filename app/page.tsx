@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { Badge, Button, Card, Container, Stat } from "@/components/ui";
 import { ProgressionPath } from "@/components/progression/progression-path";
-import { estimateMinutes, useSettings } from "@/components/providers";
+import { FirstRun } from "@/components/onboarding/first-run";
+import {
+  estimateMinutes,
+  useHasHydrated,
+  useSettings,
+} from "@/components/providers";
 import { getAllCards, getProgressionStages } from "@/lib/content";
 import { newReviewState } from "@/lib/core/fsrs";
 import { buildProgression } from "@/lib/core/progression";
@@ -13,8 +18,24 @@ import { cardLabel } from "@/lib/format";
 
 export default function Home() {
   const { sessionSize, identity } = useSettings();
+  const hydrated = useHasHydrated();
+  const onboarded = useAppStore((s) => s.onboarded);
   const reviewStates = useAppStore((s) => s.reviewStates);
   const studiedDays = useAppStore((s) => s.studiedDays);
+
+  // Wait for the persisted store before deciding what to show, so a returning
+  // (onboarded) learner never flashes the first-run, and a new one never flashes
+  // the dashboard. Pre-hydration both server and client render this placeholder.
+  if (!hydrated) {
+    return (
+      <Container
+        width="xl"
+        className="flex flex-1 flex-col gap-8 py-8 sm:py-10 lg:py-14"
+      />
+    );
+  }
+  // First-run beat → identity, then straight into lesson 1 (MOH-35).
+  if (!onboarded) return <FirstRun />;
 
   // Real, persisted progress (M6). Before hydration the store is empty (every
   // card new), which matches the server render; real values flow in after.

@@ -50,6 +50,10 @@ interface AppState {
   setIdentity: (s: string) => void;
   setShowTransliteration: (b: boolean) => void;
 
+  /** Whether the first-run beat has been completed (MOH-35). */
+  onboarded: boolean;
+  setOnboarded: (v: boolean) => void;
+
   // — progress —
   /** card id → FSRS memory state. Absent = never reviewed (new). */
   reviewStates: Record<string, ReviewState>;
@@ -87,6 +91,9 @@ export const useAppStore = create<AppState>()(
       setShowTransliteration: (showTransliteration) =>
         set({ showTransliteration }),
 
+      onboarded: false,
+      setOnboarded: (onboarded) => set({ onboarded }),
+
       reviewStates: {},
       studiedDays: [],
 
@@ -120,6 +127,7 @@ export const useAppStore = create<AppState>()(
         sessionSize: s.sessionSize,
         identity: s.identity,
         showTransliteration: s.showTransliteration,
+        onboarded: s.onboarded,
         reviewStates: s.reviewStates,
         studiedDays: s.studiedDays,
       }),
