@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Badge, Button, Card, Container } from "@/components/ui";
+import { Badge, Card, Container } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { celebrateLesson } from "@/lib/celebrate";
 import { useHasHydrated, useSettings } from "@/components/providers";
 import { getAllCards, getLessons, getProgressionStages } from "@/lib/content";
-import { newReviewState } from "@/lib/core/fsrs";
+import { newReviewState, type ReviewState } from "@/lib/core/fsrs";
 import { cardStepCount, composeDailySession } from "@/lib/core/learning";
 import { buildProgression } from "@/lib/core/progression";
 import type { ReviewItem } from "@/lib/core/session";
@@ -15,11 +15,37 @@ import type { Grade } from "@/lib/core/types";
 import { masteryMap, useAppStore } from "@/lib/store/app-store";
 import { AnswerInput } from "./answer-input";
 import { Hint } from "./hint";
+import { NothingDue } from "./nothing-due";
 import { ReviewFeedback } from "./review-feedback";
-import { SessionComplete } from "./session-complete";
+import { SessionComplete, type NextUp } from "./session-complete";
 import { TeachStep } from "./teach-step";
 
 const AUTO_ADVANCE_MS = 1600; // R2: dwell on a correct answer before moving on
+
+/** The stage in progress (current node), for the peak-end / caught-up echo. */
+function pathNextUp(reviewStates: Record<string, ReviewState>): NextUp | null {
+  const cardIds = getAllCards().map((c) => c.id);
+  const nodes = buildProgression(
+    getProgressionStages(masteryMap(reviewStates, cardIds)),
+  );
+  const current = nodes.find((n) => n.zone === "current");
+  return current?.title && current.outcome
+    ? { title: current.title, outcome: current.outcome }
+    : null;
+}
+
+/** Earliest future due date across all reviewed items (null if none ahead). */
+function nextDueDate(
+  reviewStates: Record<string, ReviewState>,
+  now = Date.now(),
+): Date | null {
+  let next: number | null = null;
+  for (const s of Object.values(reviewStates)) {
+    const t = new Date(s.due).getTime();
+    if (t > now && (next === null || t < next)) next = t;
+  }
+  return next === null ? null : new Date(next);
+}
 const ON_A_ROLL_AT = 2; // show within-session momentum from this streak up
 
 type Result = "correct" | "incorrect" | null;
@@ -146,21 +172,14 @@ function ReviewSessionInner() {
   }, [step, index]);
 
   if (total === 0) {
+    // All reviews cleared and no new material — a retention surface, not a
+    // dead-end (MOH-71): celebrate, say honestly when reviews unlock, tease ahead.
+    const reviewStates = useAppStore.getState().reviewStates;
     return (
-      <Container
-        width="sm"
-        className="flex flex-1 flex-col items-center justify-center py-24"
-      >
-        <Card className="text-center">
-          <p className="text-ink text-lg font-medium">Nothing due right now.</p>
-          <p className="text-muted mt-1">
-            Come back later for your next review.
-          </p>
-          <Link href="/" className="mt-4 inline-block">
-            <Button variant="outline">Back to Today</Button>
-          </Link>
-        </Card>
-      </Container>
+      <NothingDue
+        nextDue={nextDueDate(reviewStates)}
+        nextUp={pathNextUp(reviewStates)}
+      />
     );
   }
 
@@ -168,16 +187,12 @@ function ReviewSessionInner() {
     // Peak-end open loop (D24/D25): tease the stage in progress from the now
     // *persisted* mastery, so it reflects real progress across sessions.
     const reviewStates = useAppStore.getState().reviewStates;
-    const cardIds = getAllCards().map((c) => c.id);
-    const nodes = buildProgression(
-      getProgressionStages(masteryMap(reviewStates, cardIds)),
+    return (
+      <SessionComplete
+        reviewed={cardStepCount(steps)}
+        nextUp={pathNextUp(reviewStates)}
+      />
     );
-    const current = nodes.find((n) => n.zone === "current");
-    const nextUp =
-      current?.title && current.outcome
-        ? { title: current.title, outcome: current.outcome }
-        : null;
-    return <SessionComplete reviewed={cardStepCount(steps)} nextUp={nextUp} />;
   }
 
   if (step.kind === "teach") {
