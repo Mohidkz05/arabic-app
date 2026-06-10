@@ -24,8 +24,8 @@ function scriptProps(s: string): { lang?: string; dir: "rtl" | "ltr" } {
  * "match" format: connect each left cue to its right partner, then Check
  * (all-or-nothing, mirroring the "build" format). Tap a left to select it, then
  * a right to link them; a shared number marks each connection. The lowest-barrier
- * recognition format (D16). After answering, correct links go green and wrong
- * ones go red with the correct partner revealed.
+ * recognition format (D16). After answering, each cue gets a ✓/✗ glyph (not
+ * colour alone — MOH-70) plus green/red; wrong cues reveal the correct partner.
  */
 export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
   const lefts = useMemo(() => pairs.map((p) => p.left), [pairs]);
@@ -106,6 +106,13 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                 key={left}
                 disabled={answered}
                 onClick={() => selectLeft(left)}
+                aria-label={
+                  answered
+                    ? isRight
+                      ? `${left}: correct`
+                      : `${left}: incorrect, correct match is ${correctRight.get(left)}`
+                    : undefined
+                }
                 className={cn(
                   "rounded-token border-border bg-surface relative flex min-h-12 items-center justify-center border px-3 py-2 text-xl transition-colors",
                   "focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -123,6 +130,18 @@ export function MatchBoard({ pairs, result, onCheck }: MatchBoardProps) {
                 {linked && !answered && (
                   <span className="bg-primary text-on-primary absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full text-xs">
                     {numberOf(left)}
+                  </span>
+                )}
+                {/* Correctness as a glyph, not just colour (D-§7 / MOH-70). */}
+                {answered && (
+                  <span
+                    className={cn(
+                      "text-on-primary absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full text-xs",
+                      isRight ? "bg-success" : "bg-error",
+                    )}
+                    aria-hidden
+                  >
+                    {isRight ? "✓" : "✗"}
                   </span>
                 )}
                 {isWrong && (
