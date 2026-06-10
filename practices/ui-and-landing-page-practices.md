@@ -114,6 +114,106 @@ mechanics) and the existing token palette in `app/globals.css`.
 
 ---
 
+## 3. Typography for engagement & learning
+
+### What the research says
+
+- **Good typography is invisible engagement.** Well-set type reduces cognitive
+  load and lifts reading speed by up to ~7% — readers stay longer simply
+  because reading feels effortless. Poor type is a silent bounce trigger.
+- **Sans-serif wins on screens** (easier to process digitally); serifs read as
+  traditional/print. Clean geometric sans-serifs also measurably raise _trust_
+  (one fintech study: +41% trust vs decorative faces).
+- **Weight builds hierarchy, not decoration:** semibold/bold for headings and
+  key numbers, regular (400+) for body. Light weights (<400) for body text
+  hurt legibility, especially on low-DPI screens.
+- **Line length and leading are load-bearing:** ~45–75 characters per line for
+  Latin body text; line height ≥1.5. Longer lines and tight leading both
+  measurably slow reading.
+- **Arabic script has its own rules (critical for this app):**
+  - Arabic must be set **~20–25% larger** than the Latin equivalent (16px
+    English ≈ 18–20px Arabic) — its x-height is visually smaller and the
+    letterforms denser.
+  - **Line height ≥1.8** for vocalised Arabic — the ḥarakāt (fatḥa/kasra/
+    ḍamma/sukūn) need vertical room or they collide and become unreadable;
+    a single misread dot changes the letter.
+  - Use faces designed for it: **Noto Naskh Arabic** (what we use), IBM Plex
+    Sans Arabic, Cairo. Never synthetic-bold an Arabic face.
+
+### Rules to hold
+
+1. **Two typefaces, total:** one UI sans (Geist — current) + one Arabic face
+   (Noto Naskh Arabic — current). More faces = noise.
+2. **Arabic is always larger than the surrounding Latin** (already the app's
+   §9 convention — keep ~1.2× and generous leading wherever Arabic carries
+   diacritics; never tighten line height on a vocalised word).
+3. **Hierarchy by weight + size, max ~3 levels per view** (heading / body /
+   caption). If everything is bold, nothing is.
+4. **Body stays ≥16px Latin / ≥18px Arabic**; captions are the floor, never
+   body copy.
+5. **No all-caps for sentences** (slower to read); fine for tiny labels
+   ("NEW LESSON").
+
+## 4. Motion & animation — the dopamine that serves learning
+
+The honest framing first: motion _is_ a dopamine lever, and the research
+splits it cleanly into motion that **serves the learner** (feedback, guidance,
+celebration) and motion that **farms attention** (random, looping,
+decoration-while-thinking). We use the first kind only (D25/D26).
+
+### What the research says
+
+- **Timing is everything: 150–300ms** for micro-interactions (button presses,
+  hovers, state changes); up to ~500ms for larger transitions. Faster reads as
+  "didn't happen"; slower blocks flow and _frustrates_ (anti-dopamine).
+- **Easing makes it feel alive:** linear = robotic. Ease-out for entrances
+  (fast start, gentle landing), ease-in for exits, a _spring/bounce only for
+  delight moments_ — used sparingly, it's the playfulness signal.
+- **Feedback must be instant:** a user action should produce a visible
+  response immediately — the anticipation→confirmation loop is where the
+  dopamine actually fires. Delay kills the reward.
+- **Animation helps learning when it directs attention** (signalling: showing
+  _where to look_, confirming _what happened_); it **hurts learning when it
+  decorates during cognitive work** — moving things while someone is thinking
+  steals working memory.
+- **Unpredictable/looping motion sustains raw attention** (the animated-logo
+  studies) — but that's the variable-reward lever. **Rejected** here (D25):
+  our motion is predictable and earned, never random.
+
+### Rules to hold
+
+1. **Every animation must clarify, guide, or confirm — otherwise cut it.**
+2. **Learning surfaces stay still.** While the learner reads a teach chunk or
+   thinks about an answer: no motion. Spend all motion on _feedback moments_
+   (answer result, lesson done, session done) — which is exactly the D26
+   tier system.
+3. **Stay in the timing budget:** 150–300ms micro / ≤500ms transitions /
+   springs (`cubic-bezier(0.34,1.56,0.64,1)` — our `animate-pop`) only at
+   celebration moments.
+4. **Escalate, don't saturate** (D26): same-size celebration for same-size
+   achievement; reserve the big burst for the big finish — hedonic adaptation
+   makes constant fireworks meaningless.
+5. **`prefers-reduced-motion` is absolute** — every effect no-ops (already
+   enforced via `lib/celebrate.ts` + the global CSS guard).
+6. **Haptics accompany, never carry, meaning** — a blip alongside the visual,
+   useless alone, harmless absent.
+
+## 5. Speed & feel — the most underrated engagement levers
+
+- **Perceived speed is a dopamine lever:** <100ms feels instant; ~1s keeps
+  flow; >3s loses people. Optimistic UI + skeletons over spinners; instant
+  responses are why the answer-check must never lag.
+- **Rounded corners read as friendly/safe** (sharp corners read as alert) —
+  the token radius already encodes this; keep it consistent.
+- **Calm is the brand:** warm canvas, whitespace, still learning surfaces,
+  motion only at earned moments — the _absence_ of noise is what makes the
+  earned moments land. Don't let future features erode it one "small banner"
+  at a time.
+- **Dark mode** is a candidate **cosmetic unlock** (D14/MOH-59): real user
+  value, zero pay-to-win, fits "celebration not coercion".
+
+---
+
 ## Sources
 
 - Colour & learning: Adobe Express (colour/mood/learning) · psychology.town
@@ -126,5 +226,15 @@ mechanics) and the existing token palette in `app/globals.css`.
   (landing-page statistics) · Unbounce (high-converting examples) ·
   Leadpages/Seer (layout, hierarchy, whitespace) · Sessions College / uxpilot
   (visual hierarchy, F-pattern).
+- Typography: developerux.com (typography UX practices) · cognitiontoday.com
+  (font-psychology research) · todaymade.com (font psychology guide) ·
+  proof3.co (readability techniques).
+- Arabic typography: W3C _Arabic & Persian Layout Requirements_ (alreq) ·
+  Dubai/UAE government design-system typography guidelines · codeguru.ae +
+  aivensoft.com (Arabic web readability: +20–25% size, ≥1.8 line height).
+- Motion: pixelfreestudio + netcodesign (micro-interaction timing/easing) ·
+  Ripplix (UI animation principles 2026) · educationalvoice.co.uk (UX
+  animation) · elmlearning (animation & the learning brain) · PMC12364914
+  (animated-logo unpredictability & attention — the rejected lever).
 - Internal: `app/globals.css` (tokens) · `claude/decisions-log.md`
   (D8/D25/D26) · `claude/engagement-and-personalisation.md` (the playbook).
