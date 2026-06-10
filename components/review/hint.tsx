@@ -29,7 +29,7 @@ export function Hint({ note, termIds }: { note?: string; termIds?: string[] }) {
       </button>
 
       {open && (
-        <div className="rounded-token border-border bg-canvas flex flex-col gap-2 border p-3 text-sm">
+        <div className="rounded-token border-border bg-canvas leading-arabic flex flex-col gap-2 border p-3 text-sm">
           {note && <p className="text-ink">{note}</p>}
           {terms.map((t) => (
             <p key={t.id} className="text-muted">

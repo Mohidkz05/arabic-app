@@ -29,14 +29,14 @@ export function TeachStep({
         <h2 className="text-ink text-xl font-semibold">{title}</h2>
       </div>
 
-      <p className="text-ink leading-relaxed">{teach.body}</p>
+      <p className="text-ink leading-arabic">{teach.body}</p>
 
       {teach.example && (
         <div className="rounded-token bg-primary-subtle p-3">
           <p className="text-primary text-xs font-medium tracking-wide uppercase">
             Example
           </p>
-          <p className="text-ink mt-1" dir="auto">
+          <p className="text-ink leading-arabic mt-1" dir="auto">
             {teach.example}
           </p>
         </div>

@@ -88,13 +88,18 @@
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Noto Naskh is in the base stack so that *inline* Arabic inside otherwise-
+     English text (prompts, teach copy, notes) renders in the proper Arabic
+     face automatically — the next/font @font-face is unicode-range-scoped to
+     the Arabic block, so Latin still uses Geist (MOH-72). */
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
 }
 
 /* ==========================================================================
-   ARABIC TYPOGRAPHY (UI spec §9 — legibility is correctness here).
-   Applied to any Arabic content via [lang="ar"]: larger size, generous line
-   height so ḥarakāt/tashkīl never clip, medium weight (never thin).
+   ARABIC TYPOGRAPHY (UI spec §9 / MOH-72 — legibility is correctness here).
+   Applied to any *wholly* Arabic element via [lang="ar"]: larger size, generous
+   line height so ḥarakāt/tashkīl never clip, medium weight (never thin/faux-bold
+   — only the loaded 400/500/700 Naskh weights exist).
    ========================================================================== */
 [lang="ar"] {
   font-family: var(--font-arabic), serif;
@@ -102,6 +107,13 @@ body {
   font-weight: 500;
   /* Arabic reads ~20% larger than Latin for equivalent legibility. */
   font-size: 1.2em;
+}
+
+/* For blocks that MIX inline vocalised Arabic with Latin (where [lang="ar"]
+   can't apply to the whole element): give the ḥarakāt vertical room so they
+   never collide — research minimum 1.8 for vocalised Arabic (MOH-72). */
+.leading-arabic {
+  line-height: 1.8;
 }
 
 /* ==========================================================================

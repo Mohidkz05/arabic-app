@@ -222,7 +222,7 @@ function ReviewSessionInner() {
         )}
       >
         <Badge tone="primary">{c.label ?? c.domain}</Badge>
-        <p className="text-ink text-xl">{c.prompt}</p>
+        <p className="text-ink leading-arabic text-xl">{c.prompt}</p>
 
         <AnswerInput
           key={c.id}

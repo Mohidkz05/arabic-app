@@ -15,9 +15,9 @@ the work is referenceable even without this doc open.
 
 | §        | Finding / shortcoming                                                                                                                                         | Linear                     | Priority                   |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------------- |
-| §7       | Match board signals correct/wrong by green-vs-red border only — the worst pair for deuteranopia (~6–8% of men). Add ✓/✗ glyphs; rule: never colour-alone.     | **MOH-70**                 | High                       |
-| §6       | "Nothing due right now" is an informational dead-end; make it celebratory + honest next-due time + path echo (84%-abandon-on-blank-states research).          | **MOH-71**                 | Medium                     |
-| §3       | Vocalised Arabic needs ≥1.8 line-height and ~1.2× Latin size everywhere — conformance not yet audited.                                                        | **MOH-72**                 | Medium                     |
+| §7       | Match board signals correct/wrong by green-vs-red border only — the worst pair for deuteranopia (~6–8% of men). Add ✓/✗ glyphs; rule: never colour-alone.     | **MOH-70** ✅              | High                       |
+| §6       | "Nothing due right now" is an informational dead-end; make it celebratory + honest next-due time + path echo (84%-abandon-on-blank-states research).          | **MOH-71** ✅              | Medium                     |
+| §3       | Vocalised Arabic needs ≥1.8 line-height and ~1.2× Latin size everywhere — conformance not yet audited.                                                        | **MOH-72** ✅              | Medium                     |
 | §6       | No first-run beat; the aha moment (first Qur'anic word) is unframed. ≤2 screens: identity → straight into lesson 1; aha within 5 min ≈ +40% 30-day retention. | **MOH-35** (rescoped)      | Medium                     |
 | §2       | Public landing page to the conversion spec (≤600 words, hero-carries-all, single CTA, F-pattern, honest).                                                     | **MOH-73**                 | Low (Phase 2, with MOH-12) |
 | §5       | Dark mode as the first cosmetic unlock (real value, zero pay-to-win, D14).                                                                                    | **MOH-59** (comment added) | Phase 2                    |
@@ -171,6 +171,21 @@ the work is referenceable even without this doc open.
    body copy.
 5. **No all-caps for sentences** (slower to read); fine for tiny labels
    ("NEW LESSON").
+
+### Conformance (audited — MOH-72, done)
+
+- **Wholly-Arabic elements** (match chips, build tiles, typed answer, answer
+  options, revealed answer) carry `lang="ar"` → the global `[lang="ar"]` rule:
+  Noto Naskh, **1.2em**, **line-height 1.9**, weight 500. ✅
+- **Inline Arabic in mixed/English text** (card prompts, teach body/example,
+  notes, hint) now: (a) renders in Noto Naskh via the **base font stack**
+  (next/font unicode-range fallback — Latin stays Geist); (b) sits in a
+  `.leading-arabic` block (**line-height 1.8**) so ḥarakāt never clip.
+- **No faux bold:** only the loaded 400/500/700 Naskh weights are used; pure
+  Arabic is pinned to 500 by the rule. Avoid `font-semibold` (600, unloaded)
+  on Arabic.
+- Implemented in `app/globals.css` (`body` stack + `.leading-arabic`) so future
+  Arabic-bearing surfaces inherit correctness by default.
 
 ## 4. Motion & animation — the dopamine that serves learning
 

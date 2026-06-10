@@ -52,7 +52,9 @@ export function ReviewFeedback({
             · <span className="italic">{transliteration}</span>
           </p>
         )}
-        {card.note && <p className="text-muted text-sm">{card.note}</p>}
+        {card.note && (
+          <p className="text-muted leading-arabic text-sm">{card.note}</p>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={() => onAdvance("good")}>
             Next →
