@@ -12,7 +12,7 @@ Status: ✅ active · ⏸ deferred · ❌ reversed (with a note).
 ### D1 — Engine-first Phase 0, no backend until the loop is validated ✅
 *2026-05-30.* Build and prove the FSRS review loop locally before adding
 auth/Supabase. **Why:** validate that the learning loop is actually good before
-investing in infrastructure. → `arabic_app_build_plan.md`, `phases/phase-1.md`.
+investing in infrastructure. → (founding build plan / Phase-1 plan, since retired; outcomes in STATUS.md).
 
 ### D2 — Single Next.js app + framework-agnostic `lib/core` (not a monorepo yet) ✅
 *2026-05-30.* One app; all engine logic in `lib/core` with zero React/Next
@@ -56,7 +56,7 @@ quitting trigger. → MOH-32, MOH-34.
 ### D9 — Phase 1 scope: usable local loop · Ṣarf-only · drill-first · minimal habit layer ✅
 *2026-05-30.* Phase 1 ships a fully-local, studyable loop with one Ṣarf unit,
 drilling over lessons, and a minimal consistency layer. **Why:** prove the loop
-end-to-end with the least scope. → `phases/phase-1.md`.
+end-to-end with the least scope. → (Phase-1 plan, retired; outcomes in STATUS.md).
 
 ### D10 — Success metric = frequent short returns, not time-on-site ✅
 *2026-05-30.* Optimise for daily short returns; treat "a card" as a *family of
@@ -67,7 +67,7 @@ and avoids the engagement-optimisation trap. → MOH-40, MOH-44,
 ### D11 — ≤2 taps to anywhere ✅
 *2026-05-30.* Every destination is reachable in at most two taps from the hub; no
 deep menus. **Why:** short-attention users disengage from heavy clicking. →
-MOH-55, `ui-design-spec.md`.
+MOH-55. (UI spec retired; the code is the spec.)
 
 ### D12 — Objective answering → auto-grade (not pure self-report) ✅
 *2026-05-30.* The learner produces/picks a real answer; correctness sets the FSRS
@@ -75,12 +75,12 @@ grade (wrong=Again, right=Good), with an *optional* one-tap Easy/Hard nudge.
 **Rejected:** pure Anki-style self-grade as the only input — it's subjective and
 prone to the fluency illusion, so the algorithm can't predict reliably. Formats
 include tap-to-build (production-level recall without an Arabic keyboard). →
-MOH-52 (supersedes the self-grade-only MOH-29), `ui-design-spec.md`.
+MOH-52 (supersedes the self-grade-only MOH-29).
 
 ### D13 — Define & build the UI before bridging the backend ✅
 *2026-05-30.* Next milestone is a UI/UX spec + clickable static screens (seed/
 in-memory data) before any Supabase work. **Why:** can't design a schema for
-screens that don't exist; locks scope first. → Epic MOH-49, `ui-design-spec.md`.
+screens that don't exist; locks scope first. → Epic MOH-49. (UI spec retired; the code is the spec.)
 
 ### D14 — Rewards model = juice + mastery progression (no extrinsic currency) ✅
 *2026-05-30.* Make learning feel rewarding via (1) **script-native correct-answer
@@ -89,7 +89,7 @@ screens that don't exist; locks scope first. → Epic MOH-49, `ui-design-spec.md
 leaderboards — research shows extrinsic rewards/comparison undermine intrinsic
 motivation (overjustification), and it's the Duolingo model the product rejects.
 Principle: *reward competence and meaning, not currency and comparison.* →
-`rewards-and-progression.md`, MOH-56–59.
+`engagement-and-personalisation.md`, MOH-56–59.
 
 ### D15 — Add a teaching layer (teach → practice → review), kept micro ✅
 *2026-05-30. Updates D9 (drill-first was the right MVP call; now closing the gap.)*
@@ -97,7 +97,7 @@ Novices can't retrieve what was never taught (worked-example + expertise-reversa
 effects). Add plain-language prompts + glossary, a ~20-sec worked-example teach
 step before first practice, a units→lessons pathway, and scaffolding that fades
 with mastery. Keep teaching **micro**, not textbook pages. → Epic MOH-60,
-`teaching-and-pathways.md`.
+`engagement-and-personalisation.md`.
 
 ### D16 — Variety of answer formats (fatigue-adverse), recognition → recall ✅
 *2026-05-30.* Rotate formats so sessions don't feel monotonous: matching
@@ -109,7 +109,7 @@ MOH-44, MOH-45.
 *2026-05-31.* Sequence: teaching layer & pathways (MOH-60) + content, **then**
 local persistence (MOH-31). **Why:** the teaching layer adds lessons, new card
 formats, and mastery to the data shape; persisting first would store a schema we'd
-immediately have to migrate. Settle the model, then save it. → phases/phase-1.md
+immediately have to migrate. Settle the model, then save it. → (Phase-1 plan, retired)
 (M4 → M5 → M6 reorder).
 
 ### D18 — In-context card help, not a standalone glossary ✅

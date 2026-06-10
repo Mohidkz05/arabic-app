@@ -4,30 +4,29 @@ Start here. This folder holds the product thinking behind **arabic-app**. Code
 lives in the repo root; *why* lives here.
 
 **The one rule:** current status lives **only** in [STATUS.md](STATUS.md). Every
-other doc is either *stable thinking* (kept true by design) or a *historical
-plan* (a snapshot, marked as such). Never duplicate status into a topic doc —
-that's how docs rot.
+other doc is stable thinking, kept deliberately small. Never duplicate status
+into a topic doc — that's how docs rot.
 
-## Map
+## Map (7 files, each with one job)
 
 | Doc | Role | What it's for |
 |---|---|---|
-| **[STATUS.md](STATUS.md)** | **live** | **Resume here.** Current state, verified features, honest gaps, ordered next steps. |
-| **[decisions-log.md](decisions-log.md)** | live (append-only) | Numbered record of every confirmed decision (D1–D27) — "why did we choose X?". Add a D# whenever a decision is confirmed; never renumber. |
-| [retention_and_motivation_guide.md](retention_and_motivation_guide.md) | stable | The memory science + anti-gamification thesis everything serves. |
-| [arabic_learning_guide.md](arabic_learning_guide.md) | stable | The traditional Naḥw/Ṣarf/vocab curriculum landscape. (Ṣarf chronology since verified & refined — see D21.) |
-| [engagement-and-personalisation.md](engagement-and-personalisation.md) | stable | Keeping short-attention learners returning: session model, personalisation, the attention-economy teardown + D25 north-star. |
-| [teaching-and-pathways.md](teaching-and-pathways.md) | stable | How the app teaches: worked examples, segments (D27), pathway, fading scaffolds, format variety. |
-| [rewards-and-progression.md](rewards-and-progression.md) | stable | Rewarding competence without extrinsic currency: juice (D26), mastery tiers, cosmetic unlocks. |
-| [ui-design-spec.md](ui-design-spec.md) | historical | The approved Phase-1 M3 UI baseline (since extended — responsive layout, new formats; see STATUS). |
-| [arabic_app_build_plan.md](arabic_app_build_plan.md) | historical | The original end-to-end product & technical plan (founding doc). |
-| [phases/phase-1.md](phases/phase-1.md) | historical | The Phase-1 plan as designed. Outcome ledger lives in STATUS. |
-| [phases/phase-2.md](phases/phase-2.md) | plan | Depth, personalisation, accounts, more domains — next up after Phase 1. |
+| **[STATUS.md](STATUS.md)** | **live** | **Resume here.** Current state, verified features, honest gaps, ordered next steps, milestone ledger. |
+| **[decisions-log.md](decisions-log.md)** | live (append-only) | Every confirmed decision (D1–D27) with rationale — "why did we choose X?". Add a D# whenever a decision is confirmed; never renumber. |
+| [retention_and_motivation_guide.md](retention_and_motivation_guide.md) | stable | The founding thesis: memory science + anti-gamification. |
+| [arabic_learning_guide.md](arabic_learning_guide.md) | stable | The traditional Naḥw/Ṣarf/vocab curriculum landscape (Ṣarf chronology since verified & refined — see D21). |
+| [engagement-and-personalisation.md](engagement-and-personalisation.md) | stable | **The product playbook:** session & personalisation models, the attention-economy teardown (D25), how the app teaches (D15/D27), rewards & celebration (D14/D26). |
+| [phase-2.md](phase-2.md) | plan | What comes after Phase 1: depth, personalisation, accounts, more domains. |
+| README.md (this file) | live | The map + conventions. |
+
+Retired docs (original build plan, Phase-1 plan, M3 UI spec, separate
+teaching/rewards docs) were folded into the decisions log, STATUS, and the
+playbook — see git history if archaeology is ever needed.
 
 ## How it all connects (traceability)
 
 ```
-guides (why)  →  decisions-log (D#)  →  phase docs (when)  →  Linear epics/issues (MOH-#)  →  code
+guides (why)  →  decisions-log (D#)  →  Linear epics/issues (MOH-#)  →  code
 ```
 
 - Every consequential choice is a **D# in decisions-log.md**, cross-linked to the

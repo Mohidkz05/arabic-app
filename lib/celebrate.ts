@@ -1,5 +1,5 @@
 /**
- * Celebration effects — the "juice" (rewards-and-progression.md, D26).
+ * Celebration effects — the "juice" (claude/engagement-and-personalisation.md, D26).
  *
  * One module so the rules are enforced in a single place:
  *  - **Escalating, not constant.** Three tiers — a light beat per correct

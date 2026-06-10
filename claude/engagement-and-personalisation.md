@@ -1,6 +1,6 @@
-# Engagement & Personalisation Strategy
+# Engagement, Teaching & Rewards — the product playbook
 
-How we keep short-attention learners coming back **without** the loss-framed
+One doc for how the app engages, teaches, and rewards: keeping short-attention learners coming back **without** the loss-framed
 gamification our [retention guide](retention_and_motivation_guide.md) shows
 makes serious learners quit. Every principle here is evidence-backed; sources at
 the bottom. Decisions are logged in [decisions-log.md](decisions-log.md);
@@ -141,6 +141,56 @@ exploit anxiety without benefit*; their freezes/repairs exist to prevent the
 spiral. (2) The thing to steal: they optimise **"Time Spent Learning Well"** (a
 learning proxy — session completion, retention) **not time-on-site.** That is our
 north-star too (D25): the test every future engagement feature must pass.
+
+## How the app teaches (D15 → D27)
+
+Confirmed model: **teach → practice → review**, kept *micro*, refined to
+**interleaved concept segments** (D27): a lesson is 2–3 small concept chunks,
+each immediately followed by its 2–3 practice cards (`Lesson.segments[]`).
+Teach-first because our learners are novices. Linear epic `MOH-60`.
+
+**Why (research):**
+- **Worked-example effect** — novices learn more from a worked example than
+  problem-solving cold; **expertise-reversal** — that guidance *hurts* once
+  advanced, so scaffolding must **fade** (`MOH-64`).
+- **Segmenting principle** (Mayer) — learner-paced, concept-sized chunks beat one
+  block (ES ≈ 1.36). Chunks must be *concepts*, not sentences — fragmenting
+  without retrieval is pagination, not pedagogy.
+- **Testing effect** + **forward testing effect** — retrieving right after
+  learning beats re-reading, and being quizzed on chunk 1 improves learning of
+  chunk 2. That's what the segment interleave delivers.
+- **Recognition → recall progression** — matching/select are onboarding;
+  build/typed are the goal; fade one to the other (D16, `MOH-64`).
+
+**The delivered pieces:** plain-language prompts + on-demand Hint + glossary
+chips (`MOH-61/67`, D18) · transliteration toggle (default on, fades) · segments
+(`MOH-62`, D27) · system-driven pathway, no mode/chapter picking (`MOH-63/68`,
+D19) · progression path (`MOH-69`, D22/D24) · format variety: select/build/
+match/order now, cloze/listen later (`MOH-44/45`). Formats are **learning
+mechanics, not minigames** (D14). How Ṣarf is taught: pattern/template discovery
+(root → wazn → form), paradigm tables, incrementally — the `arabiyya/sarf`
+library is a candidate data source pending license (D20).
+
+## Rewards & progression (D14 → D26)
+
+> **Reward competence and meaning — not currency and comparison.**
+
+- **Layer 1 — celebration "juice" (built, D26):** a three-tier escalation so
+  celebration stays meaningful (no hedonic adaptation) and **earned, never
+  random** (no variable-ratio sizing): success flash + checkmark + haptic per
+  correct answer → small confetti per lesson → bigger confetti + the "where
+  you're headed" path echo per session. Wrong answers stay gentle. All effects
+  route through `lib/celebrate.ts`, no-op under `prefers-reduced-motion`;
+  sound deferred (opt-in later under the same rules). In-session "on a roll"
+  only — never a daily login streak.
+- **Layer 2 — mastery progression (built):** per-item mastery from FSRS
+  stability (new → learning → familiar → known → mastered, `MOH-57`) colouring
+  the progression path (`MOH-69`); the root-mastery tree (`MOH-58`) is Phase 2.
+- **Layer 3 — cosmetic unlocks (Phase 2, `MOH-59`):** cosmetic only, voluntary,
+  reversible; never gates learning, never comparative.
+- **Explicitly rejected:** XP, ranks, leagues, leaderboards — extrinsic currency
+  and comparison cause overjustification and quitting (D8/D14; the
+  Duolingo/Jibreel trap the product rejects).
 
 ## Sources
 

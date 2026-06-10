@@ -3,9 +3,10 @@
 **Last updated:** 2026-06-06 · **Phase:** 1 (local MVP) — core loop complete; deepening content
 
 > **This is the only doc that tracks current status.** Everything else in this
-> folder is stable thinking (guides, specs, decisions) or historical plans
-> (phases/). If a status claim elsewhere conflicts with this file, this file wins.
-> For *why* any choice was made, see [decisions-log.md](decisions-log.md) (D1–D27).
+> folder is stable thinking (guides, the playbook, the decisions log) or the
+> Phase-2 plan. If a status claim elsewhere conflicts with this file, this file
+> wins. For *why* any choice was made, see [decisions-log.md](decisions-log.md)
+> (D1–D27).
 
 ## TL;DR
 
@@ -78,7 +79,7 @@ Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
 4. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
 5. **Playwright + screenshots** — so the agent can verify visuals itself.
 6. Then **Phase 2**: audio, onboarding, Supabase accounts/sync, analytics,
-   more domains. See [phases/phase-2.md](phases/phase-2.md).
+   more domains. See [phase-2.md](phase-2.md).
 
 ## Milestone ledger (Phase 1)
 

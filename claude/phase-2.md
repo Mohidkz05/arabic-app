@@ -4,8 +4,8 @@
 > turns that into a personalised, multi-format, multi-user product.
 >
 > Phase 2 is large; treat the workstreams below as independently shippable. See
-> [decisions-log.md](../decisions-log.md) and
-> [engagement-and-personalisation.md](../engagement-and-personalisation.md) for
+> [decisions-log.md](decisions-log.md) and
+> [engagement-and-personalisation.md](engagement-and-personalisation.md) for
 > the "why".
 
 ---

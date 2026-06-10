@@ -7,15 +7,16 @@ gamification.
 
 See [`claude/`](claude/) for the product and learning rationale:
 
-- [`arabic_app_build_plan.md`](claude/arabic_app_build_plan.md) — product & technical plan
-- [`arabic_learning_guide.md`](claude/arabic_learning_guide.md) — curriculum sequence
-- [`retention_and_motivation_guide.md`](claude/retention_and_motivation_guide.md) — the memory science
+- [`claude/STATUS.md`](claude/STATUS.md) — current state & next steps (start here)
+- [`claude/decisions-log.md`](claude/decisions-log.md) — every confirmed decision, with rationale
+- [`claude/retention_and_motivation_guide.md`](claude/retention_and_motivation_guide.md) — the memory science
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS 4**
 - **`ts-fsrs`** for spaced-repetition scheduling (the modern successor to SM-2)
+- **Zustand** (persist) for local-first state
 - **Vitest** for tests
 - **pnpm** package manager
 
@@ -50,5 +51,4 @@ pnpm lint        # eslint
 
 ## Status
 
-**Phase 0 — engine-first.** Building and validating the FSRS review loop with one
-Ṣarf unit, fully local (no backend/auth yet).
+See [`claude/STATUS.md`](claude/STATUS.md) — the single source of current truth.
