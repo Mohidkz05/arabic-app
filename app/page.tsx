@@ -67,18 +67,17 @@ export default function Home() {
     >
       <header className="flex flex-col gap-1">
         <Badge tone="primary">Today</Badge>
-        <h1 className="text-ink text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+        <h1 className="text-ink text-display font-semibold tracking-tight">
           {identity}
         </h1>
-        <p className="text-muted sm:text-lg">
+        <p className="text-muted text-lead">
           Every session is a vote for that.
         </p>
       </header>
 
-      {/* Two-column on wide screens: action + stats beside the path, so the
-          room is filled with real content instead of whitespace. Stacks on
-          phones/tablets. */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-10">
+      {/* Two columns from tablet up (action + stats beside the path) so mid-size
+          windows don't show one over-wide column; stacks on phones. Gap scales. */}
+      <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-8 lg:gap-10">
         <div className="flex flex-col gap-6">
           {/* The one-tap start — the hero action */}
           <Card className="flex flex-col gap-4 sm:p-8">

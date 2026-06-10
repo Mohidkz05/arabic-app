@@ -25,7 +25,7 @@ export default function SettingsPage() {
       width="md"
       className="flex flex-1 flex-col gap-6 py-8 sm:py-10 lg:py-14"
     >
-      <h1 className="text-ink text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="text-ink text-display font-semibold tracking-tight">
         Settings
       </h1>
 

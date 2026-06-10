@@ -11,16 +11,16 @@ interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
  * Standard centred page wrapper, so every screen shares the same max-width and
  * horizontal padding. Change these values once to reflow the whole app.
  *
- * `xl` (~1152px) is the dashboard width: research puts the "doesn't feel empty"
- * sweet spot at 1200–1400px, so wide layouts cap here and use the room for
- * multi-column content rather than a narrow column floating in whitespace.
- * Horizontal padding grows with the viewport so nothing hugs the edge.
+ * Widths cap reading measure (research: the "doesn't feel empty" sweet spot is
+ * ~1200–1400px) but breathe up a step on very large monitors. Horizontal
+ * padding scales with the viewport so content never hugs the edge and grows
+ * smoothly rather than jumping — the dashboard (`xl`) reaches 1280px at 2xl.
  */
 const WIDTHS: Record<Width, string> = {
   sm: "max-w-xl",
   md: "max-w-2xl",
-  lg: "max-w-4xl",
-  xl: "max-w-6xl",
+  lg: "max-w-4xl 2xl:max-w-5xl",
+  xl: "max-w-6xl 2xl:max-w-7xl",
 };
 
 export function Container({
@@ -31,7 +31,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-5 sm:px-6 lg:px-8",
+        "mx-auto w-full px-5 sm:px-6 lg:px-8 xl:px-12",
         WIDTHS[width],
         className,
       )}

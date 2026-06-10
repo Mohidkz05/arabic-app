@@ -35,7 +35,7 @@ export function FirstRun() {
       {step === 1 ? (
         <Card className="flex flex-col gap-4 sm:p-8">
           <Badge tone="primary">Welcome</Badge>
-          <h1 className="text-ink text-2xl font-semibold tracking-tight">
+          <h1 className="text-ink text-display font-semibold tracking-tight">
             You&apos;re not setting a goal — you&apos;re becoming someone.
           </h1>
           <p className="text-muted">
@@ -59,7 +59,7 @@ export function FirstRun() {
       ) : (
         <Card className="flex flex-col gap-4 sm:p-8">
           <Badge tone="primary">How it works</Badge>
-          <h1 className="text-ink text-2xl font-semibold tracking-tight">
+          <h1 className="text-ink text-display font-semibold tracking-tight">
             Learn by building, not memorising.
           </h1>
           <p className="text-muted">

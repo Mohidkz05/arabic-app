@@ -16,8 +16,8 @@ export function ProgressView() {
   ).length;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-10">
-      <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+    <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-8 lg:gap-10">
+      <div className="grid grid-cols-3 gap-3 md:grid-cols-1">
         <Stat label="Cards" value={cards.length} />
         <Stat label="Mastered" value={mastered} />
         <Stat label="Days studied" value={studiedDays.length} />
