@@ -40,6 +40,9 @@
 - Grammar **lesson pages** + I'rāb tree diagrams (the "teach" side, deferred from P1)
 
 ### F. Depth features (from the build plan)
+> **D30 (2026-11):** reading mode is pulled forward into Phase 1.5; audio
+> (MOH-45) likewise via D31. See STATUS.md next steps.
+
 - **Reading mode** — graded public-domain passages with tap-to-parse
 - **Feynman "explain it"** prompts; progress analytics
 

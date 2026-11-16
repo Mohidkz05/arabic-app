@@ -279,3 +279,54 @@ D15) — try-first can come as scaffolds fade (MOH-64). This refines D15/D19 and
 required authoring more comprehensive, concept-by-concept teach copy for Unit 1.
 Model: `Lesson.segments: { teach, cardIds }[]` (`lessonCardIds()` flattens).
 → MOH-62, MOH-60, MOH-27, D15, D19, D21.
+
+---
+
+## 2026-11 re-configuration (after a ~5-month break)
+
+A full review of approach + build against the state of AI/tooling in late 2026.
+**Outcome:** the learning-science core stands (FSRS, D12/D16/D27 teaching loop,
+anti-casino engagement D8/D14/D25, Ṣarf chronology D21, stack). What changed is
+the *cost of producing content and audio* — exactly the Phase-1 bottleneck
+(26 hand-authored cards in two weeks). D28–D31 reconfigure around that.
+
+### D28 — Content comes from a deterministic morphology generator, not hand-authoring ✅
+*2026-11-17. Refines D20/D23.* Ṣarf is rule-governed: given a root + its bāb
+(Form I) or form number (II–X), every conjugation and derivative follows from
+patterns. Build a **pure rule engine in `lib/core`** (no React, no LLM) that
+generates paradigms; the user verifies the *rules* and a *root list* once, and
+cards are generated from templates × roots behind the existing loader seam.
+**Also unlocks diagnostic feedback:** the engine can explain a wrong answer
+("you used the ضَرَبَ a–i vowels; this verb is نَصَرَ a–u") instead of only
+marking it wrong. **Rejected:** LLM-generated forms as the source of truth —
+2026 benchmarks (YallaMorph, EMNLP Findings 2026) show LLMs still err on rare/
+cliticised forms despite fluent output; a Ṣarf app cannot ship wrong forms.
+**Rejected:** continued hand-authoring as the primary path (doesn't scale to
+stages 3–8). Root/bāb facts (e.g. Hans Wehr citation vowels) are facts, not
+copyrightable prose — D4 still holds for teach copy and examples. → MOH-27.
+
+### D29 — AI is a build-time authoring tool, not a runtime feature (for now) ✅
+*2026-11-17.* LLMs draft teach copy, distractors and notes **offline**; the user
+reviews as Ṣarf authority before anything ships. The app stays static (Vercel,
+no backend, no API cost, no accounts required). **Why:** keeps D4 (original,
+reviewed content) and D1 (no backend before it's needed); 2026 tutoring
+evidence is mixed — answer-giving AI tutors lowered outcomes in at least one
+2026 trial — and the D28 engine already provides precise wrong-answer feedback
+without an LLM. **Revisit** when accounts land (Phase 2): a tightly scoped,
+Socratic "why?" explainer is the first candidate. → D1, D3, D4, D28.
+
+### D30 — Reading mode is pulled forward as the payoff for drills ✅
+*2026-11-17. Updates phase-2.md workstream F.* Once the generator exists, add
+**tap-to-parse on public-domain āyāt/classical text** (root, pattern, form,
+bāb) right after the generated stages land — before accounts/personalisation.
+**Why:** connects drilled morphology to real meaning (the strongest intrinsic
+motivator in the retention guide; SDT competence) and the engine makes the
+analysis largely free. D21 order and D19 (system composes sessions) are
+unchanged; reading is a payoff surface, not a new path. → D21, D19, D25.
+
+### D31 — Audio is pre-generated TTS from fully vowelled text, shipped static ✅
+*2026-11-17. Pulls MOH-45 forward from Phase 2.* Generate speech once at build
+time from fully diacritised text (diacritised input measurably improves Arabic
+TTS), ship as static files, user spot-checks by ear. No runtime cost or
+backend. Playback stays opt-in and never carries meaning alone (study is often
+silent/public, D26). → MOH-45, D26.

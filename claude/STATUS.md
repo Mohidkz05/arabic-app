@@ -1,14 +1,22 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-06-10 · **Phase:** 1 (local MVP) — core loop complete; deepening content
+**Last updated:** 2026-11-17 · **Phase:** 1.5 — re-configured (D28–D31): core loop complete; content now via a morphology generator
 
 > **This is the only doc that tracks current status.** Everything else in this
 > folder is stable thinking (guides, the playbook, the decisions log) or the
 > Phase-2 plan. If a status claim elsewhere conflicts with this file, this file
 > wins. For *why* any choice was made, see [decisions-log.md](decisions-log.md)
-> (D1–D27).
+> (D1–D31).
 
 ## TL;DR
+
+> **2026-11 re-configuration.** After a ~5-month break the approach was reviewed
+> against late-2026 AI/tooling. The learning-science core stands (FSRS, teach→
+> test segments, anti-casino engagement, D21 chronology, stack). What changed:
+> content moves from hand-authoring to a **deterministic morphology generator**
+> with diagnostic wrong-answer feedback (D28); AI is a **build-time** authoring
+> aid only (D29); **reading mode** is pulled forward (D30); **pre-generated
+> audio** (D31). See the decisions log for rationale.
 
 A retention-first Classical-Arabic (Ṣarf-first) learning app. **The full local
 learning loop works and persists:** open the app → one "Start session" → the
@@ -24,6 +32,13 @@ finish.
 Inside WSL: `cd ~/projects/arabic-app && pnpm dev` → http://localhost:3000.
 Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
 `pnpm format` · `pnpm exec tsc --noEmit`.
+
+**Live:** deployed on **Vercel** (zero-config static build — no backend/env vars
+yet) from the `Mohidkz05/arabic-app` GitHub repo; **every push to `main`
+auto-deploys**. Fully client-side, so progress is per-browser (single-device
+remains a known Phase-2 limitation). The dev-only `/styleguide` route was
+removed before going public; the public surface is Today / review / progress /
+settings only.
 
 ## What's built & verified ✅
 
@@ -62,14 +77,17 @@ Checks (all must pass before committing): `pnpm test` · `pnpm lint` ·
 
 ## Caveats / honest gaps
 
-- **Content is the bottleneck:** ~26 cards ≈ 2–3 sessions of new material;
-  stages 5–8 (abwāb onward) are named-only. The habit loop can't be fully felt
-  yet.
+- **Content is the bottleneck:** ~26 hand-authored cards ≈ 2–3 sessions;
+  stages 5–8 named-only. D28's generator is the fix.
 - **Unit 2 muḍāriʿ forms not yet user-verified** (he's the Ṣarf authority).
-- **Visuals unverified by agent** — no browser in the dev environment, so
-  animations/breakpoints have only the user's eyes (no Playwright/screenshots).
+- **Visuals:** the agent now has Chrome DevTools MCP (screenshots, responsive
+  emulation) — visuals can be verified directly; not yet done for the current UI.
 - **No instrumentation** for the D25 north-star ("Time Spent Learning Well").
 - Mastery thresholds (7/21/60 days) are reasonable guesses, untuned.
+- `ts-fsrs` 6.0 is available (we're on 5.4.1) — read the changelog before
+  upgrading; persisted `ReviewState` shape may change (needs a store migration).
+- Stale `.next/dev/types` reference the removed `/styleguide` → `tsc` error
+  until `rm -rf .next` / next build.
 - Not built: audio (MOH-45), nudges (MOH-34), sound effects (deferred by D26),
   fading scaffolds (MOH-64), accounts/sync (Phase 2). Single-device only.
 
@@ -80,23 +98,30 @@ conformance (inline-Arabic font + ≥1.8 leading) `[MOH-72]` · first-run beat
 (identity → straight into lesson 1) `[MOH-35]`. Tracker table in
 [../practices/ui-and-landing-page-practices.md](../practices/ui-and-landing-page-practices.md).
 
-## Next steps (in order)
+## Next steps (in order — re-configured 2026-11-17)
 
-1. **User reviews Unit 2 muḍāriʿ forms** (gates everything stacked on it).
-2. **Stage 5 content: the 6 abwāb** — adds the `bab` field (D21); the payoff
-   Units 1–2 have been seeding.
-3. **Fading scaffolds** `[MOH-64]` — last M4 item; unblocked now (persisted
-   mastery + segments exist). Formats harden as mastery grows.
-4. **"Never miss twice" nudge** `[MOH-34]` — the one honest notification (D25).
-5. **Playwright + screenshots** — so the agent can verify visuals itself.
-6. Then **Phase 2**: audio, Supabase accounts/sync, analytics, the landing
-   page `[MOH-73]`, dark-mode unlock `[MOH-59]`, more domains. See
-   [phase-2.md](phase-2.md).
+1. **Morphology generator** (D28) — pure `lib/core/morphology/`: Form I by bāb
+   (māḍī + muḍāriʿ paradigms first), table-driven + exhaustively tested. User
+   verifies the rule tables + a seed root list (with bāb) once.
+2. **Diagnostic feedback** (D28) — classify wrong answers by rule (wrong bāb
+   vowel, wrong person suffix, …) and surface it in the review feedback.
+3. **Regenerate Units 1–2 from the engine**, then fill stages 3–5 (abwāb, full
+   Form I conjugation, derivatives). Hand-written teach copy stays; cards become
+   generated. User reviews Unit 2 muḍāriʿ via the rule tables.
+4. **Build-time AI drafting** (D29) — script that drafts teach copy/notes/
+   distractors for generated stages into a review queue; nothing ships unreviewed.
+5. **Pre-generated audio** (D31) `[MOH-45]` — static files keyed by vowelled text.
+6. **Reading mode** (D30) — tap-to-parse public-domain āyāt using the engine.
+7. Then: fading scaffolds `[MOH-64]`, "never miss twice" `[MOH-34]`, mazīd
+   II–X + weak verbs in the engine, `ts-fsrs` 6 upgrade, and **Phase 2**
+   (accounts/sync, per-user FSRS tuning, landing `[MOH-73]`, dark mode
+   `[MOH-59]`). See [phase-2.md](phase-2.md).
 
 ## Milestone ledger (Phase 1)
 
 M1 engine ✅ · M2 loop proof ✅ · M3 review UI ✅ · M4 teaching layer ✅ *except
-MOH-64* · M5 content 🔄 *ongoing (Units 1–2 of 8 stages)* · M6 persistence ✅.
+MOH-64* · M5 content 🔄 *ongoing (Units 1–2 of 8 stages)* · M6 persistence ✅ ·
+**M7 generator (D28) ⏳ next**.
 
 ## Linear (team "Arabic-app", prefix MOH)
 
