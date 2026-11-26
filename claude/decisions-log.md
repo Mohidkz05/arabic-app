@@ -330,3 +330,34 @@ time from fully diacritised text (diacritised input measurably improves Arabic
 TTS), ship as static files, user spot-checks by ear. No runtime cost or
 backend. Playback stays opt-in and never carries meaning alone (study is often
 silent/public, D26). → MOH-45, D26.
+
+---
+
+## 2026-11-26 UX reframe (after an impeccable critique, 21/40)
+
+### D32 — The ف-ع-ل "pattern machine" is the core interaction (teach, practice and feedback) ✅
+*2026-11-26. Refines D27/D28.* A critique of the live app found that teach steps were
+passive prose and practice was echo: the next card asked for the exact example just
+shown, build tiles came **pre-vowelled** (the learner never applied the pattern), and
+select distractors were untaught forms (pass by elimination). **Decision:** teaching
+is rebuilt around one manipulable artefact, a ف-ع-ل slot template. Root letters drop
+into slots and the pattern's vowels and affixes attach visibly. The teach step *is*
+an interaction with it. Practice uses **unseen roots**, build cards give bare
+consonants plus separate vowel/ending pieces, and conjugation locks the stem and asks
+only for the ending. Wrong answers are diffed inside the same template, and missed
+cards re-queue within the session. Transformations are structured data (`from → to`)
+rendered as isolated LTR rows of Arabic chips: inline mixed-direction strings
+reversed the arrows (a mis-teaching bug). **Why:** germane load instead of copying;
+transfer to new roots; the template doubles as the diagnostic surface D28 promised
+and as the app's distinctive identity. Scope of the first pass: Unit 1 plus the
+critique's bug and a11y fixes, then review before Unit 2. → D27, D28, D15.
+
+### D33 — Bold new visual identity, replacing the incumbent look ✅
+*2026-11-26.* The detector and the review both judged the current look category-
+interchangeable (Geist everywhere, cream background, teal pills). The primary and
+secondary tokens also fail WCAG AA (3.55–4.14:1 and 2.59:1). **Decision:** replace the
+visual identity rather than polish it. Arabic script is the hero, with a real
+display Naskh face and root letters colour-coded consistently app-wide. The new
+system is documented in a project `DESIGN.md` (the visual source of truth). Product
+truth (anti-casino D25, bounded sessions, FSRS) is unchanged; the old look is
+reference only. → D26, D24, MOH-59.
