@@ -361,3 +361,18 @@ display Naskh face and root letters colour-coded consistently app-wide. The new
 system is documented in a project `DESIGN.md` (the visual source of truth). Product
 truth (anti-casino D25, bounded sessions, FSRS) is unchanged; the old look is
 reference only. → D26, D24, MOH-59.
+
+### D34 — Public landing page at `/`; the Today dashboard moves to `/today` ✅
+*2026-12-16. Implements MOH-73 and starts D33.* The live site needed to explain
+itself to a first-time visitor who hasn't signed up. **Decision:** `/` is now a
+static, prerendered landing page in the new D33 world (the Beirut/Cairo
+modernist poster: saffron/ink/paper, root letters colour-coded by slot). Its
+hero is an interactive **pattern machine** driven by a new pure engine,
+`lib/core/morphology.ts`, whose 12 demo words are pinned by tests. Onboarded
+learners who open `/` are redirected to `/today`; the first-run flow still
+lives there. The palette tokens were replaced app-wide, which fixes the D33
+AA failures; inner screens keep their layouts for now. Landing copy leads with
+language and memory science; religious framing is not used on public
+surfaces. Inline Arabic in card notes now renders through `<MixedText>`, which
+fixes the reversed-arrow bug (D32). Visual system recorded in `DESIGN.md`.
+→ D33, D32, D25.

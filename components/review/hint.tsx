@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getTerm, type GlossaryTerm } from "@/lib/content/glossary";
+import { MixedText } from "@/components/ui";
 
 /**
  * On-demand help for a card (D18). Surfaces the method note + plain-language
@@ -30,7 +31,11 @@ export function Hint({ note, termIds }: { note?: string; termIds?: string[] }) {
 
       {open && (
         <div className="rounded-token border-border bg-canvas leading-arabic flex flex-col gap-2 border p-3 text-sm">
-          {note && <p className="text-ink">{note}</p>}
+          {note && (
+            <p className="text-ink">
+              <MixedText text={note} />
+            </p>
+          )}
           {terms.map((t) => (
             <p key={t.id} className="text-muted">
               <span className="text-ink font-medium">{t.term}:</span>{" "}

@@ -1,6 +1,6 @@
 # Project Status & Resume Point
 
-**Last updated:** 2026-11-17 · **Phase:** 1.5 — re-configured (D28–D31): core loop complete; content now via a morphology generator
+**Last updated:** 2026-12-16 · **Phase:** 1.5 — re-configured (D28–D31): core loop complete; content now via a morphology generator
 
 > **This is the only doc that tracks current status.** Everything else in this
 > folder is stable thinking (guides, the playbook, the decisions log) or the
@@ -39,6 +39,16 @@ auto-deploys**. Fully client-side, so progress is per-browser (single-device
 remains a known Phase-2 limitation). The dev-only `/styleguide` route was
 removed before going public; the public surface is Today / review / progress /
 settings only.
+
+## 2026-12-16 — Public landing page + new identity (D34)
+
+- `/` is the public landing page (Beirut modernist poster world, D33) with
+  an interactive pattern machine on `lib/core/morphology.ts`. The dashboard
+  moved to `/today`.
+- Palette tokens replaced app-wide (AA fixed); inner screens keep their old
+  layouts. The next design step is carrying the world into `/review` and
+  `/today`.
+- `DESIGN.md` is the visual source of truth.
 
 ## What's built & verified ✅
 

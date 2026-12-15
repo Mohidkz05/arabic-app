@@ -61,7 +61,7 @@ export function SessionComplete({
           </div>
         )}
 
-        <Link href="/" className="mt-2">
+        <Link href="/today" className="mt-2">
           <Button>Done</Button>
         </Link>
       </Card>

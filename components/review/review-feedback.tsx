@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/components/ui";
+import { Button, MixedText } from "@/components/ui";
 import { haptic } from "@/lib/celebrate";
 import type { Card, Grade } from "@/lib/core/types";
 
@@ -53,7 +53,9 @@ export function ReviewFeedback({
           </p>
         )}
         {card.note && (
-          <p className="text-muted leading-arabic text-sm">{card.note}</p>
+          <p className="text-muted leading-arabic text-sm">
+            <MixedText text={card.note} />
+          </p>
         )}
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={() => onAdvance("good")}>
@@ -84,7 +86,11 @@ export function ReviewFeedback({
           )}
         </p>
       )}
-      {card.note && <p className="text-muted text-sm">{card.note}</p>}
+      {card.note && (
+        <p className="text-muted text-sm">
+          <MixedText text={card.note} />
+        </p>
+      )}
       <Button size="sm" onClick={() => onAdvance("again")} className="w-fit">
         Got it, continue →
       </Button>

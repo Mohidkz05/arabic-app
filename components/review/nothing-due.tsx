@@ -51,7 +51,7 @@ export function NothingDue({
           </div>
         )}
 
-        <Link href="/" className="mt-2">
+        <Link href="/today" className="mt-2">
           <Button>Back to Today</Button>
         </Link>
       </Card>

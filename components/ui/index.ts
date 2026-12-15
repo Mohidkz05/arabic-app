@@ -12,3 +12,4 @@ export {
   CardFooter,
 } from "./card";
 export { Container } from "./container";
+export { MixedText } from "./mixed-text";

@@ -73,7 +73,11 @@ function SessionHeader({
               On a roll · {streak}
             </span>
           )}
-          <Link href="/" className="hover:text-ink" aria-label="End session">
+          <Link
+            href="/today"
+            className="hover:text-ink"
+            aria-label="End session"
+          >
             ✕
           </Link>
         </div>
