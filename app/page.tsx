@@ -54,9 +54,9 @@ function SessionStep({
   children: React.ReactNode;
 }) {
   return (
-    <li className="border-paper-muted/40 grid gap-6 border-t py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+    <li className="border-paper-muted/40 grid gap-6 border-t py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12 2xl:gap-24">
       <div className="flex flex-col gap-3">
-        <h3 className="font-display text-paper-text text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.05] font-black">
+        <h3 className="font-display text-paper-text text-[clamp(1.75rem,2.6vw,3rem)] leading-[1.05] font-black">
           {title}
         </h3>
         <p className="text-paper-muted max-w-[46ch] text-lg leading-relaxed">
@@ -83,7 +83,7 @@ export default function Landing() {
 
       {/* ── Hero: the saffron field ─────────────────────────────────── */}
       <section className="bg-saffron text-ink">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 pt-5 sm:px-8">
+        <div className="frame flex items-center justify-between pt-5">
           <span
             className="bg-ink-field inline-flex items-center gap-1.5 px-2.5 py-1"
             aria-hidden
@@ -106,9 +106,9 @@ export default function Landing() {
           </a>
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-10 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pt-14 lg:pb-20">
+        <div className="frame grid items-center gap-10 pt-10 pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pt-14 lg:pb-20 2xl:gap-24">
           <div className="flex flex-col gap-6">
-            <h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] font-black tracking-[-0.02em] text-balance">
+            <h1 className="font-display text-[clamp(2.6rem,5vw,6rem)] leading-[0.95] font-black tracking-[-0.02em] text-balance">
               Arabic words are built, not memorised.
             </h1>
             <p className="text-ink-soft max-w-[40ch] text-[clamp(1.1rem,1rem+0.5vw,1.35rem)] leading-relaxed font-medium">
@@ -133,10 +133,10 @@ export default function Landing() {
         aria-labelledby="session-heading"
         className="bg-ink-field text-paper-text"
       >
-        <div className="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8 lg:pt-24">
+        <div className="frame pt-16 pb-8 lg:pt-24">
           <h2
             id="session-heading"
-            className="font-display max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-black tracking-[-0.02em]"
+            className="font-display max-w-[18ch] text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.98] font-black tracking-[-0.02em]"
           >
             Five minutes, three moves.
           </h2>
@@ -256,11 +256,11 @@ export default function Landing() {
 
       {/* ── What it refuses: the paper sheet ────────────────────────── */}
       <section aria-labelledby="refuse-heading" className="bg-canvas text-ink">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24">
+        <div className="frame grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
           <div className="flex flex-col gap-5">
             <h2
               id="refuse-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-black tracking-[-0.02em]"
+              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.98] font-black tracking-[-0.02em]"
             >
               What you won’t find here.
             </h2>
@@ -290,11 +290,11 @@ export default function Landing() {
 
       {/* ── Close: back to the field ────────────────────────────────── */}
       <section aria-labelledby="close-heading" className="bg-saffron text-ink">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+        <div className="frame flex flex-col gap-8 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <div className="flex flex-col gap-4">
             <h2
               id="close-heading"
-              className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-black tracking-[-0.02em]"
+              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.98] font-black tracking-[-0.02em]"
             >
               Start with one root.
             </h2>
@@ -309,7 +309,7 @@ export default function Landing() {
       </section>
 
       <footer className="bg-ink-field text-paper-muted">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-8">
+        <div className="frame flex flex-wrap items-center justify-between gap-3 py-6 text-sm">
           <span>
             Built with Next.js and TypeScript. Word engine and scheduler are
             open source.

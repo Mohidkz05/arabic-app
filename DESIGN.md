@@ -126,7 +126,7 @@ owns the contrast band, and paper is the working ground.
 
 ## Layout
 
-Max width 80rem (`max-w-7xl`), gutters 20px on phones and 32px from `sm`.
+Pages fill the viewport: the `frame` utility (globals.css) sets gutters of `clamp(1.25rem, 4.5vw, 7rem)` and caps content only at 160rem. Prose keeps its own ch-based measure. The dashboard `Container` (`xl`) uses the same frame; one-task screens (`sm`/`md`: lessons, first run) stay narrow on purpose.
 Landing bands alternate saffron → ink → paper → saffron, each a full-bleed
 field. Two-column grids open at `lg`. Phones stack, with the pattern machine
 directly under the hero CTA.
